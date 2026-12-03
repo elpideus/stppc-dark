@@ -19,6 +19,7 @@ var update_xmin, update_xmax, update_ymin, update_ymax;
 
 /* Palette: the game's own colours and the dark ones we draw with. */
 var raw_colours = [];
+var palette_roles = [];
 var colours = [];
 
 /* Font-metric cache for js_canvas_find_font_midpoint. */
@@ -190,6 +191,13 @@ function initPuzzle() {
         status: cwrap("get_game_status", "number", []),
         rescale: cwrap("rescale_puzzle", "void", []),
         tilesize: cwrap("get_tilesize", "number", []),
+        /* Map the palette again (theme or colour settings changed) and
+         * redraw everything. */
+        repaint: function() {
+            colours = STPPC.mapPalette(raw_colours, palette_roles);
+            midpoint_cache = [];
+            this.rescale();
+        },
         feScale: function() { return fe_scale; },
         saveText: function() {
             var ptr = get_save_file();

@@ -45,10 +45,12 @@ actually uses:
 | `prefs_load_callback(me, prefs)` | (internal) | Feeds stored preferences in during `js_load_prefs`. |
 | ★ `get_game_status()` → int | `status()` | `midend_status`: >0 solved, <0 lost, 0 in progress. |
 | ★ `get_request_keys()` → char\* | `requestKeys()` | Lines of `"<button code>\t<label>"` from `midend_request_keys`; free with `free_save_file`. Drives the phone keypad. |
-| ★ `get_tilesize()` → int | `tilesize()` | `midend_tilesize` after the last resize, in logical pixels. The shell caps how big tiles grow. |
+| ★ `get_tilesize()` → int | `tilesize()` | `midend_tilesize` after the last resize, in logical pixels. |
 | `malloc`, `free`, `main` | | |
 
 `api.feScale()` returns the current front-end scale (integer device pixels per logical pixel).
+`api.repaint()` maps the palette again through `STPPC.mapPalette` (after a theme, accessibility or
+colour change) and forces a full redraw; it touches no game state.
 
 ### `command(n)`
 
@@ -94,6 +96,7 @@ Implemented in `frontend/lib.js`; most forward to `window.STPPC`.
 | `js_canvas_get_preferred_size(int *w, int *h)` → bool | `stageSize` | Space available, in device pixels. Always returns true ("the user chose this size"), so the midend fits the puzzle to it. |
 | `js_canvas_set_size(w, h, fe_scale)` | `onCanvasSize` | Device-pixel canvas size and the integer scale to draw with. |
 | `js_get_device_pixel_ratio()` → double | – | |
+| ★ `js_get_max_tilesize()` → int | `maxTileCss()` | The largest tile the shell wants, in device pixels (0: no limit). `resize()` fits the puzzle, and if the tile came out bigger, fits again in a box scaled down by the same ratio. |
 | `js_dialog_init(title)`, `js_dialog_string(i, title, value)`, `js_dialog_choices(i, title, choices, selected)`, `js_dialog_boolean(i, title, value)`, `js_dialog_launch()`, `js_dialog_cleanup()` | `dialog.*` | Dialog protocol, below. |
 | `js_focus_canvas()` | `focusBoard` | |
 | `js_savefile_read(buf, len)` → bool | – | Pulls the next `len` bytes of the save being loaded. |
@@ -132,7 +135,13 @@ the shell.
 ## Sizing
 
 The shell gives the engine the size of the stage (`stageSize`), in CSS pixels, which `lib.js`
-converts to device pixels. The midend picks the largest tile size that fits. After each resize the
-shell reads `tilesize()`; if a tile would be bigger than `STPPC_GAME.maxTile` (76 CSS px by default)
-it shrinks the offered size and asks once more, so small grids don't turn into posters on large
-monitors. Resizes come from a `ResizeObserver` on the stage and from device-pixel-ratio changes.
+converts to device pixels. The midend picks the largest tile size that fits. Inside the same
+`resize()` call, the engine then asks `js_get_max_tilesize()` and, if the tile is bigger, fits again
+in a proportionally smaller box. Doing this in the engine means every path that resizes (new game,
+preset change, loading a save, window or zoom changes) gets the cap in one pass. An earlier version
+capped from JavaScript in two passes and kept the limit between calls, which made a 15×12 Palisade
+opened after a 5×5 one far too small; don't reintroduce shell-side size state.
+
+The cap comes from the Display setting "Board size": 76 CSS px per tile (Standard, or
+`STPPC_GAME.maxTile`), 118 (Large), or none (Fill the screen). Resizes come from a `ResizeObserver`
+on the stage and from device-pixel-ratio changes.

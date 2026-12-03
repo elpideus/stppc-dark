@@ -304,6 +304,221 @@
     return days === 1 ? "yesterday" : days + " days ago";
   }
 
+  /* ---------------------------------------------------------------- */
+  /* Display and accessibility settings, shared by every page.        */
+
+  var ACCENTS = [
+    { id: "pink", name: "Pink", hex: "#e6a5d9" }, { id: "mint", name: "Mint", hex: "#8fd9a8" },
+    { id: "blue", name: "Blue", hex: "#8ab8f2" }, { id: "purple", name: "Purple", hex: "#c3a3f0" },
+    { id: "yellow", name: "Yellow", hex: "#f2cf87" }, { id: "red", name: "Red", hex: "#f2898b" },
+    { id: "cyan", name: "Cyan", hex: "#87d3d6" }
+  ];
+  var DISPLAY_DEFAULTS = { contrast: "normal", text: "1", board: "standard",
+                           motion: "system", cvd: false };
+  var displayListeners = [];
+
+  function display() {
+    var d = store.json("display", {});
+    var out = {};
+    Object.keys(DISPLAY_DEFAULTS).forEach(function (k) {
+      out[k] = d[k] !== undefined ? d[k] : DISPLAY_DEFAULTS[k];
+    });
+    return out;
+  }
+  function applyDisplay() {
+    var d = display();
+    root.dataset.contrast = d.contrast;
+    root.dataset.motion = d.motion;
+    root.style.setProperty("--ts", d.text);
+    var game = root.dataset.game;
+    root.dataset.accent = (game && store.get("accent:" + game, "")) ||
+      store.get("accent", "") || "pink";
+  }
+  function setDisplay(patch) {
+    var d = display();
+    Object.keys(patch).forEach(function (k) { d[k] = patch[k]; });
+    store.setJson("display", d);
+    applyDisplay();
+    displayListeners.forEach(function (f) { f(patch); });
+  }
+  function onDisplayChange(f) { displayListeners.push(f); }
+  function setAccent(id, game) {
+    if (game) { if (id) store.set("accent:" + game, id); else store.remove("accent:" + game); }
+    else store.set("accent", id);
+    applyDisplay();
+    displayListeners.forEach(function (f) { f({ accent: id }); });
+  }
+  function accentHex() {
+    return getComputedStyle(root).getPropertyValue("--accent").trim() || "#e6a5d9";
+  }
+  /* A game's own colours: {roleKey: "accent" | "#rrggbb"}. */
+  function gameColours(game) { return store.json("colours:" + game, {}); }
+  function setGameColour(game, key, value) {
+    var c = gameColours(game);
+    if (value) c[key] = value; else delete c[key];
+    if (Object.keys(c).length) store.setJson("colours:" + game, c);
+    else store.remove("colours:" + game);
+    displayListeners.forEach(function (f) { f({ colours: key }); });
+  }
+  /* Respect the explicit "reduce motion" choice in view transitions too. */
+  window.addEventListener("pageswap", function (ev) {
+    if (ev.viewTransition && display().motion === "reduce") ev.viewTransition.skipTransition();
+  });
+  window.addEventListener("pagereveal", function (ev) {
+    if (ev.viewTransition && display().motion === "reduce") ev.viewTransition.skipTransition();
+  });
+
+  /* The Display sheet. opts.game: {id, name, colourRoles, defaultColour(index)} */
+  function openDisplay(opts) {
+    opts = opts || {};
+    var game = opts.game || null;
+    var d = el("dialog", { class: "sheet display-sheet", "aria-labelledby": "display-title" });
+    var body = el("div", { class: "sheet-body" });
+    d.appendChild(body);
+    body.appendChild(el("h2", { id: "display-title", text: "Display" }));
+
+    function section(title, note) {
+      var sec = el("section", { class: "display-section" });
+      sec.appendChild(el("h3", { text: title }));
+      if (note) sec.appendChild(el("p", { class: "display-note", text: note }));
+      body.appendChild(sec);
+      return sec;
+    }
+    function swatchRow(label, items, current, onPick, extra) {
+      var row = el("div", { class: "swatch-row" });
+      if (label) row.appendChild(el("span", { class: "swatch-label", text: label }));
+      var group = el("div", { class: "accents", role: "radiogroup", "aria-label": label || "Colour" });
+      items.forEach(function (it) {
+        var b = el("button", { class: "accent-swatch" + (it.cls ? " " + it.cls : ""), type: "button",
+          role: "radio", "aria-label": it.name, "data-tip": it.name,
+          "aria-checked": it.value === current ? "true" : "false" });
+        b.style.setProperty("--swatch", it.hex);
+        if (it.icon) b.innerHTML = icon(it.icon);
+        b.addEventListener("click", function () {
+          group.querySelectorAll(".accent-swatch").forEach(function (x) {
+            x.setAttribute("aria-checked", x === b ? "true" : "false");
+          });
+          onPick(it.value);
+        });
+        group.appendChild(b);
+      });
+      if (extra) group.appendChild(extra);
+      row.appendChild(group);
+      return row;
+    }
+    function segmented(label, choices, current, onPick) {
+      var row = el("div", { class: "field-row" });
+      row.appendChild(el("span", { class: "swatch-label", text: label }));
+      var seg = el("div", { class: "segmented", role: "radiogroup", "aria-label": label });
+      choices.forEach(function (c) {
+        var b = el("button", { type: "button", role: "radio", text: c.name,
+          "aria-checked": c.value === current ? "true" : "false" });
+        b.addEventListener("click", function () {
+          seg.querySelectorAll("button").forEach(function (x) {
+            x.setAttribute("aria-checked", x === b ? "true" : "false");
+          });
+          onPick(c.value);
+        });
+        seg.appendChild(b);
+      });
+      row.appendChild(seg);
+      return row;
+    }
+    function toggle(label, note, checked, onChange) {
+      var lab = el("label", { class: "switch-row" });
+      var txt = el("span", { class: "switch-text" });
+      txt.appendChild(el("span", { text: label }));
+      if (note) txt.appendChild(el("small", { text: note }));
+      lab.appendChild(txt);
+      var input = el("input", { class: "switch", type: "checkbox", role: "switch" });
+      input.checked = checked;
+      input.addEventListener("change", function () { onChange(input.checked); });
+      lab.appendChild(input);
+      return lab;
+    }
+
+    var dsp = display();
+    var accentItems = ACCENTS.map(function (a) { return { name: a.name, value: a.id, hex: a.hex }; });
+
+    var acc = section("Accent colour");
+    acc.appendChild(swatchRow(game ? "All puzzles" : null, accentItems, store.get("accent", "") || "pink",
+      function (v) { setAccent(v, null); }));
+    if (game) {
+      acc.appendChild(swatchRow("Only " + game.name,
+        [{ name: "Same as all puzzles", value: "", hex: "transparent", cls: "is-same", icon: "link" }].concat(accentItems),
+        store.get("accent:" + game.id, ""), function (v) { setAccent(v, game.id); }));
+    }
+
+    var a11y = section("Accessibility");
+    a11y.appendChild(toggle("High contrast", "A black board, white lines and brighter colours, with outlined controls.",
+      dsp.contrast === "high", function (on) { setDisplay({ contrast: on ? "high" : "normal" }); }));
+    a11y.appendChild(segmented("Text size", [{ name: "Default", value: "1" }, { name: "Large", value: "1.15" },
+      { name: "Larger", value: "1.3" }], dsp.text, function (v) { setDisplay({ text: v }); }));
+    a11y.appendChild(segmented("Board size", [{ name: "Standard", value: "standard" },
+      { name: "Large", value: "large" }, { name: "Fill the screen", value: "fill" }], dsp.board,
+      function (v) { setDisplay({ board: v }); }));
+    a11y.appendChild(toggle("Colour-blind friendly pieces",
+      "Flood, Same Game, Guess and Map use colours that stay apart with colour blindness.",
+      !!dsp.cvd, function (on) { setDisplay({ cvd: on }); }));
+    a11y.appendChild(toggle("Reduce motion", "Turn off movement in the interface, even if your device doesn't ask.",
+      dsp.motion === "reduce", function (on) { setDisplay({ motion: on ? "reduce" : "system" }); }));
+
+    if (game && game.colourRoles && game.colourRoles.length) {
+      var gc = section(game.name + " colours", "Pick a colour for each part of the board. Accent follows your accent colour.");
+      var mine = gameColours(game.id);
+      var palette = [{ name: "Accent", value: "accent", hex: "var(--accent)", cls: "is-accent" }]
+        .concat(ACCENTS.map(function (a) { return { name: a.name, value: a.hex, hex: a.hex }; }))
+        .concat([{ name: "White", value: "#f2f2f2", hex: "#f2f2f2" }]);
+      game.colourRoles.forEach(function (role) {
+        var key = role.key;
+        var current = mine[key] || "";
+        var items = [{ name: "Default", value: "", hex: game.defaultColour(role.indices[0]), cls: "is-default" }]
+          .concat(palette);
+        var picker = el("label", { class: "accent-swatch is-custom", "data-tip": "Any colour" });
+        var input = el("input", { type: "color", "aria-label": "Any colour for " + role.name,
+          value: /^#/.test(current) ? current : game.defaultColour(role.indices[0]) });
+        picker.innerHTML = icon("plus");
+        picker.appendChild(input);
+        var isCustom = /^#/.test(current) && !palette.some(function (p) { return p.value === current; });
+        if (isCustom) { picker.style.setProperty("--swatch", current); picker.setAttribute("aria-checked", "true"); }
+        var row = swatchRow(role.name, items, isCustom ? null : current, function (v) {
+          picker.removeAttribute("aria-checked");
+          setGameColour(game.id, key, v);
+        }, picker);
+        input.addEventListener("input", function () {
+          row.querySelectorAll(".accent-swatch").forEach(function (x) { x.setAttribute("aria-checked", "false"); });
+          picker.setAttribute("aria-checked", "true");
+          picker.style.setProperty("--swatch", input.value);
+          setGameColour(game.id, key, input.value);
+        });
+        gc.appendChild(row);
+      });
+      var reset = el("button", { class: "btn btn-tonal", type: "button", text: "Reset " + game.name + " colours" });
+      reset.addEventListener("click", function () {
+        game.colourRoles.forEach(function (r) { setGameColour(game.id, r.key, ""); });
+        d.close();
+        openDisplay(opts);
+      });
+      gc.appendChild(el("div", { class: "display-reset" })).appendChild(reset);
+    }
+
+    var actions = el("div", { class: "sheet-actions" });
+    var done = el("button", { class: "btn btn-accent", type: "button", text: "Done" });
+    done.addEventListener("click", function () { d.close(); });
+    actions.appendChild(done);
+    body.appendChild(actions);
+    d.addEventListener("click", function (ev) { if (ev.target === d) d.close(); });
+    d.addEventListener("close", function () {
+      hideTip();
+      setTimeout(function () { d.remove(); }, 250);
+      if (opts.onClose) opts.onClose();
+    });
+    document.body.appendChild(d);
+    d.showModal();
+    done.focus({ preventScroll: true });
+    body.scrollTop = 0;
+  }
+
   window.STPPCApp = {
     base: BASE,
     store: store,
@@ -324,6 +539,14 @@
     stats: stats,
     addSolve: addSolve,
     relTime: relTime,
+    accents: ACCENTS,
+    display: display,
+    setDisplay: setDisplay,
+    onDisplayChange: onDisplayChange,
+    setAccent: setAccent,
+    accentHex: accentHex,
+    gameColours: gameColours,
+    openDisplay: openDisplay,
     reducedMotion: window.matchMedia("(prefers-reduced-motion: reduce)").matches
   };
 })();

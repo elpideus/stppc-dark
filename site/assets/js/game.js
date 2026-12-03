@@ -36,8 +36,7 @@
     restoreFrom: null,
     fromLink: false,
     quietErrors: false,
-    mark: false,
-    sizeLimit: null
+    mark: false
   };
 
   /* ---------------------------------------------------------------- */
@@ -326,6 +325,7 @@
       case "help": openHelp(); break;
       case "install": App.install(G.name); break;
       case "mark": toggleMark(); break;
+      case "display": openDisplay(); break;
     }
   }
 
@@ -388,6 +388,41 @@
       b.setAttribute("aria-pressed", state.mark ? "true" : "false");
     });
   }
+
+  /* ---------------------------------------------------------------- */
+  /* Display settings: theme, accessibility and this game's colours.  */
+
+  var lastRaw = null, lastRoles = [];
+  function paletteOptions(withCustom) {
+    var d = App.display();
+    var opts = { contrast: d.contrast, cvd: !!d.cvd, custom: {} };
+    if (withCustom) {
+      var mine = App.gameColours(G.id);
+      var accent = App.accentHex();
+      (G.colourRoles || []).forEach(function (role) {
+        var v = mine[role.key];
+        if (!v) return;
+        role.indices.forEach(function (i) { opts.custom[i] = v === "accent" ? accent : v; });
+      });
+    }
+    return opts;
+  }
+  function defaultColour(index) {
+    if (!lastRaw) return "#888888";
+    return window.STPPCPalette.map(lastRaw, lastRoles, G.id, paletteOptions(false))[index];
+  }
+  function openDisplay() {
+    App.openDisplay({ game: { id: G.id, name: G.name, colourRoles: G.colourRoles,
+                              defaultColour: defaultColour },
+                      onClose: focusBoard });
+  }
+  App.onDisplayChange(function (patch) {
+    if (!engine || !state.ready) return;
+    if ("contrast" in patch || "cvd" in patch || "colours" in patch || "accent" in patch)
+      engine.repaint();
+    else if ("board" in patch || "text" in patch)
+      requestRescale();
+  });
 
   /* ---------------------------------------------------------------- */
   /* Help sheet.                                                      */
@@ -472,20 +507,7 @@
     rescaleQueued = true;
     requestAnimationFrame(function () {
       rescaleQueued = false;
-      state.sizeLimit = null;
       engine.rescale();
-      /* Cap the tile size: on a big monitor a 5x5 grid should not fill
-       * the whole height with 250px tiles. */
-      var dpr = window.devicePixelRatio || 1;
-      var tile = engine.tilesize() * engine.feScale() / dpr;
-      if (tile > MAX_TILE_CSS && canvas) {
-        var f = MAX_TILE_CSS / tile;
-        state.sizeLimit = {
-          w: canvas.clientWidth * f + 2,
-          h: canvas.clientHeight * f + 2
-        };
-        engine.rescale();
-      }
     });
   }
   if (window.ResizeObserver) new ResizeObserver(requestRescale).observe(fit);
@@ -592,7 +614,9 @@
       document.querySelectorAll("[data-cmd='solve']").forEach(function (b) { b.hidden = !can; });
     },
     mapPalette: function (raw, roles) {
-      return window.STPPCPalette.map(raw, roles, G.id);
+      lastRaw = raw.slice();
+      lastRoles = roles;
+      return window.STPPCPalette.map(raw, roles, G.id, paletteOptions(true));
     },
     onIds: function (desc, seed) {
       var firstIds = state.desc === null;
@@ -619,12 +643,14 @@
       statusEl.textContent = text || "";
     },
     stageSize: function () {
-      var w = fit.clientWidth, h = fit.clientHeight;
-      if (state.sizeLimit) {
-        w = Math.min(w, state.sizeLimit.w);
-        h = Math.min(h, state.sizeLimit.h);
-      }
-      return { w: w, h: h };
+      return { w: fit.clientWidth, h: fit.clientHeight };
+    },
+    /* The engine caps tiles at this size (CSS px; 0 = fill the stage).
+     * On a big monitor a 5x5 grid shouldn't grow 250px tiles. */
+    maxTileCss: function () {
+      var board = App.display().board;
+      if (board === "fill") return 0;
+      return board === "large" ? Math.round(MAX_TILE_CSS * 1.55) : MAX_TILE_CSS;
     },
     onCanvasSize: function () {},
     requestRescale: requestRescale,

@@ -33,7 +33,9 @@ const argv = process.argv.slice(2);
 const SHOTS = argv.includes("--shots");
 const CHECK = argv.includes("--check");
 const CONFORM = argv.includes("--conformance");
-const only = argv.filter((a) => !a.startsWith("--"));
+/* --display '{"contrast":"high"}' applies Display settings for --shots. */
+const DISPLAY = argv.includes("--display") ? argv[argv.indexOf("--display") + 1] : null;
+const only = argv.filter((a, i) => !a.startsWith("--") && argv[i - 1] !== "--display");
 
 const games = JSON.parse(fs.readFileSync(path.join(ROOT, "site/games.json"), "utf8"));
 const ids = Object.keys(games.games).sort().filter((g) => !only.length || only.includes(g));
@@ -252,15 +254,21 @@ if (SHOTS) {
     for (const spec of pages) {
       /* "net:help" opens the help sheet first; "net:more", "net:presets" a menu. */
       const [p, action] = spec.split(":");
+      if (DISPLAY) {
+        await goto(`${ORIGIN}/404.html`);
+        await evaluate(`localStorage.setItem("stppc:display", ${JSON.stringify(DISPLAY)}); true`);
+      }
       await goto(`${ORIGIN}/${p ? p + "/" : ""}`);
       if (p) await until("document.documentElement.classList.contains('is-ready')");
-      const open = { help: "[data-cmd=help]", more: "#more-btn", presets: "#preset-btn", accent: "#appearance-btn" }[action];
+      const open = { help: "[data-cmd=help]", more: "#more-btn", presets: "#preset-btn", accent: "#appearance-btn",
+        display: p ? "#more-menu [data-cmd=display]" : "#appearance-btn" }[action];
       if (open) await evaluate(`document.querySelector(${JSON.stringify(open)}).click(); true`);
       await new Promise((r) => setTimeout(r, 900));
       const full = !p;
       const shot = await page("Page.captureScreenshot", { format: "jpeg", quality: 82, captureBeyondViewport: full,
         ...(full ? { clip: { x: 0, y: 0, width: w, height: await evaluate("document.documentElement.scrollHeight"), scale: label === "phone" ? 0.5 : 0.6 } } : {}) });
-      const file = path.join(dir, `${(p || "library") + (action ? "-" + action : "")}-${label}.jpg`);
+      const tag = DISPLAY ? "-" + Object.values(JSON.parse(DISPLAY)).join("-") : "";
+      const file = path.join(dir, `${(p || "library") + (action ? "-" + action : "")}${tag}-${label}.jpg`);
       fs.writeFileSync(file, Buffer.from(shot.data, "base64"));
       console.log(file);
     }
@@ -273,7 +281,7 @@ for (const id of ids) {
   const savFile = path.join(UP, "icons", id + ".sav");
   const sav = fs.existsSync(savFile) ? fs.readFileSync(savFile, "utf8") : null;
   await goto(`${ORIGIN}/404.html`);
-  await evaluate(`localStorage.clear(); ${sav ? `localStorage.setItem('stppc:save:${id}', ${JSON.stringify(sav)});` : ""} true`);
+  await evaluate(`localStorage.clear(); ${sav ? `localStorage.setItem('stppc:save:${id}', ${JSON.stringify(sav)});` : ""} ${DISPLAY ? `localStorage.setItem('stppc:display', ${JSON.stringify(DISPLAY)});` : ""} true`);
   await goto(`${ORIGIN}/${id}/`);
   await until("document.documentElement.classList.contains('is-ready')");
   await new Promise((r) => setTimeout(r, 400));          /* let any animation settle */
@@ -288,6 +296,10 @@ for (const id of ids) {
     }
     return window.__compose(cv, { crop: crop });
   })()`);
+  sheet.push({ id, thumb: result.thumb });
+  process.stderr.write(`${id} `);
+  /* With --display the run is a review only: leave the shipped media alone. */
+  if (DISPLAY) continue;
   const dir = path.join(MEDIA, id);
   saveDataUrl(path.join(dir, "thumb.png"), result.thumb);
   fs.writeFileSync(path.join(dir, "thumb.json"), JSON.stringify({ w: result.tw, h: result.th }) + "\n");
@@ -296,13 +308,11 @@ for (const id of ids) {
   saveDataUrl(path.join(dir, "icon-180.png"), result.i180);
   saveDataUrl(path.join(dir, "icon-maskable-512.png"), result.m512);
   saveDataUrl(path.join(dir, "icon-32.png"), result.i32);
-  sheet.push({ id, thumb: result.thumb });
-  process.stderr.write(`${id} `);
 }
 process.stderr.write("\n");
 
 /* Site icons from the mark. */
-if (!only.length) {
+if (!only.length && !DISPLAY) {
   await goto(`${ORIGIN}/404.html`);
   const mark = fs.readFileSync(path.join(DIST, "media/_site/mark.svg"), "utf8");
   const icons = await evaluate(`(async function () {
@@ -329,11 +339,12 @@ fs.mkdirSync(OUT, { recursive: true });
 const html = `<!doctype html><body style="margin:0;background:#171717;font:600 13px sans-serif;color:#aaa">
 <div style="display:grid;grid-template-columns:repeat(8,1fr);gap:8px;padding:8px">${sheet.map((s) =>
   `<figure style="margin:0;background:#1c1c1c;border-radius:8px;padding:6px"><img src="${s.thumb}" style="width:100%;height:150px;object-fit:contain"><figcaption>${s.id}</figcaption></figure>`).join("")}</div></body>`;
-fs.writeFileSync(path.join(OUT, "contact.html"), html);
+const sheetName = DISPLAY ? "contact-" + Object.values(JSON.parse(DISPLAY)).join("-") : "contact";
+fs.writeFileSync(path.join(OUT, sheetName + ".html"), html);
 await page("Emulation.setDeviceMetricsOverride", { width: 1600, height: 1000, deviceScaleFactor: 1, mobile: false });
-await goto(`file://${path.join(OUT, "contact.html")}`);
+await goto(`file://${path.join(OUT, sheetName + ".html")}`);
 const shot = await page("Page.captureScreenshot", { format: "png", captureBeyondViewport: true });
-fs.writeFileSync(path.join(OUT, "contact.png"), Buffer.from(shot.data, "base64"));
-console.log(`captured ${sheet.length} games; contact sheet: ${path.join(OUT, "contact.png")}`);
+fs.writeFileSync(path.join(OUT, sheetName + ".png"), Buffer.from(shot.data, "base64"));
+console.log(`captured ${sheet.length} games; contact sheet: ${path.join(OUT, sheetName + ".png")}`);
 
 await shutdown();

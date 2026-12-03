@@ -115,6 +115,14 @@ const games = ids.map((id) => {
     flags: { rbutton: inv.flags.REQUIRE_RBUTTON, numpad: inv.flags.REQUIRE_NUMPAD },
     canSolve: inv.can_solve,
     canText: inv.can_format_as_text_ever,
+    colourRoles: (meta.games[id].colours || []).map((role) => {
+      const indices = role.colours.map((name) => {
+        const i = inv.colour_names.indexOf(name);
+        if (i < 0) throw new Error(`${id}: no colour named ${name}`);
+        return i;
+      });
+      return { key: indices.join(","), name: role.name, indices };
+    }),
   };
 });
 
@@ -188,9 +196,9 @@ function mediaFor(id) {
 /* ------------------------------------------------------------------ */
 /* Page fragments                                                      */
 
-function head({ title, description, base, manifest, icon32, icon180, extra = "" }) {
+function head({ title, description, base, manifest, icon32, icon180, extra = "", game = "" }) {
   return `<!doctype html>
-<html lang="en" data-base="${base}" data-accent="${DEFAULT_ACCENT}">
+<html lang="en" data-base="${base}" data-accent="${DEFAULT_ACCENT}"${game ? ` data-game="${game}"` : ""}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -209,7 +217,7 @@ function head({ title, description, base, manifest, icon32, icon180, extra = "" 
 <link rel="preload" href="${base}assets/fonts/noto-sans-medium.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="${base}assets/fonts/noto-sans-bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${base}${versioned("assets/css/app.css")}">
-<script>try{var a=localStorage.getItem("stppc:accent");if(a)document.documentElement.dataset.accent=a}catch(e){}</script>
+<script>try{var r=document.documentElement,g=r.dataset.game,a=(g&&localStorage.getItem("stppc:accent:"+g))||localStorage.getItem("stppc:accent");if(a)r.dataset.accent=a;var d=JSON.parse(localStorage.getItem("stppc:display")||"{}");if(d.contrast)r.dataset.contrast=d.contrast;if(d.motion)r.dataset.motion=d.motion;if(d.text)r.style.setProperty("--ts",d.text)}catch(e){}</script>
 ${extra}</head>`;
 }
 
@@ -226,6 +234,7 @@ function gamePage(g) {
     flags: g.flags, canSolve: g.canSolve, engine,
     manual: `${MANUAL}${g.docname}.html#${g.docname}`,
     maxTile: g.maxTile,
+    colourRoles: g.colourRoles,
   };
   const touchTips = g.flags.rbutton
     ? "<p>Tap for a left click. Press and hold for a right click, or switch on <strong>Mark</strong> in the bottom bar so every tap acts as a right click.</p>"
@@ -244,6 +253,7 @@ function gamePage(g) {
     description: `${g.objective} Play ${g.name} from Simon Tatham's Portable Puzzle Collection in a dark theme, free and offline.`,
     base, manifest: "manifest.webmanifest",
     icon32: base + versioned(iconDir + "icon-32.png"), icon180: base + versioned(iconDir + "icon-180.png"),
+    game: g.id,
     extra: `<script>window.STPPC_GAME=${JSON.stringify(data)};</script>
 <script defer src="${base}${versioned("assets/js/palette.js")}"></script>
 <script defer src="${base}${versioned("assets/js/common.js")}"></script>
@@ -266,6 +276,7 @@ ${sprite}
     <button class="btn icon-only wide-only" type="button" data-cmd="undo" data-tip="Undo" data-kbd="U" aria-label="Undo" disabled>${ic("undo")}</button>
     <button class="btn icon-only wide-only" type="button" data-cmd="redo" data-tip="Redo" data-kbd="R" aria-label="Redo" disabled>${ic("redo")}</button>
     ${g.canSolve ? `<button class="btn icon-only wide-only" type="button" data-cmd="solve" data-tip="Show the solution" aria-label="Solve">${ic("solve")}</button>` : ""}
+    <button class="btn icon-only wide-only" type="button" data-cmd="display" data-tip="Display and colours" aria-label="Display and colours">${ic("palette")}</button>
     <button class="btn icon-only wide-only" type="button" data-cmd="help" data-tip="How to play" data-kbd="F1" aria-label="How to play">${ic("help")}</button>
     <button class="btn icon-only" id="more-btn" type="button" data-tip="More" aria-label="More">${ic("more")}</button>
   </nav>
@@ -295,6 +306,7 @@ ${sprite}
   <button class="menu-item" type="button" data-cmd="save">${ic("download")}Save to a file</button>
   <button class="menu-item" type="button" data-cmd="load">${ic("upload")}Open a saved file…</button>
   <button class="menu-item" type="button" data-cmd="prefs">${ic("sliders")}Preferences…</button>
+  <button class="menu-item" type="button" data-cmd="display">${ic("palette")}Display and colours…</button>
   <div class="menu-sep" role="separator"></div>
   <button class="menu-item" type="button" data-cmd="install" hidden>${ic("install")}Install ${esc(g.name)} as an app</button>
   <button class="menu-item" type="button" data-cmd="help">${ic("help")}How to play<span class="menu-hint">F1</span></button>
@@ -345,8 +357,6 @@ function libraryPage() {
     .concat(meta.categories.map((c) =>
       `<button class="filter" type="button" data-filter="${c.id}" aria-pressed="false">${esc(c.label)}<span>${counts[c.id]}</span></button>`))
     .join("");
-  const swatches = ["pink", "mint", "blue", "purple", "yellow", "red", "cyan"];
-  const swatchHex = { pink: "#e6a5d9", mint: "#8fd9a8", blue: "#8ab8f2", purple: "#c3a3f0", yellow: "#f2cf87", red: "#f2898b", cyan: "#87d3d6" };
   return `${head({
     title: "STPPC Dark · Simon Tatham's Portable Puzzle Collection",
     description: "All 40 of Simon Tatham's logic puzzles in a clean dark theme. Free, no ads, works offline, and every puzzle installs as its own app.",
@@ -365,7 +375,7 @@ ${sprite}
       <label class="search">${ic("search")}<span class="visually-hidden">Find a puzzle</span>
         <input id="search" type="search" placeholder="Find a puzzle" autocomplete="off" spellcheck="false"><kbd>/</kbd></label>
       <button class="btn" id="install-btn" type="button" hidden data-tip="Install the whole collection as an app">${ic("install")}<span>Install</span></button>
-      <button class="btn icon-only" id="appearance-btn" type="button" data-tip="Accent colour" aria-label="Accent colour">${ic("palette")}</button>
+      <button class="btn icon-only" id="appearance-btn" type="button" data-tip="Display and accessibility" aria-label="Display and accessibility">${ic("palette")}</button>
     </div>
   </header>
 
@@ -409,12 +419,6 @@ ${cards}
   </footer>
 </div>
 
-<div class="menu" id="appearance-menu" aria-label="Accent colour" style="padding:14px">
-  <div class="menu-group" style="padding:0 0 10px">Accent colour</div>
-  <div class="accents" role="radiogroup" aria-label="Accent colour">
-    ${swatches.map((s) => `<button class="accent-swatch" type="button" role="radio" aria-checked="false" aria-label="${s}" data-accent="${s}" style="--swatch:${swatchHex[s]}"></button>`).join("")}
-  </div>
-</div>
 </body>
 </html>
 `;

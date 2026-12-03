@@ -23,7 +23,7 @@ index f168607..ef476ad 100644
    set(CMAKE_C_LINK_FLAGS "${CMAKE_C_LINK_FLAGS} -s WASM=0")
  endif()
 diff --git a/emcc.c b/emcc.c
-index ae90f3c..a9994bd 100644
+index ae90f3c..54f14f0 100644
 --- a/emcc.c
 +++ b/emcc.c
 @@ -59,6 +59,7 @@ extern int js_get_selected_preset(void);
@@ -34,7 +34,15 @@ index ae90f3c..a9994bd 100644
  extern void js_get_date_64(unsigned *p);
  extern void js_update_permalinks(const char *desc, const char *seed);
  extern void js_enable_undo_redo(bool undo, bool redo);
-@@ -127,6 +128,9 @@ void dlg_return_ival(int index, int val);
+@@ -91,6 +92,7 @@ extern void js_canvas_status_bar(drawing *dr, const char *text);
+ extern bool js_canvas_get_preferred_size(int *wp, int *hp);
+ extern void js_canvas_set_size(int w, int h, int fe_scale);
+ extern double js_get_device_pixel_ratio(void);
++extern int js_get_max_tilesize(void);
+ 
+ extern void js_dialog_init(const char *title);
+ extern void js_dialog_string(int i, const char *title, const char *initvalue);
+@@ -127,6 +129,9 @@ void dlg_return_ival(int index, int val);
  void resize_puzzle(int w, int h);
  void restore_puzzle_size(int w, int h);
  void rescale_puzzle(void);
@@ -44,7 +52,35 @@ index ae90f3c..a9994bd 100644
  
  /*
   * Internal forward references.
-@@ -809,6 +813,49 @@ void command(int n)
+@@ -247,6 +252,27 @@ static void resize(void)
+         h /= fe_scale;
+     }
+     midend_size(me, &w, &h, user, dpr);
++
++    /*
++     * STPPC-Dark: cap the tile size. When the puzzle is fitted to a
++     * large area, small grids would otherwise grow huge tiles. The
++     * front end says how big a tile may get, in device pixels (0 for
++     * no limit); if the fit came out bigger, fit again in a box scaled
++     * down by the same ratio. Doing it here covers every resize path
++     * (new game, preset change, load, window resize) in one pass.
++     */
++    if (user) {
++        int cap = js_get_max_tilesize();
++        int ts = midend_tilesize(me) * fe_scale;
++        if (cap > 0 && ts > cap) {
++            int w2 = (int)((double)w * cap / ts) + 1;
++            int h2 = (int)((double)h * cap / ts) + 1;
++            midend_size(me, &w2, &h2, true, dpr);
++            w = w2;
++            h = h2;
++        }
++    }
++
+     js_canvas_set_size(w * fe_scale, h * fe_scale, fe_scale);
+     canvas_w = w * fe_scale;
+     canvas_h = h * fe_scale;
+@@ -809,6 +835,49 @@ void command(int n)
      }
  }
  
@@ -94,7 +130,7 @@ index ae90f3c..a9994bd 100644
  char *get_text_format(void)
  {
      return midend_text_format(me);
-@@ -1044,6 +1091,7 @@ int main(int argc, char **argv)
+@@ -1044,6 +1113,7 @@ int main(int argc, char **argv)
       * Retrieve the game's colours, and convert them into #abcdef type
       * hex ID strings.
       */
@@ -102,7 +138,7 @@ index ae90f3c..a9994bd 100644
      colours = midend_colours(me, &ncolours);
      for (i = 0; i < ncolours; i++) {
          char col[40];
-@@ -1053,6 +1101,7 @@ int main(int argc, char **argv)
+@@ -1053,6 +1123,7 @@ int main(int argc, char **argv)
                  (unsigned)(0.5F + 255 * colours[i*3+2]));
          js_set_colour(i, col);
      }

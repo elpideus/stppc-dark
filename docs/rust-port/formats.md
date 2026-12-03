@@ -134,4 +134,7 @@ Not part of the puzzles, but kept by the site, so worth preserving across an eng
 | `stppc:prefs:<game>` | The preferences text above. |
 | `stppc:progress:<game>` | JSON `{updated, status, moved, preset}` for the library's Continue row. |
 | `stppc:stats:<game>` | JSON `{solved, lastSolved}`: puzzles solved without the Solve button. |
-| `stppc:accent` | The chosen accent colour name. |
+| `stppc:accent` | The chosen accent colour name (all puzzles). |
+| `stppc:accent:<game>` | An accent for this game only, if set. |
+| `stppc:display` | JSON `{contrast: "normal"\|"high", text: "1"\|"1.15"\|"1.3", board: "standard"\|"large"\|"fill", motion: "system"\|"reduce", cvd: bool}`. |
+| `stppc:colours:<game>` | JSON `{roleKey: "accent" \| "#rrggbb"}`, the player's colours; `roleKey` is the role's colour indices joined with commas. |

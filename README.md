@@ -26,6 +26,11 @@ behave exactly like the originals. The interface, the dark palettes and the app 
   progress and what you've solved.
 - **Touch friendly.** Tap, drag, and press-and-hold for right-click. Games that need right-click get
   a **Mark** toggle, and number puzzles get an on-screen keypad.
+- **Accessibility and colours.** A Display sheet on every page: high contrast (black board, white
+  lines, outlined controls), three text sizes, three board sizes up to "fill the screen",
+  colour-blind friendly piece colours for Flood, Same Game, Guess and Map, and an explicit
+  reduce-motion switch. Each game can have its own accent, and 37 games let you recolour the parts
+  of the board that matter (powered wires in Net, bulbs in Light Up, your numbers in Solo…).
 - **Share a puzzle.** "Share this puzzle" gives a link that opens the exact same grid for a friend.
 - Everything from the original: presets, custom sizes, game IDs, random seeds, preferences,
   undo/redo, solve, copy as text, and save and load `.sav` files compatible with the desktop versions.

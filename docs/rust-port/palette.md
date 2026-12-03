@@ -32,6 +32,19 @@ Bevel roles come from the game itself: the STPPC patch records every
 `js_palette_done`. Games that make bevels by hand are listed in the overrides. Colours that leave
 the sRGB gamut keep their hue and lightness and lose chroma until they fit.
 
+## Themes and options
+
+`STPPCPalette.map(hexes, roles, game, opts)` takes:
+
+| Option | Effect |
+|---|---|
+| `contrast: "high"` | The high-contrast theme: board `#000000`, ink `#ffffff`, neutrals pushed apart (faint greys lift to at least OKLCH L 0.14, white fills become dark grey L 0.27 so they stay clear of the black board), inks L 0.82–0.92 with more chroma, tints L 0.38–0.43, bevels ±0.14. Games that bevel their background get a dark grey board (L 0.25) instead of black so both bevel edges show. Hand-tuned fixed colours are pushed lighter and more saturated. |
+| `cvd: true` | Colour-blind friendly pieces: every `tile` colour (Flood, Same Game, Guess, Map) is replaced, in order, by the Okabe–Ito set with its blue and green lifted for a dark board, then three neutrals: `#56b4e9 #e69f00 #1aae82 #f0e442 #3b8fd6 #e8743a #cc79a7 #9a9a9a #e6e6e6 #a6761d`. Map uses its own order (`cvdOrder`). |
+| `custom: {index: "#rrggbb"}` | The player's own colours for this game (Display → "<Game> colours"), applied last. Bevels follow a customised base colour. |
+
+The colour roles a player can change are listed per game in `site/games.json` (`"colours"`, by C
+enum name; the build resolves them to indices and fails on a name that doesn't exist).
+
 ## Per-game overrides
 
 Indices are the game's colour enum (names in `inventory/<game>.json`, `colour_names`).
@@ -44,7 +57,7 @@ Indices are the game's colour enum (names in `inventory/<game>.json`, `colour_na
 | Flood, Guess, Same Game, Map | their piece colours as `tile` | A set of colours that must stay distinct and equally weighted. |
 | Inertia | gem as `ink` | Gems are what you collect; as a tint they faded into the floor. |
 | Light Up | wall `#3a3a3a`, bulb `#f2d391`, lit `#3a3224` | Walls and bulb outlines share one colour, wall numbers and bulbs another; raised grey walls with warm yellow bulbs read as "light". |
-| Mines | bevel roles `[0, 20, 21]` | Builds its highlight and shadow by hand. |
+| Mines | bevel roles `[0, 20, 21]`; high contrast: opened squares `#000000` | Builds its highlight and shadow by hand. In high contrast, black opened squares against raised grey covered ones keep the two clearly apart. |
 | Mosaic | unmarked as `tint` | A fill under clue numbers. |
 | Net, Netslide | wire `#8a8a8a`, powered `#87d3d6` | Powered wires are the bright ones in the dark. |
 | Signpost | region colours 12–75 as `tint` | Region fills under black numbers. |

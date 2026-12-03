@@ -1,51 +1,843 @@
 {
   "categories": [
-    { "id": "numbers", "label": "Numbers" },
-    { "id": "shading", "label": "Shading" },
-    { "id": "lines", "label": "Lines & loops" },
-    { "id": "regions", "label": "Regions" },
-    { "id": "moves", "label": "Moves" }
+    {
+      "id": "numbers",
+      "label": "Numbers"
+    },
+    {
+      "id": "shading",
+      "label": "Shading"
+    },
+    {
+      "id": "lines",
+      "label": "Lines & loops"
+    },
+    {
+      "id": "regions",
+      "label": "Regions"
+    },
+    {
+      "id": "moves",
+      "label": "Moves"
+    }
   ],
   "games": {
-    "blackbox": { "category": "moves" },
-    "bridges": { "category": "lines" },
-    "cube": { "category": "moves" },
-    "dominosa": { "category": "regions", "dark": "Dominoes are drawn light on the dark board." },
-    "fifteen": { "category": "moves" },
-    "filling": { "category": "regions" },
-    "flip": { "category": "moves" },
-    "flood": { "category": "moves" },
-    "galaxies": { "category": "regions", "dark": "Black and white dots swap places in the dark theme: the solid light dots are the black ones." },
-    "guess": { "category": "moves", "dark": "The feedback pegs are inverted: a light peg means right colour in the right place, a dark ringed peg means right colour in the wrong place." },
-    "inertia": { "category": "moves" },
-    "keen": { "category": "numbers" },
-    "lightup": { "category": "shading", "dark": "The black walls are drawn light in the dark theme." },
-    "loopy": { "category": "lines" },
-    "magnets": { "category": "shading" },
-    "map": { "category": "regions" },
-    "mines": { "category": "moves" },
-    "mosaic": { "category": "shading", "dark": "Black and white are inverted in the dark theme: filled squares are light." },
-    "net": { "category": "lines" },
-    "netslide": { "category": "moves" },
-    "palisade": { "category": "regions" },
-    "pattern": { "category": "shading", "dark": "Black and white are inverted in the dark theme: filled squares are light, squares marked empty are dark." },
-    "pearl": { "category": "lines", "dark": "Black and white pearls swap looks in the dark theme: the solid light pearls are the black ones (turn on them), the dark ringed ones are white (go straight through)." },
-    "pegs": { "category": "moves" },
-    "range": { "category": "shading", "dark": "The black squares are drawn light in the dark theme." },
-    "rect": { "category": "regions" },
-    "samegame": { "category": "moves" },
-    "signpost": { "category": "lines" },
-    "singles": { "category": "shading", "dark": "Black and white are inverted in the dark theme: shaded squares are light." },
-    "sixteen": { "category": "moves" },
-    "slant": { "category": "lines" },
-    "solo": { "category": "numbers" },
-    "tents": { "category": "shading" },
-    "towers": { "category": "numbers" },
-    "tracks": { "category": "lines" },
-    "twiddle": { "category": "moves" },
-    "undead": { "category": "numbers" },
-    "unequal": { "category": "numbers" },
-    "unruly": { "category": "shading", "dark": "Black and white are inverted in the dark theme." },
-    "untangle": { "category": "lines" }
+    "blackbox": {
+      "category": "moves",
+      "colours": [
+        {
+          "name": "Balls",
+          "colours": [
+            "COL_BALL"
+          ]
+        },
+        {
+          "name": "The box",
+          "colours": [
+            "COL_COVER"
+          ]
+        }
+      ]
+    },
+    "bridges": {
+      "category": "lines",
+      "colours": [
+        {
+          "name": "Islands and bridges",
+          "colours": [
+            "COL_FOREGROUND"
+          ]
+        },
+        {
+          "name": "Selected island",
+          "colours": [
+            "COL_SELECTED"
+          ]
+        }
+      ]
+    },
+    "cube": {
+      "category": "moves",
+      "colours": [
+        {
+          "name": "Squares to collect",
+          "colours": [
+            "COL_BLUE"
+          ]
+        }
+      ]
+    },
+    "dominosa": {
+      "category": "regions",
+      "dark": "Dominoes are drawn light on the dark board.",
+      "colours": [
+        {
+          "name": "Dominoes",
+          "colours": [
+            "COL_DOMINO"
+          ]
+        },
+        {
+          "name": "Numbers",
+          "colours": [
+            "COL_TEXT"
+          ]
+        }
+      ]
+    },
+    "fifteen": {
+      "category": "moves",
+      "colours": [
+        {
+          "name": "Numbers",
+          "colours": [
+            "COL_TEXT"
+          ]
+        }
+      ]
+    },
+    "filling": {
+      "category": "regions",
+      "colours": [
+        {
+          "name": "Your numbers",
+          "colours": [
+            "COL_USER"
+          ]
+        },
+        {
+          "name": "Finished regions",
+          "colours": [
+            "COL_CORRECT"
+          ]
+        }
+      ]
+    },
+    "flip": {
+      "category": "moves",
+      "colours": [
+        {
+          "name": "Lit squares",
+          "colours": [
+            "COL_RIGHT"
+          ]
+        },
+        {
+          "name": "Unlit squares",
+          "colours": [
+            "COL_WRONG"
+          ]
+        }
+      ]
+    },
+    "flood": {
+      "category": "moves",
+      "colours": [
+        {
+          "name": "Colour 1",
+          "colours": [
+            "COL_1"
+          ]
+        },
+        {
+          "name": "Colour 2",
+          "colours": [
+            "COL_2"
+          ]
+        },
+        {
+          "name": "Colour 3",
+          "colours": [
+            "COL_3"
+          ]
+        },
+        {
+          "name": "Colour 4",
+          "colours": [
+            "COL_4"
+          ]
+        },
+        {
+          "name": "Colour 5",
+          "colours": [
+            "COL_5"
+          ]
+        },
+        {
+          "name": "Colour 6",
+          "colours": [
+            "COL_6"
+          ]
+        },
+        {
+          "name": "Colour 7",
+          "colours": [
+            "COL_7"
+          ]
+        },
+        {
+          "name": "Colour 8",
+          "colours": [
+            "COL_8"
+          ]
+        },
+        {
+          "name": "Colour 9",
+          "colours": [
+            "COL_9"
+          ]
+        },
+        {
+          "name": "Colour 10",
+          "colours": [
+            "COL_10"
+          ]
+        }
+      ]
+    },
+    "galaxies": {
+      "category": "regions",
+      "dark": "Black and white dots swap places in the dark theme: the solid light dots are the black ones.",
+      "colours": [
+        {
+          "name": "Region edges",
+          "colours": [
+            "COL_EDGE"
+          ]
+        }
+      ]
+    },
+    "guess": {
+      "category": "moves",
+      "dark": "The feedback pegs are inverted: a light peg means right colour in the right place, a dark ringed peg means right colour in the wrong place.",
+      "colours": [
+        {
+          "name": "Colour 1",
+          "colours": [
+            "COL_1"
+          ]
+        },
+        {
+          "name": "Colour 2",
+          "colours": [
+            "COL_2"
+          ]
+        },
+        {
+          "name": "Colour 3",
+          "colours": [
+            "COL_3"
+          ]
+        },
+        {
+          "name": "Colour 4",
+          "colours": [
+            "COL_4"
+          ]
+        },
+        {
+          "name": "Colour 5",
+          "colours": [
+            "COL_5"
+          ]
+        },
+        {
+          "name": "Colour 6",
+          "colours": [
+            "COL_6"
+          ]
+        },
+        {
+          "name": "Colour 7",
+          "colours": [
+            "COL_7"
+          ]
+        },
+        {
+          "name": "Colour 8",
+          "colours": [
+            "COL_8"
+          ]
+        },
+        {
+          "name": "Colour 9",
+          "colours": [
+            "COL_9"
+          ]
+        },
+        {
+          "name": "Colour 10",
+          "colours": [
+            "COL_10"
+          ]
+        }
+      ]
+    },
+    "inertia": {
+      "category": "moves",
+      "colours": [
+        {
+          "name": "Gems",
+          "colours": [
+            "COL_GEM"
+          ]
+        },
+        {
+          "name": "Ball",
+          "colours": [
+            "COL_PLAYER"
+          ]
+        },
+        {
+          "name": "Mines",
+          "colours": [
+            "COL_MINE"
+          ]
+        }
+      ]
+    },
+    "keen": {
+      "category": "numbers",
+      "colours": [
+        {
+          "name": "Your numbers",
+          "colours": [
+            "COL_USER"
+          ]
+        },
+        {
+          "name": "Pencil marks",
+          "colours": [
+            "COL_PENCIL"
+          ]
+        },
+        {
+          "name": "Selected square",
+          "colours": [
+            "COL_HIGHLIGHT"
+          ]
+        }
+      ]
+    },
+    "lightup": {
+      "category": "shading",
+      "dark": "In the dark theme the black walls are raised grey squares, and bulbs glow yellow.",
+      "colours": [
+        {
+          "name": "Bulbs and numbers",
+          "colours": [
+            "COL_LIGHT"
+          ]
+        },
+        {
+          "name": "Lit squares",
+          "colours": [
+            "COL_LIT"
+          ]
+        },
+        {
+          "name": "Walls",
+          "colours": [
+            "COL_BLACK"
+          ]
+        }
+      ]
+    },
+    "loopy": {
+      "category": "lines",
+      "colours": [
+        {
+          "name": "Lines and clues",
+          "colours": [
+            "COL_FOREGROUND"
+          ]
+        },
+        {
+          "name": "Undecided lines",
+          "colours": [
+            "COL_LINEUNKNOWN"
+          ]
+        }
+      ]
+    },
+    "magnets": {
+      "category": "shading",
+      "colours": [
+        {
+          "name": "Positive",
+          "colours": [
+            "COL_POSITIVE"
+          ]
+        },
+        {
+          "name": "Negative",
+          "colours": [
+            "COL_NEGATIVE"
+          ]
+        },
+        {
+          "name": "Neutral",
+          "colours": [
+            "COL_NEUTRAL"
+          ]
+        }
+      ]
+    },
+    "map": {
+      "category": "regions",
+      "colours": [
+        {
+          "name": "Colour 1",
+          "colours": [
+            "COL_0"
+          ]
+        },
+        {
+          "name": "Colour 2",
+          "colours": [
+            "COL_1"
+          ]
+        },
+        {
+          "name": "Colour 3",
+          "colours": [
+            "COL_2"
+          ]
+        },
+        {
+          "name": "Colour 4",
+          "colours": [
+            "COL_3"
+          ]
+        }
+      ]
+    },
+    "mines": {
+      "category": "moves",
+      "colours": [
+        {
+          "name": "Flags",
+          "colours": [
+            "COL_FLAG"
+          ]
+        },
+        {
+          "name": "Covered squares",
+          "colours": [
+            "COL_BACKGROUND2"
+          ]
+        }
+      ]
+    },
+    "mosaic": {
+      "category": "shading",
+      "dark": "Black and white are inverted in the dark theme: filled squares are light.",
+      "colours": [
+        {
+          "name": "Filled squares",
+          "colours": [
+            "COL_MARKED"
+          ]
+        },
+        {
+          "name": "Unknown squares",
+          "colours": [
+            "COL_UNMARKED"
+          ]
+        }
+      ]
+    },
+    "net": {
+      "category": "lines",
+      "colours": [
+        {
+          "name": "Powered wires",
+          "colours": [
+            "COL_POWERED"
+          ]
+        },
+        {
+          "name": "Unpowered wires",
+          "colours": [
+            "COL_WIRE"
+          ]
+        },
+        {
+          "name": "Endpoints",
+          "colours": [
+            "COL_ENDPOINT"
+          ]
+        },
+        {
+          "name": "Barriers",
+          "colours": [
+            "COL_BARRIER"
+          ]
+        }
+      ]
+    },
+    "netslide": {
+      "category": "moves",
+      "colours": [
+        {
+          "name": "Powered wires",
+          "colours": [
+            "COL_POWERED"
+          ]
+        },
+        {
+          "name": "Unpowered wires",
+          "colours": [
+            "COL_WIRE"
+          ]
+        },
+        {
+          "name": "Endpoints",
+          "colours": [
+            "COL_ENDPOINT"
+          ]
+        },
+        {
+          "name": "Barriers",
+          "colours": [
+            "COL_BARRIER"
+          ]
+        }
+      ]
+    },
+    "palisade": {
+      "category": "regions",
+      "colours": [
+        {
+          "name": "Borders and clues",
+          "colours": [
+            "COL_GRID"
+          ]
+        },
+        {
+          "name": "Undecided edges",
+          "colours": [
+            "COL_LINE_MAYBE"
+          ]
+        }
+      ]
+    },
+    "pattern": {
+      "category": "shading",
+      "dark": "Black and white are inverted in the dark theme: filled squares are light, squares marked empty are dark.",
+      "colours": [
+        {
+          "name": "Filled squares",
+          "colours": [
+            "COL_FULL"
+          ]
+        },
+        {
+          "name": "Empty squares",
+          "colours": [
+            "COL_EMPTY"
+          ]
+        }
+      ]
+    },
+    "pearl": {
+      "category": "lines",
+      "dark": "Black and white pearls swap looks in the dark theme: the solid light pearls are the black ones (turn on them), the dark ringed ones are white (go straight through)."
+    },
+    "pegs": {
+      "category": "moves",
+      "colours": [
+        {
+          "name": "Pegs",
+          "colours": [
+            "COL_PEG"
+          ]
+        }
+      ]
+    },
+    "range": {
+      "category": "shading",
+      "dark": "The black squares are drawn light in the dark theme."
+    },
+    "rect": {
+      "category": "regions",
+      "colours": [
+        {
+          "name": "Your lines",
+          "colours": [
+            "COL_LINE"
+          ]
+        }
+      ]
+    },
+    "samegame": {
+      "category": "moves",
+      "colours": [
+        {
+          "name": "Colour 1",
+          "colours": [
+            "COL_1"
+          ]
+        },
+        {
+          "name": "Colour 2",
+          "colours": [
+            "COL_2"
+          ]
+        },
+        {
+          "name": "Colour 3",
+          "colours": [
+            "COL_3"
+          ]
+        },
+        {
+          "name": "Colour 4",
+          "colours": [
+            "COL_4"
+          ]
+        },
+        {
+          "name": "Colour 5",
+          "colours": [
+            "COL_5"
+          ]
+        },
+        {
+          "name": "Colour 6",
+          "colours": [
+            "COL_6"
+          ]
+        },
+        {
+          "name": "Colour 7",
+          "colours": [
+            "COL_7"
+          ]
+        },
+        {
+          "name": "Colour 8",
+          "colours": [
+            "COL_8"
+          ]
+        },
+        {
+          "name": "Colour 9",
+          "colours": [
+            "COL_9"
+          ]
+        }
+      ]
+    },
+    "signpost": {
+      "category": "lines"
+    },
+    "singles": {
+      "category": "shading",
+      "dark": "Black and white are inverted in the dark theme: shaded squares are light.",
+      "colours": [
+        {
+          "name": "Shaded squares",
+          "colours": [
+            "COL_BLACK"
+          ]
+        }
+      ]
+    },
+    "sixteen": {
+      "category": "moves",
+      "colours": [
+        {
+          "name": "Numbers",
+          "colours": [
+            "COL_TEXT"
+          ]
+        }
+      ]
+    },
+    "slant": {
+      "category": "lines",
+      "colours": [
+        {
+          "name": "Slashes",
+          "colours": [
+            "COL_SLANT1",
+            "COL_SLANT2"
+          ]
+        }
+      ]
+    },
+    "solo": {
+      "category": "numbers",
+      "colours": [
+        {
+          "name": "Your numbers",
+          "colours": [
+            "COL_USER"
+          ]
+        },
+        {
+          "name": "Pencil marks",
+          "colours": [
+            "COL_PENCIL"
+          ]
+        },
+        {
+          "name": "Selected square",
+          "colours": [
+            "COL_HIGHLIGHT"
+          ]
+        }
+      ]
+    },
+    "tents": {
+      "category": "shading",
+      "colours": [
+        {
+          "name": "Tents",
+          "colours": [
+            "COL_TENT"
+          ]
+        },
+        {
+          "name": "Trees",
+          "colours": [
+            "COL_TREELEAF"
+          ]
+        },
+        {
+          "name": "Grass",
+          "colours": [
+            "COL_GRASS"
+          ]
+        }
+      ]
+    },
+    "towers": {
+      "category": "numbers",
+      "colours": [
+        {
+          "name": "Your numbers",
+          "colours": [
+            "COL_USER"
+          ]
+        },
+        {
+          "name": "Pencil marks",
+          "colours": [
+            "COL_PENCIL"
+          ]
+        },
+        {
+          "name": "Selected square",
+          "colours": [
+            "COL_HIGHLIGHT"
+          ]
+        }
+      ]
+    },
+    "tracks": {
+      "category": "lines",
+      "colours": [
+        {
+          "name": "Track",
+          "colours": [
+            "COL_TRACK"
+          ]
+        },
+        {
+          "name": "Sleepers",
+          "colours": [
+            "COL_SLEEPER"
+          ]
+        }
+      ]
+    },
+    "twiddle": {
+      "category": "moves",
+      "colours": [
+        {
+          "name": "Numbers",
+          "colours": [
+            "COL_TEXT"
+          ]
+        }
+      ]
+    },
+    "undead": {
+      "category": "numbers",
+      "colours": [
+        {
+          "name": "Ghosts",
+          "colours": [
+            "COL_GHOST"
+          ]
+        },
+        {
+          "name": "Zombies",
+          "colours": [
+            "COL_ZOMBIE"
+          ]
+        },
+        {
+          "name": "Vampires",
+          "colours": [
+            "COL_VAMPIRE"
+          ]
+        }
+      ]
+    },
+    "unequal": {
+      "category": "numbers",
+      "colours": [
+        {
+          "name": "Your numbers",
+          "colours": [
+            "COL_GUESS"
+          ]
+        },
+        {
+          "name": "Pencil marks",
+          "colours": [
+            "COL_PENCIL"
+          ]
+        }
+      ]
+    },
+    "unruly": {
+      "category": "shading",
+      "dark": "Black and white are inverted in the dark theme.",
+      "colours": [
+        {
+          "name": "Dark squares",
+          "colours": [
+            "COL_0"
+          ]
+        },
+        {
+          "name": "Light squares",
+          "colours": [
+            "COL_1"
+          ]
+        }
+      ]
+    },
+    "untangle": {
+      "category": "lines",
+      "colours": [
+        {
+          "name": "Points",
+          "colours": [
+            "COL_POINT"
+          ]
+        },
+        {
+          "name": "Lines",
+          "colours": [
+            "COL_LINE"
+          ]
+        }
+      ]
+    }
   }
 }

@@ -96,51 +96,90 @@
   function lchOf(hex) { return toLch(hexToRgb(hex)); }
 
   /* ---------------------------------------------------------------- */
-  /* Theme anchors (from the Elpideus palette).                       */
+  /* Themes. "normal" follows the Elpideus desktop palette; "high" is   */
+  /* the high-contrast option: a black board, white ink, brighter and   */
+  /* more saturated colours, deeper bevels.                              */
 
-  var SURFACE = lchOf("#1c1c1c");   /* the board stage */
-  var INK = lchOf("#e6e6e6");       /* what black ink becomes */
-  var DEEP = lchOf("#0a0a0a");      /* what pure white becomes */
   var NEUTRAL_C = 0.03;             /* below this chroma a colour is grey */
   var FILL_L = 0.82;                /* chromatic colours lighter than this are fills */
-  var BEVEL = 0.075;                /* lightness step of bevel highlights/shadows */
 
-  function mapNeutral(c, bgL) {
+  var THEMES = {
+    normal: {
+      surface: lchOf("#1c1c1c"),    /* the board stage */
+      ink: lchOf("#e6e6e6"),        /* what black ink becomes */
+      deep: lchOf("#0a0a0a").L,     /* what pure white becomes */
+      darkGamma: 0.85,
+      lightSide: "below",           /* lighter-than-background greys go darker */
+      ink_L: [0.71, 0.15], ink_C: [0.55, 0.05, 0.14],
+      tint_L: [0.36, 0.05], tint_C: [0.45, 0.025, 0.07],
+      tile_L: [0.6, 0.25], tile_C: [0.6, 0.05, 0.15],
+      bevel: 0.075, bevelFloor: 0.06
+    },
+    high: {
+      surface: lchOf("#000000"),
+      ink: lchOf("#ffffff"),
+      deep: 0.27,                   /* white fills: dark grey, clear of the black board */
+      darkGamma: 0.75,
+      darkFloor: 0.14,              /* even faint greys stay visible */
+      lightSide: "above",
+      ink_L: [0.82, 0.1], ink_C: [0.8, 0.08, 0.2],
+      tint_L: [0.43, 0.05], tint_C: [0.6, 0.04, 0.1],
+      tile_L: [0.66, 0.26], tile_C: [0.8, 0.08, 0.2],
+      bevel: 0.14, bevelFloor: 0,
+      /* Games that bevel their background (raised tiles) get a dark grey
+       * board instead of black, so both bevel edges show. */
+      bevelSurface: 0.25
+    }
+  };
+
+  function clamp(x, lo, hi) { return Math.max(lo, Math.min(hi, x)); }
+
+  function mapNeutral(T, c, bgL) {
     var L;
     if (c.L <= bgL) {
-      var t = (bgL - c.L) / bgL;
-      L = SURFACE.L + (INK.L - SURFACE.L) * Math.pow(t, 0.85);
+      var t = Math.pow((bgL - c.L) / bgL, T.darkGamma);
+      var lo = T.darkFloor !== undefined && t > 0.001 ? T.darkFloor : T.surface.L;
+      L = lo + (T.ink.L - lo) * t;
     } else {
-      var u = (c.L - bgL) / Math.max(1e-6, 1 - bgL);
-      L = SURFACE.L - (SURFACE.L - DEEP.L) * Math.pow(u, 0.8);
+      var u = Math.pow((c.L - bgL) / Math.max(1e-6, 1 - bgL), 0.8);
+      L = T.surface.L + (T.deep - T.surface.L) * u;
     }
     return lchToHex(L, c.C, c.h);
   }
-  function mapInk(c) {
-    var t = Math.max(0, Math.min(1, (FILL_L - c.L) / FILL_L));
-    var L = 0.71 + 0.15 * t;
-    var C = Math.max(0.05, Math.min(0.14, c.C * 0.55));
-    return lchToHex(L, C, c.h);
+  function mapInk(T, c) {
+    var t = clamp((FILL_L - c.L) / FILL_L, 0, 1);
+    return lchToHex(T.ink_L[0] + T.ink_L[1] * t,
+                    clamp(c.C * T.ink_C[0], T.ink_C[1], T.ink_C[2]), c.h);
   }
-  function mapTint(c) {
-    var u = Math.max(0, Math.min(1, (c.L - FILL_L) / (1 - FILL_L)));
-    var L = 0.36 - 0.05 * u;
-    var C = Math.max(0.025, Math.min(0.07, c.C * 0.45));
-    return lchToHex(L, C, c.h);
+  function mapTint(T, c) {
+    var u = clamp((c.L - FILL_L) / (1 - FILL_L), 0, 1);
+    return lchToHex(T.tint_L[0] - T.tint_L[1] * u,
+                    clamp(c.C * T.tint_C[0], T.tint_C[1], T.tint_C[2]), c.h);
   }
-  function mapTile(c) {
-    var L = 0.6 + 0.25 * Math.max(0, Math.min(1, (c.L - 0.42) / 0.56));
-    var C = Math.max(0.05, Math.min(0.15, c.C * 0.6));
-    return lchToHex(L, C, c.h);
+  function mapTile(T, c) {
+    var L = T.tile_L[0] + T.tile_L[1] * clamp((c.L - 0.42) / 0.56, 0, 1);
+    return lchToHex(L, clamp(c.C * T.tile_C[0], T.tile_C[1], T.tile_C[2]), c.h);
   }
-  function mapAuto(c, bgL) {
-    if (c.C < NEUTRAL_C) return mapNeutral(c, bgL);
-    return c.L >= FILL_L ? mapTint(c) : mapInk(c);
+  function mapAuto(T, c, bgL) {
+    if (c.C < NEUTRAL_C) return mapNeutral(T, c, bgL);
+    return c.L >= FILL_L ? mapTint(T, c) : mapInk(T, c);
   }
-  function shift(hex, dL) {
+  function shift(T, hex, dL) {
     var c = lchOf(hex);
-    return lchToHex(Math.max(0.06, c.L + dL), c.C, c.h);
+    return lchToHex(Math.max(T.bevelFloor, c.L + dL), c.C, c.h);
   }
+  /* Hand-tuned colours, pushed apart for high contrast. */
+  function boost(hex) {
+    var c = lchOf(hex);
+    var L = c.L < 0.5 ? c.L + 0.08 : Math.min(1, c.L + 0.1);
+    return lchToHex(L, c.C * 1.25, c.h);
+  }
+
+  /* Colour-blind friendly pieces: the Okabe-Ito set (distinct for the
+   * common colour vision deficiencies), with its blue and green lifted
+   * for a dark board, then three neutrals for games with more pieces. */
+  var CVD_PIECES = ["#56b4e9", "#e69f00", "#1aae82", "#f0e442", "#3b8fd6",
+                    "#e8743a", "#cc79a7", "#9a9a9a", "#e6e6e6", "#a6761d"];
 
   /* ---------------------------------------------------------------- */
   /* Per-game exceptions. Indices refer to the game's own colour enum  */
@@ -175,8 +214,9 @@
     /* Light Up: walls become raised grey; bulbs (and the wall numbers,
      * which share their colour) glow warm yellow. */
     lightup: { fixed: { 2: "#3a3a3a", 3: "#f2d391", 4: "#3a3224" } },
-    map: { classes: classes(range(2, 5), "tile") },
-    mines: { roles: [[0, 20, 21]] },
+    map: { classes: classes(range(2, 5), "tile"), cvdOrder: [1, 0, 3, 6] },
+    /* Mines, high contrast: opened squares black, covered ones raised grey. */
+    mines: { roles: [[0, 20, 21]], high: { fixed: { 1: "#000000" } } },
     mosaic: { classes: { 1: "tint" } },
     /* Net and Netslide: unpowered wire dim, powered wire bright cyan. */
     net: { fixed: { 3: "#8a8a8a", 5: "#87d3d6" } },
@@ -187,46 +227,87 @@
     untangle: { background: 1 }
   };
 
-  function mapPalette(hexes, roles, game) {
+  /*
+   * opts.contrast  "normal" (default) or "high"
+   * opts.cvd       true: colour-blind friendly piece colours
+   * opts.custom    {index: "#rrggbb"}: the player's own colours, last word
+   */
+  function mapPalette(hexes, roles, game, opts) {
+    opts = opts || {};
+    var T = THEMES[opts.contrast === "high" ? "high" : "normal"];
+    var high = T === THEMES.high;
     var ov = OVERRIDES[game] || {};
+    if (high && ov.high) {
+      var merged = {};
+      Object.keys(ov).forEach(function (k) { merged[k] = ov[k]; });
+      merged.fixed = {};
+      Object.keys(ov.fixed || {}).forEach(function (k) { merged.fixed[k] = ov.fixed[k]; });
+      Object.keys(ov.high.fixed || {}).forEach(function (k) { merged.fixed[k] = ov.high.fixed[k]; });
+      ov = merged;
+    }
     var lch = hexes.map(lchOf);
     var bg = ov.background !== undefined ? ov.background : 0;
     var bgL = lch[bg].L;
     var allRoles = (roles || []).concat(ov.roles || []);
     var cls = ov.classes || {};
-    var fixed = ov.fixed || {};
+    var fixed = {};
+    var highFixed = (high && ov.high && ov.high.fixed) || {};
+    Object.keys(ov.fixed || {}).forEach(function (i) {
+      fixed[i] = high && !highFixed[i] ? boost(ov.fixed[i]) : ov.fixed[i];
+    });
+    if (opts.cvd) {
+      var order = ov.cvdOrder || CVD_PIECES.map(function (_, i) { return i; });
+      Object.keys(cls).filter(function (i) { return cls[i] === "tile"; })
+        .map(Number).sort(function (a, b) { return a - b; })
+        .forEach(function (idx, n) {
+          var pick = CVD_PIECES[order[n % order.length]];
+          fixed[idx] = high ? boost(pick) : pick;
+        });
+    }
+    var custom = opts.custom || {};
+    Object.keys(custom).forEach(function (i) { fixed[i] = custom[i]; });
     var bevel = {};
     allRoles.forEach(function (r) {
       if (r[1] >= 0) bevel[r[1]] = true;
       if (r[2] >= 0) bevel[r[2]] = true;
     });
 
+    var bgBevelled = allRoles.some(function (r) { return r[0] === bg; });
+    var surfaceL = T.bevelSurface !== undefined && bgBevelled ? T.bevelSurface : T.surface.L;
     var out = hexes.map(function (hex, i) {
       if (fixed[i]) return fixed[i];
-      if (i === bg) return lchToHex(SURFACE.L, SURFACE.C, SURFACE.h);
+      if (i === bg) return lchToHex(surfaceL, T.surface.C, T.surface.h);
       if (bevel[i]) return null;              /* filled in below */
       var c = lch[i];
       switch (cls[i]) {
-        case "neutral": return mapNeutral(c, bgL);
-        case "ink": return mapInk(c);
-        case "tint": return mapTint(c);
-        case "tile": return mapTile(c);
-        default: return mapAuto(c, bgL);
+        case "neutral": return mapNeutral(T, c, bgL);
+        case "ink": return mapInk(T, c);
+        case "tint": return mapTint(T, c);
+        case "tile": return mapTile(T, c);
+        default: return mapAuto(T, c, bgL);
       }
     });
 
     allRoles.forEach(function (r) {
       var base = out[r[0]];
-      if (r[1] >= 0 && !fixed[r[1]]) out[r[1]] = shift(base, BEVEL);
-      if (r[2] >= 0 && !fixed[r[2]]) out[r[2]] = shift(base, -BEVEL);
+      if (r[1] >= 0 && !fixed[r[1]]) out[r[1]] = shift(T, base, T.bevel);
+      if (r[2] >= 0 && !fixed[r[2]]) out[r[2]] = shift(T, base, -T.bevel);
     });
     return out.map(function (c, i) {
-      return c || mapAuto(lch[i], bgL);
+      return c || mapAuto(T, lch[i], bgL);
     });
+  }
+
+  /* Which games have coloured pieces the colour-blind option changes. */
+  function hasPieces(game) {
+    var cls = (OVERRIDES[game] || {}).classes || {};
+    return Object.keys(cls).some(function (i) { return cls[i] === "tile"; });
   }
 
   window.STPPCPalette = {
     map: mapPalette,
+    hasPieces: hasPieces,
+    cvdPieces: CVD_PIECES,
     overrides: OVERRIDES,
     lchOf: lchOf,
     lchToHex: lchToHex

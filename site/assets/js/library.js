@@ -122,25 +122,10 @@
   onScroll();
 
   /* ---------------------------------------------------------------- */
-  /* Accent colour.                                                    */
+  /* Display and accessibility.                                        */
 
-  App.bindMenu($("#appearance-btn"), $("#appearance-menu"), { align: "end" });
-  function syncSwatches() {
-    var current = root.dataset.accent;
-    $$(".accent-swatch").forEach(function (s) {
-      s.setAttribute("aria-checked", s.dataset.accent === current ? "true" : "false");
-    });
-  }
-  $$(".accent-swatch").forEach(function (s) {
-    s.addEventListener("click", function (ev) {
-      ev.stopPropagation();
-      root.dataset.accent = s.dataset.accent;
-      App.store.set("accent", s.dataset.accent);
-      syncSwatches();
-      movePill(false);
-    });
-  });
-  syncSwatches();
+  $("#appearance-btn").addEventListener("click", function () { App.openDisplay(); });
+  App.onDisplayChange(function () { movePill(false); });
 
   /* ---------------------------------------------------------------- */
   /* Install and offline.                                              */

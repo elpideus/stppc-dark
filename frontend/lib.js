@@ -77,7 +77,9 @@ addToLibrary({
             roles.push([getValue(roles_ptr + 12*i, 'i32'),
                         getValue(roles_ptr + 12*i + 4, 'i32'),
                         getValue(roles_ptr + 12*i + 8, 'i32')]);
-        colours = STPPC.mapPalette(raw_colours.slice(0, ncolours), roles);
+        raw_colours.length = ncolours;
+        palette_roles = roles;
+        colours = STPPC.mapPalette(raw_colours, roles);
     },
 
     /* ------------------------------------------------------------------
@@ -313,6 +315,10 @@ addToLibrary({
     },
     js_get_device_pixel_ratio: function() {
         return window.devicePixelRatio || 1;
+    },
+    /* Largest tile, in device pixels, the shell wants (0: no limit). */
+    js_get_max_tilesize: function() {
+        return Math.round(STPPC.maxTileCss() * (window.devicePixelRatio || 1));
     },
 
     /* ------------------------------------------------------------------
