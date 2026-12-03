@@ -1,0 +1,509 @@
+{
+ "name": "Solo",
+ "htmlhelp_topic": "solo",
+ "winhelp_topic": "games.solo",
+ "can_configure": true,
+ "can_solve": true,
+ "can_format_as_text_ever": true,
+ "can_print": true,
+ "can_print_in_colour": false,
+ "wants_statusbar": false,
+ "is_timed": false,
+ "has_get_prefs": true,
+ "has_request_keys": true,
+ "has_cursor_location": true,
+ "preferred_tilesize": 48,
+ "flags": {
+  "raw": 3072,
+  "SOLVE_ANIMATES": false,
+  "REQUIRE_RBUTTON": true,
+  "REQUIRE_NUMPAD": true,
+  "STYLUS_SUPPORT": false,
+  "button_beats_bits": 0
+ },
+ "default_params": "3x3",
+ "default_cparams": "3x3",
+ "preset_id_limit": 16,
+ "presets": [
+  {
+   "title": "2x2 Trivial",
+   "id": 0,
+   "params": "2x2",
+   "cparams": "2x2"
+  },
+  {
+   "title": "2x3 Basic",
+   "id": 1,
+   "params": "2x3db",
+   "cparams": "2x3"
+  },
+  {
+   "title": "3x3 Trivial",
+   "id": 2,
+   "params": "3x3",
+   "cparams": "3x3"
+  },
+  {
+   "title": "3x3 Basic",
+   "id": 3,
+   "params": "3x3db",
+   "cparams": "3x3"
+  },
+  {
+   "title": "3x3 Basic X",
+   "id": 4,
+   "params": "3x3xdb",
+   "cparams": "3x3x"
+  },
+  {
+   "title": "3x3 Intermediate",
+   "id": 5,
+   "params": "3x3di",
+   "cparams": "3x3"
+  },
+  {
+   "title": "3x3 Advanced",
+   "id": 6,
+   "params": "3x3da",
+   "cparams": "3x3"
+  },
+  {
+   "title": "3x3 Advanced X",
+   "id": 7,
+   "params": "3x3xda",
+   "cparams": "3x3x"
+  },
+  {
+   "title": "3x3 Extreme",
+   "id": 8,
+   "params": "3x3de",
+   "cparams": "3x3"
+  },
+  {
+   "title": "3x3 Unreasonable",
+   "id": 9,
+   "params": "3x3du",
+   "cparams": "3x3"
+  },
+  {
+   "title": "3x3 Killer",
+   "id": 10,
+   "params": "3x3ka",
+   "cparams": "3x3k"
+  },
+  {
+   "title": "9 Jigsaw Basic",
+   "id": 11,
+   "params": "9jdb",
+   "cparams": "9j"
+  },
+  {
+   "title": "9 Jigsaw Basic X",
+   "id": 12,
+   "params": "9jxdb",
+   "cparams": "9jx"
+  },
+  {
+   "title": "9 Jigsaw Advanced",
+   "id": 13,
+   "params": "9jda",
+   "cparams": "9j"
+  },
+  {
+   "title": "3x4 Basic",
+   "id": 14,
+   "params": "3x4db",
+   "cparams": "3x4"
+  },
+  {
+   "title": "4x4 Basic",
+   "id": 15,
+   "params": "4x4db",
+   "cparams": "4x4"
+  }
+ ],
+ "settings_title": "Solo configuration",
+ "settings": [
+  {
+   "name": "Columns of sub-blocks",
+   "kw": null,
+   "type": "string",
+   "value": "3"
+  },
+  {
+   "name": "Rows of sub-blocks",
+   "kw": null,
+   "type": "string",
+   "value": "3"
+  },
+  {
+   "name": "\"X\" (require every number in each main diagonal)",
+   "kw": null,
+   "type": "boolean",
+   "value": false
+  },
+  {
+   "name": "Jigsaw (irregularly shaped sub-blocks)",
+   "kw": null,
+   "type": "boolean",
+   "value": false
+  },
+  {
+   "name": "Killer (digit sums)",
+   "kw": null,
+   "type": "boolean",
+   "value": false
+  },
+  {
+   "name": "Symmetry",
+   "kw": null,
+   "type": "choices",
+   "choices": [
+    "None",
+    "2-way rotation",
+    "4-way rotation",
+    "2-way mirror",
+    "2-way diagonal mirror",
+    "4-way mirror",
+    "4-way diagonal mirror",
+    "8-way mirror"
+   ],
+   "value": 1
+  },
+  {
+   "name": "Difficulty",
+   "kw": null,
+   "type": "choices",
+   "choices": [
+    "Trivial",
+    "Basic",
+    "Intermediate",
+    "Advanced",
+    "Extreme",
+    "Unreasonable"
+   ],
+   "value": 0
+  }
+ ],
+ "prefs": [
+  {
+   "name": "Keyboard shortcuts without Ctrl",
+   "kw": "one-key-shortcuts",
+   "type": "boolean",
+   "value": true
+  },
+  {
+   "name": "Keep mouse highlight after changing a pencil mark",
+   "kw": "pencil-keep-highlight",
+   "type": "boolean",
+   "value": false
+  }
+ ],
+ "ncolours": 9,
+ "colours": [
+  "#e6e6e6",
+  "#cfcfcf",
+  "#000000",
+  "#000000",
+  "#008a00",
+  "#b3b3b3",
+  "#ff0000",
+  "#7373e6",
+  "#737317"
+ ],
+ "highlight_roles": [],
+ "request_keys_default": [
+  {
+   "button": 49,
+   "label": "1"
+  },
+  {
+   "button": 50,
+   "label": "2"
+  },
+  {
+   "button": 51,
+   "label": "3"
+  },
+  {
+   "button": 52,
+   "label": "4"
+  },
+  {
+   "button": 53,
+   "label": "5"
+  },
+  {
+   "button": 54,
+   "label": "6"
+  },
+  {
+   "button": 55,
+   "label": "7"
+  },
+  {
+   "button": 56,
+   "label": "8"
+  },
+  {
+   "button": 57,
+   "label": "9"
+  },
+  {
+   "button": 8,
+   "label": "Clear"
+  }
+ ],
+ "samples": [
+  {
+   "preset": "2x2 Trivial",
+   "params": "2x2",
+   "seed": "stppc-conformance-0",
+   "generate_ms": 0.0,
+   "random_seed_id": "2x2#stppc-conformance-0",
+   "game_id": "2x2:4f2_2f1",
+   "text": "4 . | . .\n. . | . 2\n----+----\n2 . | . .\n. . | . 1\n",
+   "size_at_preferred_tilesize": [
+    241,
+    241
+   ],
+   "status_after_solve": 1,
+   "solved_text": "4 2 | 1 3\n1 3 | 4 2\n----+----\n2 1 | 3 4\n3 4 | 2 1\n",
+   "save": "SAVEFILE:41:Simon Tatham's Portable Puzzle Collection\nVERSION :1:1\nGAME    :4:Solo\nPARAMS  :3:2x2\nCPARAMS :3:2x2\nSEED    :19:stppc-conformance-0\nDESC    :7:4f2_2f1\nAUXINFO :64:d628375a187b79c7a3d78826f2ef314bb00f60781ae848b9a2ebe255d224b3cb\nNSTATES :1:2\nSTATEPOS:1:2\nSOLVE   :32:S4,2,1,3,1,3,4,2,2,1,3,4,3,4,2,1\n"
+  },
+  {
+   "preset": "2x3 Basic",
+   "params": "2x3db",
+   "seed": "stppc-conformance-1",
+   "generate_ms": 0.1,
+   "random_seed_id": "2x3db#stppc-conformance-1",
+   "game_id": "2x3:a4a5b6b4b2j1b6b2b3a5a",
+   "text": ". 4 . | 5 . .\n6 . . | 4 . .\n------+------\n2 . . | . . .\n. . . | . . 1\n------+------\n. . 6 | . . 2\n. . 3 | . 5 .\n",
+   "size_at_preferred_tilesize": [
+    337,
+    337
+   ],
+   "status_after_solve": 1,
+   "solved_text": "3 4 2 | 5 1 6\n6 1 5 | 4 2 3\n------+------\n2 6 1 | 3 4 5\n5 3 4 | 2 6 1\n------+------\n4 5 6 | 1 3 2\n1 2 3 | 6 5 4\n"
+  },
+  {
+   "preset": "3x3 Trivial",
+   "params": "3x3",
+   "seed": "stppc-conformance-2",
+   "generate_ms": 0.4,
+   "random_seed_id": "3x3#stppc-conformance-2",
+   "game_id": "3x3:a6a1d8_5e4a6_1_8b2a9c9b1c4b6_2a4_3b4c3b6c8a6b4_5_6a9e2_2d1a7a",
+   "text": ". 6 . | 1 . . | . . 8\n5 . . | . . . | 4 . 6\n1 8 . | . 2 . | 9 . .\n------+-------+------\n. 9 . | . 1 . | . . 4\n. . 6 | 2 . 4 | 3 . .\n4 . . | . 3 . | . 6 .\n------+-------+------\n. . 8 | . 6 . | . 4 5\n6 . 9 | . . . | . . 2\n2 . . | . . 1 | . 7 .\n",
+   "size_at_preferred_tilesize": [
+    481,
+    481
+   ],
+   "status_after_solve": 1,
+   "solved_text": "9 6 4 | 1 5 3 | 7 2 8\n5 3 2 | 7 9 8 | 4 1 6\n1 8 7 | 4 2 6 | 9 5 3\n------+-------+------\n7 9 3 | 6 1 5 | 2 8 4\n8 5 6 | 2 7 4 | 3 9 1\n4 2 1 | 8 3 9 | 5 6 7\n------+-------+------\n3 7 8 | 9 6 2 | 1 4 5\n6 1 9 | 5 4 7 | 8 3 2\n2 4 5 | 3 8 1 | 6 7 9\n"
+  },
+  {
+   "preset": "3x3 Basic",
+   "params": "3x3db",
+   "seed": "stppc-conformance-3",
+   "generate_ms": 0.5,
+   "random_seed_id": "3x3db#stppc-conformance-3",
+   "game_id": "3x3:7a8e3h9b4_7_2_3a5a3d5e1_8a7_3e6d8a1a5_6_8_7b9h8e1a2",
+   "text": "7 . 8 | . . . | . . 3\n. . . | . . . | . . 9\n. . 4 | 7 2 3 | . 5 .\n------+-------+------\n3 . . | . . 5 | . . .\n. . 1 | 8 . 7 | 3 . .\n. . . | 6 . . | . . 8\n------+-------+------\n. 1 . | 5 6 8 | 7 . .\n9 . . | . . . | . . .\n8 . . | . . . | 1 . 2\n",
+   "size_at_preferred_tilesize": [
+    481,
+    481
+   ],
+   "status_after_solve": 1,
+   "solved_text": "7 2 8 | 1 5 9 | 4 6 3\n1 3 5 | 4 8 6 | 2 7 9\n6 9 4 | 7 2 3 | 8 5 1\n------+-------+------\n3 8 9 | 2 4 5 | 6 1 7\n4 6 1 | 8 9 7 | 3 2 5\n5 7 2 | 6 3 1 | 9 4 8\n------+-------+------\n2 1 3 | 5 6 8 | 7 9 4\n9 4 7 | 3 1 2 | 5 8 6\n8 5 6 | 9 7 4 | 1 3 2\n"
+  },
+  {
+   "preset": "3x3 Basic X",
+   "params": "3x3xdb",
+   "seed": "stppc-conformance-4",
+   "generate_ms": 0.5,
+   "random_seed_id": "3x3xdb#stppc-conformance-4",
+   "game_id": "3x3x:b2b3b4_9b6a2_7e9d5e9b1a1e2a2b1e8d7e1_2a6b7_7b8b6b",
+   "text": "_ . 2 | . . 3 | . . 4\n9 _ . | 6 . 2 | 7 _ .\n. . _ | 9 . . | _ . 5\n------+-------+------\n. . . | _ . 9 | . . 1\n. 1 . | . _ . | . 2 .\n2 . . | 1 . _ | . . .\n------+-------+------\n8 . _ | . . 7 | _ . .\n. _ 1 | 2 . 6 | . _ 7\n7 . . | 8 . . | 6 . _\n",
+   "size_at_preferred_tilesize": [
+    481,
+    481
+   ],
+   "status_after_solve": 1,
+   "solved_text": "6 8 2 | 5 7 3 | 9 1 4\n9 4 5 | 6 1 2 | 7 3 8\n1 3 7 | 9 4 8 | 2 6 5\n------+-------+------\n5 6 8 | 3 2 9 | 4 7 1\n3 1 9 | 7 8 4 | 5 2 6\n2 7 4 | 1 6 5 | 3 8 9\n------+-------+------\n8 2 6 | 4 9 7 | 1 5 3\n4 5 1 | 2 3 6 | 8 9 7\n7 9 3 | 8 5 1 | 6 4 2\n"
+  },
+  {
+   "preset": "3x3 Intermediate",
+   "params": "3x3di",
+   "seed": "stppc-conformance-5",
+   "generate_ms": 7.6,
+   "random_seed_id": "3x3di#stppc-conformance-5",
+   "game_id": "3x3:a2d5b8d1_3c9_4a5_8e5_1_3d9b6a2b5d9_5_1e8_1a7_5c1_4d9b9d3a",
+   "text": ". 2 . | . . . | 5 . .\n8 . . | . . 1 | 3 . .\n. 9 4 | . 5 8 | . . .\n------+-------+------\n. . 5 | 1 3 . | . . .\n9 . . | 6 . 2 | . . 5\n. . . | . 9 5 | 1 . .\n------+-------+------\n. . . | 8 1 . | 7 5 .\n. . 1 | 4 . . | . . 9\n. . 9 | . . . | . 3 .\n",
+   "size_at_preferred_tilesize": [
+    481,
+    481
+   ],
+   "status_after_solve": 1,
+   "solved_text": "1 2 6 | 3 4 7 | 5 9 8\n8 5 7 | 9 6 1 | 3 4 2\n3 9 4 | 2 5 8 | 6 1 7\n------+-------+------\n2 7 5 | 1 3 4 | 9 8 6\n9 1 3 | 6 8 2 | 4 7 5\n4 6 8 | 7 9 5 | 1 2 3\n------+-------+------\n6 3 2 | 8 1 9 | 7 5 4\n5 8 1 | 4 7 3 | 2 6 9\n7 4 9 | 5 2 6 | 8 3 1\n"
+  },
+  {
+   "preset": "3x3 Advanced",
+   "params": "3x3da",
+   "seed": "stppc-conformance-6",
+   "generate_ms": 32.0,
+   "random_seed_id": "3x3da#stppc-conformance-6",
+   "game_id": "3x3:a3_2a7b8a4c5a9b5b2d4c7c4b6_1a4a7_5b5c8c6d2b9b7a9c1a9b3a4_6a",
+   "text": ". 3 2 | . 7 . | . 8 .\n4 . . | . 5 . | 9 . .\n5 . . | 2 . . | . . 4\n------+-------+------\n. . . | 7 . . | . 4 .\n. 6 1 | . 4 . | 7 5 .\n. 5 . | . . 8 | . . .\n------+-------+------\n6 . . | . . 2 | . . 9\n. . 7 | . 9 . | . . 1\n. 9 . | . 3 . | 4 6 .\n",
+   "size_at_preferred_tilesize": [
+    481,
+    481
+   ],
+   "status_after_solve": 1,
+   "solved_text": "9 3 2 | 4 7 1 | 6 8 5\n4 1 8 | 3 5 6 | 9 2 7\n5 7 6 | 2 8 9 | 3 1 4\n------+-------+------\n3 8 9 | 7 2 5 | 1 4 6\n2 6 1 | 9 4 3 | 7 5 8\n7 5 4 | 1 6 8 | 2 9 3\n------+-------+------\n6 4 3 | 5 1 2 | 8 7 9\n8 2 7 | 6 9 4 | 5 3 1\n1 9 5 | 8 3 7 | 4 6 2\n"
+  },
+  {
+   "preset": "3x3 Advanced X",
+   "params": "3x3xda",
+   "seed": "stppc-conformance-7",
+   "generate_ms": 4.0,
+   "random_seed_id": "3x3xda#stppc-conformance-7",
+   "game_id": "3x3x:a1a6_3b7a4g6f1a9_2d6a1k7a2d8_8a9f5g3a2b6_9a4a",
+   "text": "_ 1 . | 6 3 . | . 7 _\n4 _ . | . . . | . _ 6\n. . _ | . . . | 1 . 9\n------+-------+------\n2 . . | _ . 6 | . 1 .\n. . . | . _ . | . . .\n. 7 . | 2 . _ | . . 8\n------+-------+------\n8 . 9 | . . . | _ . .\n5 _ . | . . . | . _ 3\n_ 2 . | . 6 9 | . 4 _\n",
+   "size_at_preferred_tilesize": [
+    481,
+    481
+   ],
+   "status_after_solve": 1,
+   "solved_text": "9 1 8 | 6 3 2 | 4 7 5\n4 5 7 | 9 1 8 | 2 3 6\n6 3 2 | 4 7 5 | 1 8 9\n------+-------+------\n2 8 4 | 3 9 6 | 5 1 7\n3 9 5 | 7 8 1 | 6 2 4\n1 7 6 | 2 5 4 | 3 9 8\n------+-------+------\n8 6 9 | 1 4 3 | 7 5 2\n5 4 1 | 8 2 7 | 9 6 3\n7 2 3 | 5 6 9 | 8 4 1\n"
+  },
+  {
+   "preset": "3x3 Extreme",
+   "params": "3x3de",
+   "seed": "stppc-conformance-8",
+   "generate_ms": 27.1,
+   "random_seed_id": "3x3de#stppc-conformance-8",
+   "game_id": "3x3:b4a3b7a6d7_9b1d6a2b9a4a1e8a2a5e3a8a9b4a7d9b2_5d3a5b1a6b",
+   "text": ". . 4 | . 3 . | . 7 .\n6 . . | . . 7 | 9 . .\n1 . . | . . 6 | . 2 .\n------+-------+------\n. 9 . | 4 . 1 | . . .\n. . 8 | . 2 . | 5 . .\n. . . | 3 . 8 | . 9 .\n------+-------+------\n. 4 . | 7 . . | . . 9\n. . 2 | 5 . . | . . 3\n. 5 . | . 1 . | 6 . .\n",
+   "size_at_preferred_tilesize": [
+    481,
+    481
+   ],
+   "status_after_solve": 1,
+   "solved_text": "9 2 4 | 1 3 5 | 8 7 6\n6 3 5 | 2 8 7 | 9 1 4\n1 8 7 | 9 4 6 | 3 2 5\n------+-------+------\n2 9 3 | 4 5 1 | 7 6 8\n4 7 8 | 6 2 9 | 5 3 1\n5 1 6 | 3 7 8 | 4 9 2\n------+-------+------\n8 4 1 | 7 6 3 | 2 5 9\n7 6 2 | 5 9 4 | 1 8 3\n3 5 9 | 8 1 2 | 6 4 7\n"
+  },
+  {
+   "preset": "3x3 Unreasonable",
+   "params": "3x3du",
+   "seed": "stppc-conformance-9",
+   "generate_ms": 53.0,
+   "random_seed_id": "3x3du#stppc-conformance-9",
+   "game_id": "3x3:9b4b6d1a8_9c3_4a1a5c5b3c7a7c5c8a1c8b3c9a6a3_2c5_3a7d6b7b1",
+   "text": "9 . . | 4 . . | 6 . .\n. . 1 | . 8 9 | . . .\n3 4 . | 1 . 5 | . . .\n------+-------+------\n5 . . | 3 . . | . 7 .\n7 . . | . 5 . | . . 8\n. 1 . | . . 8 | . . 3\n------+-------+------\n. . . | 9 . 6 | . 3 2\n. . . | 5 3 . | 7 . .\n. . 6 | . . 7 | . . 1\n",
+   "size_at_preferred_tilesize": [
+    481,
+    481
+   ],
+   "status_after_solve": 1,
+   "solved_text": "9 8 2 | 4 7 3 | 6 1 5\n6 5 1 | 2 8 9 | 3 4 7\n3 4 7 | 1 6 5 | 8 2 9\n------+-------+------\n5 6 8 | 3 9 1 | 2 7 4\n7 2 3 | 6 5 4 | 1 9 8\n4 1 9 | 7 2 8 | 5 6 3\n------+-------+------\n8 7 5 | 9 1 6 | 4 3 2\n1 9 4 | 5 3 2 | 7 8 6\n2 3 6 | 8 4 7 | 9 5 1\n"
+  },
+  {
+   "preset": "3x3 Killer",
+   "params": "3x3ka",
+   "seed": "stppc-conformance-10",
+   "generate_ms": 2.7,
+   "random_seed_id": "3x3ka#stppc-conformance-10",
+   "game_id": "3x3k:zzzc,a___b_____a___a_a__a______a_____aa______a______a____aaabaa_a_a___aa_____b_a__baaa___aaa__ab_abcaaa_,15a6_9_16_10b8_11_4c11a14c10a7_12b15_3_12a9a9_16_13b13b5c6_10a15b10_9b16_6_7a11b31_7b23b15c11h",
+   "size_at_preferred_tilesize": [
+    481,
+    481
+   ],
+   "status_after_solve": 1
+  },
+  {
+   "preset": "9 Jigsaw Basic",
+   "params": "9jdb",
+   "seed": "stppc-conformance-11",
+   "generate_ms": 7.6,
+   "random_seed_id": "9jdb#stppc-conformance-11",
+   "game_id": "9j:a9_2f6d1d8a3c6b2_5c8c4e2c9c1_7b1c7a3d2d1f7_4a,bg_ba_abbbb_ad_ab__aaacbe_f_ecd_b_a_a__aaab_b_aab_ab__a_bda",
+   "text": ".   9   2 | .   .   .   .   .   .\n          |   +-----------+      \n6   .   . | . | .   1   . | .   .\n  +---+   +---+           +------\n. | 8 | .   3 | .   .   . | 6   .\n--+   +-------+---+       +---+  \n.   2 | 5   .   . | .   8   . | .\n--+   +---+       +-----------+  \n. | 4   . | .   .   .   .   2 | .\n  |       +-----------+---+   |  \n. | .   9 | .   .   . | 1 | 7 | .\n  +---+   +---+       |   +---+  \n.   1 | .   . | .   7 | .   3   .\n      +-------+   +---+----------\n.   . | .   2   . | .   .   .   1\n      +---+   +---+              \n.   .   . | . | .   .   7   4   .\n",
+   "size_at_preferred_tilesize": [
+    481,
+    481
+   ],
+   "status_after_solve": 1,
+   "solved_text": "8   9   2 | 7   6   4   5   1   3\n          |   +-----------+      \n6   7   4 | 9 | 5   1   3 | 8   2\n  +---+   +---+           +------\n5 | 8 | 1   3 | 7   2   4 | 6   9\n--+   +-------+---+       +---+  \n1   2 | 5   4   3 | 6   8   9 | 7\n--+   +---+       +-----------+  \n3 | 4   7 | 8   1   9   6   2 | 5\n  |       +-----------+---+   |  \n2 | 3   9 | 6   8   5 | 1 | 7 | 4\n  +---+   +---+       |   +---+  \n4   1 | 6   5 | 9   7 | 2   3   8\n      +-------+   +---+----------\n7   6 | 3   2   4 | 8   9   5   1\n      +---+   +---+              \n9   5   8 | 1 | 2   3   7   4   6\n"
+  },
+  {
+   "preset": "9 Jigsaw Basic X",
+   "params": "9jxdb",
+   "seed": "stppc-conformance-12",
+   "generate_ms": 413.4,
+   "random_seed_id": "9jxdb#stppc-conformance-12",
+   "game_id": "9jx:k4b1a8g5_3_1a3d2a4i1a9d6a8_4_2g9a7b1k,baeac_____bb_ddc___dbc_aaebcbbabc__bca_bbac_aca_abbbabc",
+   "text": "_   .   . | .   . | .   .   .   _\n          |       |              \n.   _   4 | .   . | 1   .   8   .\n  +---+   |   +---+   +----------\n. | . | _ | . | . | . | 5   3   1\n  |   +---+   |   +---+          \n. | 3   .   _ | . | _   2   .   4\n--+---+-------+   +-------+      \n.   . | .   .   _   .   . | .   .\n      +---+   +---+   +---+------\n1   .   9 | _ | . | _ | .   6   .\n          +---+   +---+          \n8   4   2 | .   .   . | _   .   .\n------+   +-------+   +---+      \n.   9 | . | 7   . | .   1 | _   .\n      +---+       |       +---+  \n_   .   .   .   . | .   .   . | _\n",
+   "size_at_preferred_tilesize": [
+    481,
+    481
+   ],
+   "status_after_solve": 1,
+   "solved_text": "6   1   3 | 8   2 | 9   4   5   7\n          |       |              \n9   2   4 | 5   7 | 1   3   8   6\n  +---+   |   +---+   +----------\n7 | 6 | 8 | 4 | 9 | 2 | 5   3   1\n  |   +---+   |   +---+          \n5 | 3   1   9 | 8 | 6   2   7   4\n--+---+-------+   +-------+      \n3   5 | 7   2   1   4   6 | 9   8\n      +---+   +---+   +---+------\n1   7   9 | 3 | 4 | 5 | 8   6   2\n          +---+   +---+          \n8   4   2 | 6   5   3 | 7   1   9\n------+   +-------+   +---+      \n2   9 | 6 | 7   3 | 8   1 | 4   5\n      +---+       |       +---+  \n4   8   5   1   6 | 7   9   2 | 3\n"
+  },
+  {
+   "preset": "9 Jigsaw Advanced",
+   "params": "9jda",
+   "seed": "stppc-conformance-13",
+   "generate_ms": 123.4,
+   "random_seed_id": "9jda#stppc-conformance-13",
+   "game_id": "9j:c2f9j4_8a1_5_3i7_4_9c6_8_2i8_5_4a2_9j6f7c,cabcaba_aabb_aac__a_b_ac__b___cacfa___dccc___a__fa_abaabcec",
+   "text": ".   .   .   2 | .   . | .   .   .\n--+           +---+   +---+      \n. | 9   .   .   . | .   . | .   .\n  +---+-------+   |       |      \n.   . | .   4 | 8 | .   1 | 5   3\n  +---+       +---+       +---+  \n. | .   .   . | .   .   . | . | .\n  +---+       +-----------+   |  \n7   4 | 9   . | .   .   6   8 | 2\n  +---+       +---+           +--\n. | . | .   . | . | .   .   . | .\n  |   +---+---+   +-------+   |  \n8 | 5   4 | .   2   9   . | . | .\n  |       +---+   +---+   +---+  \n. | .   .   . | . | . | . | 6   .\n--+       +---+   |   +---+      \n.   .   . | .   . | 7   .   .   .\n",
+   "size_at_preferred_tilesize": [
+    481,
+    481
+   ],
+   "status_after_solve": 1,
+   "solved_text": "4   1   5   2 | 7   3 | 8   9   6\n--+           +---+   +---+      \n5 | 9   3   7   6 | 8   2 | 1   4\n  +---+-------+   |       |      \n9   2 | 7   4 | 8 | 6   1 | 5   3\n  +---+       +---+       +---+  \n3 | 8   6   1 | 9   4   5 | 2 | 7\n  +---+       +-----------+   |  \n7   4 | 9   5 | 3   1   6   8 | 2\n  +---+       +---+           +--\n6 | 7 | 2   3 | 1 | 5   9   4 | 8\n  |   +---+---+   +-------+   |  \n8 | 5   4 | 6   2   9   3 | 7 | 1\n  |       +---+   +---+   +---+  \n1 | 3   8   9 | 4 | 2 | 7 | 6   5\n--+       +---+   |   +---+      \n2   6   1 | 8   5 | 7   4   3   9\n"
+  },
+  {
+   "preset": "3x4 Basic",
+   "params": "3x4db",
+   "seed": "stppc-conformance-14",
+   "generate_ms": 1.4,
+   "random_seed_id": "3x4db#stppc-conformance-14",
+   "game_id": "3x4:a11_4b6a2a3_7a7c4g6_12a8b1a4d4_9c7_8i12a9a4a2_1a11a2_10e12_9e11_7a10a6_5a2a10a3i12_4c5_1d5a2b10a6_1g4c9a2_1a7a9b8_3a",
+   "text": ". b 4 . | . 6 . 2 | . 3 7 .\n7 . . . | 4 . . . | . . . .\n6 c . 8 | . . 1 . | 4 . . .\n--------+---------+--------\n. 4 9 . | . . 7 8 | . . . .\n. . . . | . c . 9 | . 4 . 2\n1 . b . | 2 a . . | . . . c\n--------+---------+--------\n9 . . . | . . b 7 | . a . 6\n5 . 2 . | a . 3 . | . . . .\n. . . . | c 4 . . | . 5 1 .\n--------+---------+--------\n. . . 5 | . 2 . . | a . 6 1\n. . . . | . . . 4 | . . . 9\n. 2 1 . | 7 . 9 . | . 8 3 .\n",
+   "size_at_preferred_tilesize": [
+    625,
+    625
+   ],
+   "status_after_solve": 1,
+   "solved_text": "a b 4 9 | 8 6 c 2 | 1 3 7 5\n7 1 5 2 | 4 3 a b | 6 9 c 8\n6 c 3 8 | 9 7 1 5 | 4 2 a b\n--------+---------+--------\n2 4 9 c | 6 b 7 8 | 3 1 5 a\n3 8 6 a | 1 c 5 9 | 7 4 b 2\n1 5 b 7 | 2 a 4 3 | 8 6 9 c\n--------+---------+--------\n9 3 c 1 | 5 8 b 7 | 2 a 4 6\n5 6 2 4 | a 9 3 1 | b c 8 7\n8 7 a b | c 4 2 6 | 9 5 1 3\n--------+---------+--------\n4 9 7 5 | 3 2 8 c | a b 6 1\nc a 8 3 | b 1 6 4 | 5 7 2 9\nb 2 1 6 | 7 5 9 a | c 8 3 4\n"
+  },
+  {
+   "preset": "4x4 Basic",
+   "params": "4x4db",
+   "seed": "stppc-conformance-15",
+   "generate_ms": 8.0,
+   "random_seed_id": "4x4db#stppc-conformance-15",
+   "game_id": "4x4:a16c3_1e9_5a13c4a6c10d8_16_5e11a2c1a7_15b9a7a10_16_13_5_12a4_14_11a3h9a15a8_4a9a2_7a16a4g10_16_12a14c11_10b8_5f15_5_12c13a7b14b1b6a14c3_16_10f5_12b15_1c13a3_11_15g7a5a12_1a4a9_3a1a5h8a8_6_9a1_7_2_5_16a3a15b13_5a1c3a8e6_7_4d6c15a8c10a12_2e7_1c9a",
+   "text": ". g . . | . 3 1 . | . . . . | 9 5 . d\n. . . 4 | . 6 . . | . a . . | . . 8 g\n5 . . . | . . b . | 2 . . . | 1 . 7 f\n. . 9 . | 7 . a g | d 5 c . | 4 e b .\n--------+---------+---------+--------\n3 . . . | . . . . | . 9 . f | . 8 4 .\n9 . 2 7 | . g . 4 | . . . . | . . . a\ng c . e | . . . b | a . . 8 | 5 . . .\n. . . f | 5 c . . | . d . 7 | . . e .\n--------+---------+---------+--------\n. 1 . . | 6 . e . | . . 3 g | a . . .\n. . . 5 | c . . f | 1 . . . | d . 3 b\nf . . . | . . . . | 7 . 5 . | c 1 . 4\n. 9 3 . | 1 . 5 . | . . . . | . . . 8\n--------+---------+---------+--------\n. 8 6 9 | . 1 7 2 | 5 g . 3 | . f . .\nd 5 . 1 | . . . 3 | . 8 . . | . . . 6\n7 4 . . | . . 6 . | . . f . | 8 . . .\na . c 2 | . . . . | . 7 1 . | . . 9 .\n",
+   "size_at_preferred_tilesize": [
+    817,
+    817
+   ],
+   "status_after_solve": 1,
+   "solved_text": "b g 7 c | 2 3 1 e | f 6 8 4 | 9 5 a d\n1 3 f 4 | d 6 9 5 | b a 7 e | 2 c 8 g\n5 e d a | 8 4 b c | 2 3 g 9 | 1 6 7 f\n8 2 9 6 | 7 f a g | d 5 c 1 | 4 e b 3\n--------+---------+---------+--------\n3 d 5 b | a 7 2 6 | c 9 e f | g 8 4 1\n9 6 2 7 | e g 8 4 | 3 1 b 5 | f d c a\ng c 1 e | 9 d f b | a 4 6 8 | 5 3 2 7\n4 a 8 f | 5 c 3 1 | g d 2 7 | 6 b e 9\n--------+---------+---------+--------\nc 1 4 d | 6 b e 7 | 8 f 3 g | a 9 5 2\n2 7 a 5 | c 8 4 f | 1 e 9 6 | d g 3 b\nf b e 8 | 3 9 g d | 7 2 5 a | c 1 6 4\n6 9 3 g | 1 2 5 a | 4 b d c | e 7 f 8\n--------+---------+---------+--------\ne 8 6 9 | 4 1 7 2 | 5 g a 3 | b f d c\nd 5 b 1 | f e c 3 | 9 8 4 2 | 7 a g 6\n7 4 g 3 | b a 6 9 | e c f d | 8 2 1 5\na f c 2 | g 5 d 8 | 6 7 1 b | 3 4 9 e\n"
+  }
+ ],
+ "colour_names": [
+  "COL_BACKGROUND",
+  "COL_XDIAGONALS",
+  "COL_GRID",
+  "COL_CLUE",
+  "COL_USER",
+  "COL_HIGHLIGHT",
+  "COL_ERROR",
+  "COL_PENCIL",
+  "COL_KILLER"
+ ]
+}

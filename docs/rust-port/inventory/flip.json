@@ -1,0 +1,212 @@
+{
+ "name": "Flip",
+ "htmlhelp_topic": "flip",
+ "winhelp_topic": "games.flip",
+ "can_configure": true,
+ "can_solve": true,
+ "can_format_as_text_ever": true,
+ "can_print": false,
+ "can_print_in_colour": false,
+ "wants_statusbar": true,
+ "is_timed": false,
+ "has_get_prefs": false,
+ "has_request_keys": false,
+ "has_cursor_location": true,
+ "preferred_tilesize": 48,
+ "flags": {
+  "raw": 0,
+  "SOLVE_ANIMATES": false,
+  "REQUIRE_RBUTTON": false,
+  "REQUIRE_NUMPAD": false,
+  "STYLUS_SUPPORT": false,
+  "button_beats_bits": 0
+ },
+ "default_params": "5x5c",
+ "default_cparams": "5x5",
+ "preset_id_limit": 6,
+ "presets": [
+  {
+   "title": "3x3 Crosses",
+   "id": 0,
+   "params": "3x3c",
+   "cparams": "3x3"
+  },
+  {
+   "title": "4x4 Crosses",
+   "id": 1,
+   "params": "4x4c",
+   "cparams": "4x4"
+  },
+  {
+   "title": "5x5 Crosses",
+   "id": 2,
+   "params": "5x5c",
+   "cparams": "5x5"
+  },
+  {
+   "title": "3x3 Random",
+   "id": 3,
+   "params": "3x3r",
+   "cparams": "3x3"
+  },
+  {
+   "title": "4x4 Random",
+   "id": 4,
+   "params": "4x4r",
+   "cparams": "4x4"
+  },
+  {
+   "title": "5x5 Random",
+   "id": 5,
+   "params": "5x5r",
+   "cparams": "5x5"
+  }
+ ],
+ "settings_title": "Flip configuration",
+ "settings": [
+  {
+   "name": "Width",
+   "kw": null,
+   "type": "string",
+   "value": "5"
+  },
+  {
+   "name": "Height",
+   "kw": null,
+   "type": "string",
+   "value": "5"
+  },
+  {
+   "name": "Shape type",
+   "kw": null,
+   "type": "choices",
+   "choices": [
+    "Crosses",
+    "Random"
+   ],
+   "value": 0
+  }
+ ],
+ "prefs": [
+  {
+   "name": "Keyboard shortcuts without Ctrl",
+   "kw": "one-key-shortcuts",
+   "type": "boolean",
+   "value": true
+  }
+ ],
+ "ncolours": 7,
+ "colours": [
+  "#e6e6e6",
+  "#4c4c4c",
+  "#ffffff",
+  "#999999",
+  "#999999",
+  "#ff0000",
+  "#cc0000"
+ ],
+ "highlight_roles": [],
+ "request_keys_default": [],
+ "samples": [
+  {
+   "preset": "3x3 Crosses",
+   "params": "3x3c",
+   "seed": "stppc-conformance-0",
+   "generate_ms": 0.0,
+   "random_seed_id": "3x3c#stppc-conformance-0",
+   "game_id": "3x3:d074191345d1644c17058,e30",
+   "text": "+---+---+---+\n|   |   |   |\n| ##|###|## |\n| # | # | # |\n+---+---+---+\n| . | . | . |\n| ..|...|.. |\n| . | . | . |\n+---+---+---+\n| # | # | . |\n| ##|###|.. |\n|   |   |   |\n+---+---+---+\n",
+   "size_at_preferred_tilesize": [
+    192,
+    192
+   ],
+   "status_after_solve": 0,
+   "solved_text": "+---+---+---+\n|   |   |   |\n| ##|###|## |\n| # | # | # |\n+---+---+---+\n| . | . | . |\n| ..|...|.. |\n| . | . | . |\n+---+---+---+\n| # | # | . |\n| ##|###|.. |\n|   |   |   |\n+---+---+---+\n",
+   "save": "SAVEFILE:41:Simon Tatham's Portable Puzzle Collection\nVERSION :1:1\nGAME    :4:Flip\nPARAMS  :4:3x3c\nCPARAMS :4:3x3c\nSEED    :19:stppc-conformance-0\nDESC    :25:d074191345d1644c17058,e30\nNSTATES :1:2\nSTATEPOS:1:2\nSOLVE   :10:S001100111\n"
+  },
+  {
+   "preset": "4x4 Crosses",
+   "params": "4x4c",
+   "seed": "stppc-conformance-1",
+   "generate_ms": 0.0,
+   "random_seed_id": "4x4c#stppc-conformance-1",
+   "game_id": "4x4:c800e400720031008c804e402720131008c804e402720131008c004e00270013,1e81",
+   "text": "+---+---+---+---+\n|   |   |   |   |\n| ..|...|...|## |\n| . | . | . | # |\n+---+---+---+---+\n| # | # | # | . |\n| ##|###|###|.. |\n| # | # | # | . |\n+---+---+---+---+\n| # | . | . | . |\n| ##|...|...|.. |\n| # | . | . | . |\n+---+---+---+---+\n| . | . | . | # |\n| ..|...|...|## |\n|   |   |   |   |\n+---+---+---+---+\n",
+   "size_at_preferred_tilesize": [
+    240,
+    240
+   ],
+   "status_after_solve": 0,
+   "solved_text": "+---+---+---+---+\n|   |   |   |   |\n| ..|...|...|## |\n| . | . | . | # |\n+---+---+---+---+\n| # | # | # | . |\n| ##|###|###|.. |\n| # | # | # | . |\n+---+---+---+---+\n| # | . | . | . |\n| ##|...|...|.. |\n| # | . | . | . |\n+---+---+---+---+\n| . | . | . | # |\n| ..|...|...|## |\n|   |   |   |   |\n+---+---+---+---+\n"
+  },
+  {
+   "preset": "5x5 Crosses",
+   "params": "5x5c",
+   "seed": "stppc-conformance-2",
+   "generate_ms": 0.0,
+   "random_seed_id": "5x5c#stppc-conformance-2",
+   "game_id": "5x5:c400007100001c4000071000018400043100011c400047100011c400046100010c400047100011c4000471000118400043100011c400047100011c400046100010c000047000011c0000470000118,b48e5f8",
+   "text": "+---+---+---+---+---+\n|   |   |   |   |   |\n| ##|...|###|###|.. |\n| # | . | # | # | . |\n+---+---+---+---+---+\n| # | . | . | # | . |\n| ##|...|...|###|.. |\n| # | . | . | # | . |\n+---+---+---+---+---+\n| . | . | # | # | # |\n| ..|...|###|###|## |\n| . | . | # | # | # |\n+---+---+---+---+---+\n| . | . | # | . | # |\n| ..|...|###|...|## |\n| . | . | # | . | # |\n+---+---+---+---+---+\n| # | # | # | # | # |\n| ##|###|###|###|## |\n|   |   |   |   |   |\n+---+---+---+---+---+\n",
+   "size_at_preferred_tilesize": [
+    288,
+    288
+   ],
+   "status_after_solve": 0,
+   "solved_text": "+---+---+---+---+---+\n|   |   |   |   |   |\n| ##|...|###|###|.. |\n| # | . | # | # | . |\n+---+---+---+---+---+\n| # | . | . | # | . |\n| ##|...|...|###|.. |\n| # | . | . | # | . |\n+---+---+---+---+---+\n| . | . | # | # | # |\n| ..|...|###|###|## |\n| . | . | # | # | # |\n+---+---+---+---+---+\n| . | . | # | . | # |\n| ..|...|###|...|## |\n| . | . | # | . | # |\n+---+---+---+---+---+\n| # | # | # | # | # |\n| ##|###|###|###|## |\n|   |   |   |   |   |\n+---+---+---+---+---+\n"
+  },
+  {
+   "preset": "3x3 Random",
+   "params": "3x3r",
+   "seed": "stppc-conformance-3",
+   "generate_ms": 0.2,
+   "random_seed_id": "3x3r#stppc-conformance-3",
+   "game_id": "3x3:d078191265c92c2c170c8,9d8",
+   "text": "+---+---+---+\n|   |   |   |\n| ##|...|.. |\n| # |.  | . |\n+---+---+---+\n| # | # | # |\n| # |###| # |\n| ##|  #|## |\n+---+---+---+\n|  .| # |## |\n| ..|###| # |\n|   |   |   |\n+---+---+---+\n",
+   "size_at_preferred_tilesize": [
+    192,
+    192
+   ],
+   "status_after_solve": 0,
+   "solved_text": "+---+---+---+\n|   |   |   |\n| ##|...|.. |\n| # |.  | . |\n+---+---+---+\n| # | # | # |\n| # |###| # |\n| ##|  #|## |\n+---+---+---+\n|  .| # |## |\n| ..|###| # |\n|   |   |   |\n+---+---+---+\n"
+  },
+  {
+   "preset": "4x4 Random",
+   "params": "4x4r",
+   "seed": "stppc-conformance-4",
+   "generate_ms": 1.0,
+   "random_seed_id": "4x4r#stppc-conformance-4",
+   "game_id": "4x4:cc00e80033003100cc80c4403260132008cc044c02330111008c008e00130033,3013",
+   "text": "+---+---+---+---+\n|   |   |   |   |\n| ..|...| ##|## |\n| ..|.  | ##| # |\n+---+---+---+---+\n| ..|.. | ..| . |\n| ..| . | . |.. |\n| . | . |.. |.  |\n+---+---+---+---+\n| . | . | . | # |\n| ..| . | ..| # |\n| ..|.. | ..| # |\n+---+---+---+---+\n| . |.  |  #|## |\n| ..|...| ##|## |\n|   |   |   |   |\n+---+---+---+---+\n",
+   "size_at_preferred_tilesize": [
+    240,
+    240
+   ],
+   "status_after_solve": 0,
+   "solved_text": "+---+---+---+---+\n|   |   |   |   |\n| ..|...| ##|## |\n| ..|.  | ##| # |\n+---+---+---+---+\n| ..|.. | ..| . |\n| ..| . | . |.. |\n| . | . |.. |.  |\n+---+---+---+---+\n| . | . | . | # |\n| ..| . | ..| # |\n| ..|.. | ..| # |\n+---+---+---+---+\n| . |.  |  #|## |\n| ..|...| ##|## |\n|   |   |   |   |\n+---+---+---+---+\n"
+  },
+  {
+   "preset": "5x5 Random",
+   "params": "5x5r",
+   "seed": "stppc-conformance-5",
+   "generate_ms": 0.5,
+   "random_seed_id": "5x5r#stppc-conformance-5",
+   "game_id": "5x5:c600007180001c2000070800018400043100021c4000c6000018c20004610001086000270000008e000421800118400062100019c8000423000108e000c2100018c000066000009c0000270000318,080d5b0",
+   "text": "+---+---+---+---+---+\n|   |   |   |   |   |\n| ..|...|...|...|## |\n| ..| ..|  .|  .| # |\n+---+---+---+---+---+\n| . |.  |.. | ..| . |\n| ..|...|.. | ..|.. |\n| . | . |   |  .| . |\n+---+---+---+---+---+\n| . |  .|   | # | . |\n| . |...| # | # |.. |\n| ..|   |###| ##| . |\n+---+---+---+---+---+\n| ##| ..| # | . |## |\n| # |...| # | . | # |\n| # |.  |## |...| # |\n+---+---+---+---+---+\n| ##| ..|  #|  #|.. |\n| ##|.. |###|###|.. |\n|   |   |   |   |   |\n+---+---+---+---+---+\n",
+   "size_at_preferred_tilesize": [
+    288,
+    288
+   ],
+   "status_after_solve": 0,
+   "solved_text": "+---+---+---+---+---+\n|   |   |   |   |   |\n| ..|...|...|...|## |\n| ..| ..|  .|  .| # |\n+---+---+---+---+---+\n| . |.  |.. | ..| . |\n| ..|...|.. | ..|.. |\n| . | . |   |  .| . |\n+---+---+---+---+---+\n| . |  .|   | # | . |\n| . |...| # | # |.. |\n| ..|   |###| ##| . |\n+---+---+---+---+---+\n| ##| ..| # | . |## |\n| # |...| # | . | # |\n| # |.  |## |...| # |\n+---+---+---+---+---+\n| ##| ..|  #|  #|.. |\n| ##|.. |###|###|.. |\n|   |   |   |   |   |\n+---+---+---+---+---+\n"
+  }
+ ],
+ "colour_names": [
+  "COL_BACKGROUND",
+  "COL_WRONG",
+  "COL_RIGHT",
+  "COL_GRID",
+  "COL_DIAG",
+  "COL_HINT",
+  "COL_CURSOR"
+ ]
+}

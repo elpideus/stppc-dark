@@ -1,0 +1,213 @@
+{
+ "name": "Same Game",
+ "htmlhelp_topic": "samegame",
+ "winhelp_topic": "games.samegame",
+ "can_configure": true,
+ "can_solve": false,
+ "can_format_as_text_ever": true,
+ "can_print": false,
+ "can_print_in_colour": false,
+ "wants_statusbar": true,
+ "is_timed": false,
+ "has_get_prefs": false,
+ "has_request_keys": false,
+ "has_cursor_location": true,
+ "preferred_tilesize": 32,
+ "flags": {
+  "raw": 0,
+  "SOLVE_ANIMATES": false,
+  "REQUIRE_RBUTTON": false,
+  "REQUIRE_NUMPAD": false,
+  "STYLUS_SUPPORT": false,
+  "button_beats_bits": 0
+ },
+ "default_params": "5x5c3s2",
+ "default_cparams": "5x5c3s2",
+ "preset_id_limit": 5,
+ "presets": [
+  {
+   "title": "5x5, 3 colours",
+   "id": 0,
+   "params": "5x5c3s2",
+   "cparams": "5x5c3s2"
+  },
+  {
+   "title": "10x5, 3 colours",
+   "id": 1,
+   "params": "10x5c3s2",
+   "cparams": "10x5c3s2"
+  },
+  {
+   "title": "15x10, 3 colours",
+   "id": 2,
+   "params": "15x10c3s2",
+   "cparams": "15x10c3s2"
+  },
+  {
+   "title": "15x10, 4 colours",
+   "id": 3,
+   "params": "15x10c4s2",
+   "cparams": "15x10c4s2"
+  },
+  {
+   "title": "20x15, 4 colours",
+   "id": 4,
+   "params": "20x15c4s2",
+   "cparams": "20x15c4s2"
+  }
+ ],
+ "settings_title": "Same Game configuration",
+ "settings": [
+  {
+   "name": "Width",
+   "kw": null,
+   "type": "string",
+   "value": "5"
+  },
+  {
+   "name": "Height",
+   "kw": null,
+   "type": "string",
+   "value": "5"
+  },
+  {
+   "name": "No. of colours",
+   "kw": null,
+   "type": "string",
+   "value": "3"
+  },
+  {
+   "name": "Scoring system",
+   "kw": null,
+   "type": "choices",
+   "choices": [
+    "(n-1)^2",
+    "(n-2)^2"
+   ],
+   "value": 1
+  },
+  {
+   "name": "Ensure solubility",
+   "kw": null,
+   "type": "boolean",
+   "value": true
+  }
+ ],
+ "prefs": [
+  {
+   "name": "Keyboard shortcuts without Ctrl",
+   "kw": "one-key-shortcuts",
+   "type": "boolean",
+   "value": true
+  }
+ ],
+ "ncolours": 14,
+ "colours": [
+  "#d5d5d5",
+  "#0000ff",
+  "#008000",
+  "#ff0000",
+  "#b3b300",
+  "#ff00ff",
+  "#00cccc",
+  "#8080ff",
+  "#33cc33",
+  "#ff8080",
+  "#000000",
+  "#ffffff",
+  "#ffffff",
+  "#adadad"
+ ],
+ "highlight_roles": [
+  [
+   0,
+   12,
+   13
+  ]
+ ],
+ "request_keys_default": [],
+ "samples": [
+  {
+   "preset": "5x5, 3 colours",
+   "params": "5x5c3s2",
+   "seed": "stppc-conformance-0",
+   "generate_ms": 0.0,
+   "random_seed_id": "5x5c3s2#stppc-conformance-0",
+   "game_id": "5x5c3s2:1,3,1,3,1,2,3,2,3,1,2,2,1,1,2,1,3,2,2,3,2,2,3,1,3",
+   "text": "13131\n23231\n22112\n13223\n22313\n",
+   "size_at_preferred_tilesize": [
+    190,
+    190
+   ],
+   "save": "SAVEFILE:41:Simon Tatham's Portable Puzzle Collection\nVERSION :1:1\nGAME    :9:Same Game\nPARAMS  :7:5x5c3s2\nCPARAMS :7:5x5c3s2\nSEED    :19:stppc-conformance-0\nDESC    :49:1,3,1,3,1,2,3,2,3,1,2,2,1,1,2,1,3,2,2,3,2,2,3,1,3\nNSTATES :1:1\nSTATEPOS:1:1\n"
+  },
+  {
+   "preset": "10x5, 3 colours",
+   "params": "10x5c3s2",
+   "seed": "stppc-conformance-1",
+   "generate_ms": 0.1,
+   "random_seed_id": "10x5c3s2#stppc-conformance-1",
+   "game_id": "10x5c3s2:1,2,1,3,2,1,2,1,3,1,1,2,1,3,2,1,3,1,2,1,2,1,2,1,1,3,2,2,3,3,2,3,2,3,2,1,1,1,2,1,1,2,3,1,2,3,2,2,3,1",
+   "text": "1213212131\n1213213121\n2121132233\n2323211121\n1231232231\n",
+   "size_at_preferred_tilesize": [
+    350,
+    190
+   ]
+  },
+  {
+   "preset": "15x10, 3 colours",
+   "params": "15x10c3s2",
+   "seed": "stppc-conformance-2",
+   "generate_ms": 31.2,
+   "random_seed_id": "15x10c3s2#stppc-conformance-2",
+   "game_id": "15x10c3s2:1,1,2,1,3,3,2,2,1,3,2,1,3,2,3,2,3,2,1,1,2,3,2,2,3,2,1,2,3,1,2,3,1,2,2,2,3,3,3,1,3,2,3,3,1,1,2,1,2,1,3,2,1,2,1,3,2,3,2,3,3,3,3,1,3,1,3,1,2,3,1,3,2,1,2,3,2,1,1,3,2,3,3,1,3,1,3,1,1,2,1,3,1,3,2,1,2,2,1,2,3,2,2,3,1,1,3,3,3,2,1,2,2,3,1,1,3,3,2,1,3,2,1,2,3,2,1,3,1,2,3,2,2,1,3,3,2,1,2,3,2,1,3,1,2,1,1,3,2,1",
+   "text": "112133221321323\n232112322321231\n231222333132331\n121213212132323\n333131312313212\n321132331313112\n131321221232231\n133321223113321\n321232131232213\n321232131211321\n",
+   "size_at_preferred_tilesize": [
+    510,
+    350
+   ]
+  },
+  {
+   "preset": "15x10, 4 colours",
+   "params": "15x10c4s2",
+   "seed": "stppc-conformance-3",
+   "generate_ms": 0.1,
+   "random_seed_id": "15x10c4s2#stppc-conformance-3",
+   "game_id": "15x10c4s2:3,4,2,3,1,2,2,3,1,4,1,3,3,1,3,3,4,4,2,4,4,2,1,3,1,2,3,2,1,3,1,2,1,2,3,4,4,1,2,3,3,4,2,3,4,1,2,3,1,2,2,4,3,2,1,2,1,3,3,2,2,3,1,2,3,3,1,4,1,2,1,3,2,2,1,1,3,4,1,4,1,2,4,4,1,3,1,4,3,1,1,4,2,2,3,1,2,3,3,2,3,2,4,4,2,2,1,2,2,4,2,4,1,1,3,1,2,1,3,4,3,1,3,1,3,2,4,3,4,2,3,4,1,3,2,3,4,3,4,2,3,1,1,3,2,1,4,2,4,3",
+   "text": "342312231413313\n344244213123213\n121234412334234\n123122432121332\n231233141213221\n134141244131431\n142231233232442\n212242411312134\n313132434234132\n343423113214243\n",
+   "size_at_preferred_tilesize": [
+    510,
+    350
+   ]
+  },
+  {
+   "preset": "20x15, 4 colours",
+   "params": "20x15c4s2",
+   "seed": "stppc-conformance-4",
+   "generate_ms": 0.1,
+   "random_seed_id": "20x15c4s2#stppc-conformance-4",
+   "game_id": "20x15c4s2:2,3,3,2,3,4,1,1,4,4,3,3,2,2,2,1,2,1,3,4,1,4,1,2,4,2,3,2,4,4,1,3,1,4,3,1,4,3,2,1,1,4,4,3,1,3,1,2,3,1,2,2,1,4,3,2,4,1,3,1,2,2,1,1,4,4,1,3,1,4,1,2,4,3,2,4,3,3,4,2,3,1,3,4,3,4,3,4,1,4,4,1,4,1,4,4,2,1,3,2,3,4,1,3,1,2,4,4,2,1,2,1,1,3,1,1,4,2,2,3,2,2,2,4,2,4,3,1,2,1,3,4,2,1,3,4,4,1,4,4,2,4,1,2,3,2,3,1,3,3,1,3,4,1,3,4,3,3,3,4,1,3,4,4,4,3,1,3,4,2,1,3,1,2,4,1,2,1,3,3,2,4,2,3,1,2,2,1,3,4,2,2,4,3,4,3,3,2,1,2,1,1,3,2,4,1,4,2,3,2,4,2,1,2,2,1,1,2,1,2,4,3,1,1,1,4,2,2,4,1,4,3,4,3,1,4,3,4,2,3,4,1,2,3,2,2,1,4,2,4,2,4,1,2,3,2,3,1,4,3,2,4,2,3,4,2,4,1,2,1,3,2,3,2,1,4,1,2,2,4,3,3,4,1,4,1,3,1,4,4,1,4,1,4,2,2,1,4,4,1",
+   "text": "23323411443322212134\n14124232441314314321\n14431312312214324131\n22114413141243243342\n31343434144141442132\n34131244212113114223\n22242431213421344144\n24123231331341343334\n13444313421312412133\n24231221342243433212\n11324142324212211212\n43111422414343143423\n41232214242412323143\n24234241213232141224\n33414131441414221441\n",
+   "size_at_preferred_tilesize": [
+    670,
+    510
+   ]
+  }
+ ],
+ "colour_names": [
+  "COL_BACKGROUND",
+  "COL_1",
+  "COL_2",
+  "COL_3",
+  "COL_4",
+  "COL_5",
+  "COL_6",
+  "COL_7",
+  "COL_8",
+  "COL_9",
+  "COL_IMPOSSIBLE",
+  "COL_SEL",
+  "COL_HIGHLIGHT",
+  "COL_LOWLIGHT"
+ ]
+}

@@ -1,0 +1,260 @@
+{
+ "name": "Pegs",
+ "htmlhelp_topic": "pegs",
+ "winhelp_topic": "games.pegs",
+ "can_configure": true,
+ "can_solve": false,
+ "can_format_as_text_ever": true,
+ "can_print": false,
+ "can_print_in_colour": false,
+ "wants_statusbar": false,
+ "is_timed": false,
+ "has_get_prefs": false,
+ "has_request_keys": false,
+ "has_cursor_location": true,
+ "preferred_tilesize": 33,
+ "flags": {
+  "raw": 0,
+  "SOLVE_ANIMATES": false,
+  "REQUIRE_RBUTTON": false,
+  "REQUIRE_NUMPAD": false,
+  "STYLUS_SUPPORT": false,
+  "button_beats_bits": 0
+ },
+ "default_params": "7x7cross",
+ "default_cparams": "7x7",
+ "preset_id_limit": 9,
+ "presets": [
+  {
+   "title": "Cross 5x7",
+   "id": 0,
+   "params": "5x7cross",
+   "cparams": "5x7"
+  },
+  {
+   "title": "Cross 7x7",
+   "id": 1,
+   "params": "7x7cross",
+   "cparams": "7x7"
+  },
+  {
+   "title": "Cross 5x9",
+   "id": 2,
+   "params": "5x9cross",
+   "cparams": "5x9"
+  },
+  {
+   "title": "Cross 7x9",
+   "id": 3,
+   "params": "7x9cross",
+   "cparams": "7x9"
+  },
+  {
+   "title": "Cross 9x9",
+   "id": 4,
+   "params": "9x9cross",
+   "cparams": "9x9"
+  },
+  {
+   "title": "Octagon",
+   "id": 5,
+   "params": "7x7octagon",
+   "cparams": "7x7"
+  },
+  {
+   "title": "Random 5x5",
+   "id": 6,
+   "params": "5x5random",
+   "cparams": "5x5"
+  },
+  {
+   "title": "Random 7x7",
+   "id": 7,
+   "params": "7x7random",
+   "cparams": "7x7"
+  },
+  {
+   "title": "Random 9x9",
+   "id": 8,
+   "params": "9x9random",
+   "cparams": "9x9"
+  }
+ ],
+ "settings_title": "Pegs configuration",
+ "settings": [
+  {
+   "name": "Width",
+   "kw": null,
+   "type": "string",
+   "value": "7"
+  },
+  {
+   "name": "Height",
+   "kw": null,
+   "type": "string",
+   "value": "7"
+  },
+  {
+   "name": "Board type",
+   "kw": null,
+   "type": "choices",
+   "choices": [
+    "Cross",
+    "Octagon",
+    "Random"
+   ],
+   "value": 0
+  }
+ ],
+ "prefs": [
+  {
+   "name": "Keyboard shortcuts without Ctrl",
+   "kw": "one-key-shortcuts",
+   "type": "boolean",
+   "value": true
+  }
+ ],
+ "ncolours": 5,
+ "colours": [
+  "#d5d5d5",
+  "#ffffff",
+  "#adadad",
+  "#0000ff",
+  "#8080ff"
+ ],
+ "highlight_roles": [
+  [
+   0,
+   1,
+   2
+  ]
+ ],
+ "request_keys_default": [],
+ "samples": [
+  {
+   "preset": "Cross 5x7",
+   "params": "5x7cross",
+   "seed": "stppc-conformance-0",
+   "generate_ms": 0.0,
+   "random_seed_id": "5x7cross#stppc-conformance-0",
+   "game_id": "5x7:OPPPOOPPPOPPPPPPPHPPPPPPPOPPPOOPPPO",
+   "text": " *** \n *** \n*****\n**-**\n*****\n *** \n *** \n",
+   "size_at_preferred_tilesize": [
+    197,
+    263
+   ],
+   "save": "SAVEFILE:41:Simon Tatham's Portable Puzzle Collection\nVERSION :1:1\nGAME    :4:Pegs\nPARAMS  :8:5x7cross\nCPARAMS :8:5x7cross\nSEED    :19:stppc-conformance-0\nDESC    :35:OPPPOOPPPOPPPPPPPHPPPPPPPOPPPOOPPPO\nNSTATES :1:1\nSTATEPOS:1:1\n"
+  },
+  {
+   "preset": "Cross 7x7",
+   "params": "7x7cross",
+   "seed": "stppc-conformance-1",
+   "generate_ms": 0.0,
+   "random_seed_id": "7x7cross#stppc-conformance-1",
+   "game_id": "7x7:OOPPPOOOOPPPOOPPPPPPPPPPHPPPPPPPPPPOOPPPOOOOPPPOO",
+   "text": "  ***  \n  ***  \n*******\n***-***\n*******\n  ***  \n  ***  \n",
+   "size_at_preferred_tilesize": [
+    263,
+    263
+   ]
+  },
+  {
+   "preset": "Cross 5x9",
+   "params": "5x9cross",
+   "seed": "stppc-conformance-2",
+   "generate_ms": 0.0,
+   "random_seed_id": "5x9cross#stppc-conformance-2",
+   "game_id": "5x9:OPPPOOPPPOOPPPOPPPPPPPHPPPPPPPOPPPOOPPPOOPPPO",
+   "text": " *** \n *** \n *** \n*****\n**-**\n*****\n *** \n *** \n *** \n",
+   "size_at_preferred_tilesize": [
+    197,
+    329
+   ]
+  },
+  {
+   "preset": "Cross 7x9",
+   "params": "7x9cross",
+   "seed": "stppc-conformance-3",
+   "generate_ms": 0.0,
+   "random_seed_id": "7x9cross#stppc-conformance-3",
+   "game_id": "7x9:OOPPPOOOOPPPOOOOPPPOOPPPPPPPPPPHPPPPPPPPPPOOPPPOOOOPPPOOOOPPPOO",
+   "text": "  ***  \n  ***  \n  ***  \n*******\n***-***\n*******\n  ***  \n  ***  \n  ***  \n",
+   "size_at_preferred_tilesize": [
+    263,
+    329
+   ]
+  },
+  {
+   "preset": "Cross 9x9",
+   "params": "9x9cross",
+   "seed": "stppc-conformance-4",
+   "generate_ms": 0.0,
+   "random_seed_id": "9x9cross#stppc-conformance-4",
+   "game_id": "9x9:OOOPPPOOOOOOPPPOOOOOOPPPOOOPPPPPPPPPPPPPHPPPPPPPPPPPPPOOOPPPOOOOOOPPPOOOOOOPPPOOO",
+   "text": "   ***   \n   ***   \n   ***   \n*********\n****-****\n*********\n   ***   \n   ***   \n   ***   \n",
+   "size_at_preferred_tilesize": [
+    329,
+    329
+   ]
+  },
+  {
+   "preset": "Octagon",
+   "params": "7x7octagon",
+   "seed": "stppc-conformance-5",
+   "generate_ms": 0.0,
+   "random_seed_id": "7x7octagon#stppc-conformance-5",
+   "game_id": "7x7:OOPPPOOOPPPPPOPPPHPPPPPPPPPPPPPPPPPOPPPPPOOOPPPOO",
+   "text": "  ***  \n ***** \n***-***\n*******\n*******\n ***** \n  ***  \n",
+   "size_at_preferred_tilesize": [
+    263,
+    263
+   ]
+  },
+  {
+   "preset": "Random 5x5",
+   "params": "5x5random",
+   "seed": "stppc-conformance-6",
+   "generate_ms": 0.1,
+   "random_seed_id": "5x5random#stppc-conformance-6",
+   "game_id": "5x5:OPOOPOPOOPOPPPPOPOPPPPPPH",
+   "text": " *  *\n *  *\n ****\n * **\n****-\n",
+   "size_at_preferred_tilesize": [
+    197,
+    197
+   ]
+  },
+  {
+   "preset": "Random 7x7",
+   "params": "7x7random",
+   "seed": "stppc-conformance-7",
+   "generate_ms": 0.3,
+   "random_seed_id": "7x7random#stppc-conformance-7",
+   "game_id": "7x7:OOPPHPOOPOPOOOOPPPOPOPPHPOPOPPPPPPHOPPPOOOPPHPOOO",
+   "text": "  **-* \n * *   \n *** * \n**-* * \n******-\n ***   \n**-*   \n",
+   "size_at_preferred_tilesize": [
+    263,
+    263
+   ]
+  },
+  {
+   "preset": "Random 9x9",
+   "params": "9x9random",
+   "seed": "stppc-conformance-8",
+   "generate_ms": 0.1,
+   "random_seed_id": "9x9random#stppc-conformance-8",
+   "game_id": "9x9:OPPHPHPOOOPPPPPOOOOOPPPPPOOOOPOPPPOOOOOPPHPOPOOOOPPPPPOPOOPOOPHOPOOPOOPPPPPPHPPHP",
+   "text": " **-*-*  \n *****   \n  *****  \n  * ***  \n   **-* *\n    *****\n *  *  *-\n *  *  **\n****-**-*\n",
+   "size_at_preferred_tilesize": [
+    329,
+    329
+   ]
+  }
+ ],
+ "colour_names": [
+  "COL_BACKGROUND",
+  "COL_HIGHLIGHT",
+  "COL_LOWLIGHT",
+  "COL_PEG",
+  "COL_CURSOR"
+ ]
+}

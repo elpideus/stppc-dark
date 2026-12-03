@@ -1,0 +1,950 @@
+{
+ "name": "Mines",
+ "htmlhelp_topic": "mines",
+ "winhelp_topic": "games.mines",
+ "can_configure": true,
+ "can_solve": true,
+ "can_format_as_text_ever": true,
+ "can_print": false,
+ "can_print_in_colour": false,
+ "wants_statusbar": true,
+ "is_timed": true,
+ "has_get_prefs": true,
+ "has_request_keys": false,
+ "has_cursor_location": true,
+ "preferred_tilesize": 20,
+ "flags": {
+  "raw": 1028,
+  "SOLVE_ANIMATES": false,
+  "REQUIRE_RBUTTON": true,
+  "REQUIRE_NUMPAD": false,
+  "STYLUS_SUPPORT": false,
+  "button_beats_bits": 4
+ },
+ "default_params": "9x9n10",
+ "default_cparams": "9x9",
+ "preset_id_limit": 42,
+ "presets": [
+  {
+   "title": "9x9, 10 mines, Squares",
+   "id": 0,
+   "params": "9x9n10",
+   "cparams": "9x9"
+  },
+  {
+   "title": "9x9, 35 mines, Squares",
+   "id": 1,
+   "params": "9x9n35",
+   "cparams": "9x9"
+  },
+  {
+   "title": "16x16, 40 mines, Squares",
+   "id": 2,
+   "params": "16x16n40",
+   "cparams": "16x16"
+  },
+  {
+   "title": "16x16, 99 mines, Squares",
+   "id": 3,
+   "params": "16x16n99",
+   "cparams": "16x16"
+  },
+  {
+   "title": "30x16, 99 mines, Squares",
+   "id": 4,
+   "params": "30x16n99",
+   "cparams": "30x16"
+  },
+  {
+   "title": "30x16, 170 mines, Squares",
+   "id": 5,
+   "params": "30x16n170",
+   "cparams": "30x16"
+  },
+  {
+   "title": "9x9, 25% mines, Squares wrapping",
+   "id": 6,
+   "params": "9x9t1p25",
+   "cparams": "9x9t1"
+  },
+  {
+   "title": "10x10, 20% mines, Honeycomb",
+   "id": 7,
+   "params": "10x10t2p20",
+   "cparams": "10x10t2"
+  },
+  {
+   "title": "8x8, 25% mines, Honeycomb wrapping",
+   "id": 8,
+   "params": "8x8t3p25",
+   "cparams": "8x8t3"
+  },
+  {
+   "title": "7x7, 35% mines, Triangular",
+   "id": 9,
+   "params": "7x7t5p35",
+   "cparams": "7x7t5"
+  },
+  {
+   "title": "10x10, 35% mines, Triangular",
+   "id": 10,
+   "params": "10x10t5p35",
+   "cparams": "10x10t5"
+  },
+  {
+   "title": "5x6, 35% mines, Triangular wrapping",
+   "id": 11,
+   "params": "5x6t6p35",
+   "cparams": "5x6t6"
+  },
+  {
+   "title": "More (small)",
+   "id": 12,
+   "submenu": [
+    {
+     "title": "9x9, 15% mines, Octagonal",
+     "id": 14,
+     "params": "9x9t4p15",
+     "cparams": "9x9t4"
+    },
+    {
+     "title": "5x5, 30% mines, Snub-Square",
+     "id": 15,
+     "params": "5x5t7p30",
+     "cparams": "5x5t7"
+    },
+    {
+     "title": "7x7, 20% mines, Cairo",
+     "id": 16,
+     "params": "7x7t8p20",
+     "cparams": "7x7t8"
+    },
+    {
+     "title": "4x4, 15% mines, Kites",
+     "id": 17,
+     "params": "4x4t9p15",
+     "cparams": "4x4t9"
+    },
+    {
+     "title": "5x4, 25% mines, Great Hexagonal",
+     "id": 18,
+     "params": "5x4t10p25",
+     "cparams": "5x4t10"
+    },
+    {
+     "title": "5x4, 25% mines, Kagome",
+     "id": 19,
+     "params": "5x4t11p25",
+     "cparams": "5x4t11"
+    },
+    {
+     "title": "4x4, 20% mines, Floret",
+     "id": 20,
+     "params": "4x4t12p20",
+     "cparams": "4x4t12"
+    },
+    {
+     "title": "5x4, 25% mines, Great-Dodecagonal",
+     "id": 21,
+     "params": "5x4t14p25",
+     "cparams": "5x4t14"
+    },
+    {
+     "title": "3x2, 30% mines, Great-Great-Dodecagonal",
+     "id": 22,
+     "params": "3x2t15p30",
+     "cparams": "3x2t15"
+    },
+    {
+     "title": "9x9, 25% mines, Penrose Rhombs",
+     "id": 23,
+     "params": "9x9t17p25",
+     "cparams": "9x9t17"
+    },
+    {
+     "title": "10x10, 25% mines, Penrose Kite/Dart",
+     "id": 24,
+     "params": "10x10t19p25",
+     "cparams": "10x10t19"
+    },
+    {
+     "title": "10x10, 35% mines, Hats",
+     "id": 25,
+     "params": "10x10t18p35",
+     "cparams": "10x10t18"
+    },
+    {
+     "title": "10x10, 35% mines, Spectres",
+     "id": 26,
+     "params": "10x10t20p35",
+     "cparams": "10x10t20"
+    }
+   ]
+  },
+  {
+   "title": "More",
+   "id": 13,
+   "submenu": [
+    {
+     "title": "16x16, 15% mines, Octagonal",
+     "id": 27,
+     "params": "16x16t4p15",
+     "cparams": "16x16t4"
+    },
+    {
+     "title": "30x16, 20% mines, Octagonal",
+     "id": 28,
+     "params": "30x16t4p20",
+     "cparams": "30x16t4"
+    },
+    {
+     "title": "30x16, 30% mines, Octagonal",
+     "id": 29,
+     "params": "30x16t4p30",
+     "cparams": "30x16t4"
+    },
+    {
+     "title": "7x7, 30% mines, Snub-Square",
+     "id": 30,
+     "params": "7x7t7p30",
+     "cparams": "7x7t7"
+    },
+    {
+     "title": "9x9, 20% mines, Cairo",
+     "id": 31,
+     "params": "9x9t8p20",
+     "cparams": "9x9t8"
+    },
+    {
+     "title": "9x7, 10% mines, Kites",
+     "id": 32,
+     "params": "9x7t9p10",
+     "cparams": "9x7t9"
+    },
+    {
+     "title": "9x5, 20% mines, Great Hexagonal",
+     "id": 33,
+     "params": "9x5t10p20",
+     "cparams": "9x5t10"
+    },
+    {
+     "title": "7x6, 15% mines, Kagome",
+     "id": 34,
+     "params": "7x6t11p15",
+     "cparams": "7x6t11"
+    },
+    {
+     "title": "5x5, 15% mines, Floret",
+     "id": 35,
+     "params": "5x5t12p15",
+     "cparams": "5x5t12"
+    },
+    {
+     "title": "7x6, 30% mines, Great-Dodecagonal",
+     "id": 36,
+     "params": "7x6t14p30",
+     "cparams": "7x6t14"
+    },
+    {
+     "title": "5x3, 20% mines, Great-Great-Dodecagonal",
+     "id": 37,
+     "params": "5x3t15p20",
+     "cparams": "5x3t15"
+    },
+    {
+     "title": "16x16, 20% mines, Penrose Rhombs",
+     "id": 38,
+     "params": "16x16t17p20",
+     "cparams": "16x16t17"
+    },
+    {
+     "title": "16x16, 20% mines, Penrose Kite/Dart",
+     "id": 39,
+     "params": "16x16t19p20",
+     "cparams": "16x16t19"
+    },
+    {
+     "title": "16x16, 35% mines, Hats",
+     "id": 40,
+     "params": "16x16t18p35",
+     "cparams": "16x16t18"
+    },
+    {
+     "title": "16x16, 35% mines, Spectres",
+     "id": 41,
+     "params": "16x16t20p35",
+     "cparams": "16x16t20"
+    }
+   ]
+  }
+ ],
+ "settings_title": "Mines configuration",
+ "settings": [
+  {
+   "name": "Width",
+   "kw": null,
+   "type": "string",
+   "value": "9"
+  },
+  {
+   "name": "Height",
+   "kw": null,
+   "type": "string",
+   "value": "9"
+  },
+  {
+   "name": "Mines",
+   "kw": null,
+   "type": "string",
+   "value": "10"
+  },
+  {
+   "name": "Grid type",
+   "kw": null,
+   "type": "choices",
+   "choices": [
+    "Squares",
+    "Squares wrapping",
+    "Honeycomb",
+    "Honeycomb wrapping",
+    "Octagonal",
+    "Triangular",
+    "Triangular wrapping",
+    "Snub-Square",
+    "Cairo",
+    "Kites",
+    "Great Hexagonal",
+    "Kagome",
+    "Floret",
+    "Dodecagonal",
+    "Great-Dodecagonal",
+    "Great-Great-Dodecagonal",
+    "Compass-Dodecagonal",
+    "Penrose Rhombs",
+    "Hats",
+    "Penrose Kite/Dart",
+    "Spectres"
+   ],
+   "value": 0
+  },
+  {
+   "name": "Ensure solubility",
+   "kw": null,
+   "type": "boolean",
+   "value": true
+  }
+ ],
+ "prefs": [
+  {
+   "name": "Keyboard shortcuts without Ctrl",
+   "kw": "one-key-shortcuts",
+   "type": "boolean",
+   "value": true
+  },
+  {
+   "name": "Highlight adjacent flags when clicking on a clue",
+   "kw": "highlight-flags",
+   "type": "boolean",
+   "value": false
+  },
+  {
+   "name": "Permit marking squares with a ? instead of a flag",
+   "kw": "question-marks",
+   "type": "boolean",
+   "value": false
+  }
+ ],
+ "ncolours": 26,
+ "colours": [
+  "#e6e6e6",
+  "#dadada",
+  "#0000ff",
+  "#008000",
+  "#ff0000",
+  "#000080",
+  "#800000",
+  "#008080",
+  "#000000",
+  "#808080",
+  "#804080",
+  "#808040",
+  "#408080",
+  "#404040",
+  "#000000",
+  "#ff0000",
+  "#ff0000",
+  "#ff0000",
+  "#000000",
+  "#000000",
+  "#ffffff",
+  "#999999",
+  "#ff9999",
+  "#ff8080",
+  "#ffff00",
+  "#999999"
+ ],
+ "highlight_roles": [],
+ "request_keys_default": [],
+ "samples": [
+  {
+   "preset": "9x9, 10 mines, Squares",
+   "params": "9x9n10",
+   "seed": "stppc-conformance-0",
+   "generate_ms": 0.2,
+   "random_seed_id": "9x9n10#stppc-conformance-0",
+   "game_id": "9x9:r10,u,86b14b228b1645912a9256c6552f3f9f0b218c2c182dada1fac44c3111aee8b27b67beed7a560ee42d0674b484c6345cd06fb747601d13b0b9c5a3f102",
+   "text": "?????????\n?????????\n?????????\n?????????\n?????????\n?????????\n?????????\n?????????\n?????????\n",
+   "size_at_preferred_tilesize": [
+    240,
+    240
+   ],
+   "solve_error": "Game has not been started yet",
+   "save": "SAVEFILE:41:Simon Tatham's Portable Puzzle Collection\nVERSION :1:1\nGAME    :5:Mines\nPARAMS  :6:9x9p10\nCPARAMS :6:9x9n10\nSEED    :19:stppc-conformance-0\nDESC    :128:r10,u,86b14b228b1645912a9256c6552f3f9f0b218c2c182dada1fac44c3111aee8b27b67beed7a560ee42d0674b484c6345cd06fb747601d13b0b9c5a3f102\nUI      :2:D0\nTIME    :1:0\nNSTATES :1:1\nSTATEPOS:1:1\n"
+  },
+  {
+   "preset": "9x9, 35 mines, Squares",
+   "params": "9x9n35",
+   "seed": "stppc-conformance-1",
+   "generate_ms": 0.2,
+   "random_seed_id": "9x9n35#stppc-conformance-1",
+   "game_id": "9x9:r35,u,b4e59227665cd15e50f8da32b210683a2f36222f12664974c5598a18f369444a06821acbad0677ea2697a8bb97fb6307d3cde8d3fb24bc7212070fb302",
+   "text": "?????????\n?????????\n?????????\n?????????\n?????????\n?????????\n?????????\n?????????\n?????????\n",
+   "size_at_preferred_tilesize": [
+    240,
+    240
+   ],
+   "solve_error": "Game has not been started yet"
+  },
+  {
+   "preset": "16x16, 40 mines, Squares",
+   "params": "16x16n40",
+   "seed": "stppc-conformance-2",
+   "generate_ms": 0.7,
+   "random_seed_id": "16x16n40#stppc-conformance-2",
+   "game_id": "16x16:r40,u,96c3b7c74c162e5f4c6a769b59c502cbf563be738e3b807ba4464dd092b7594aa559958ff1647154e4923755758e692c2b419a991ea69249bab31cc202",
+   "text": "????????????????\n????????????????\n????????????????\n????????????????\n????????????????\n????????????????\n????????????????\n????????????????\n????????????????\n????????????????\n????????????????\n????????????????\n????????????????\n????????????????\n????????????????\n????????????????\n",
+   "size_at_preferred_tilesize": [
+    380,
+    380
+   ],
+   "solve_error": "Game has not been started yet"
+  },
+  {
+   "preset": "16x16, 99 mines, Squares",
+   "params": "16x16n99",
+   "seed": "stppc-conformance-3",
+   "generate_ms": 0.7,
+   "random_seed_id": "16x16n99#stppc-conformance-3",
+   "game_id": "16x16:r99,u,b974fd230e59bd6ef40983b540de5fa20928d55c0bb3cec18d9a7baf88768734422bba990327369e1ddb5b9a3b819a1c43857fe6e84021d9bd02f17c02",
+   "text": "????????????????\n????????????????\n????????????????\n????????????????\n????????????????\n????????????????\n????????????????\n????????????????\n????????????????\n????????????????\n????????????????\n????????????????\n????????????????\n????????????????\n????????????????\n????????????????\n",
+   "size_at_preferred_tilesize": [
+    380,
+    380
+   ],
+   "solve_error": "Game has not been started yet"
+  },
+  {
+   "preset": "30x16, 99 mines, Squares",
+   "params": "30x16n99",
+   "seed": "stppc-conformance-4",
+   "generate_ms": 1.2,
+   "random_seed_id": "30x16n99#stppc-conformance-4",
+   "game_id": "30x16:r99,u,da1269bd734a7a6fc4f5ef90e3536275b069ecad6430eb850eba2ceb20a919e2494b24234a1b4568338fa2d6ed36cb6384075a8e768a664aa51bdf7202",
+   "text": "??????????????????????????????\n??????????????????????????????\n??????????????????????????????\n??????????????????????????????\n??????????????????????????????\n??????????????????????????????\n??????????????????????????????\n??????????????????????????????\n??????????????????????????????\n??????????????????????????????\n??????????????????????????????\n??????????????????????????????\n??????????????????????????????\n??????????????????????????????\n??????????????????????????????\n??????????????????????????????\n",
+   "size_at_preferred_tilesize": [
+    660,
+    380
+   ],
+   "solve_error": "Game has not been started yet"
+  },
+  {
+   "preset": "30x16, 170 mines, Squares",
+   "params": "30x16n170",
+   "seed": "stppc-conformance-5",
+   "generate_ms": 1.2,
+   "random_seed_id": "30x16n170#stppc-conformance-5",
+   "game_id": "30x16:r170,u,4a6185c7b950599d39417f36ace506154db5e83ca060469101e47b0c800b26ca880c8eac6b26db113ba40349b1055ceb6d2c8a9b38210434b1bf2a9e02",
+   "text": "??????????????????????????????\n??????????????????????????????\n??????????????????????????????\n??????????????????????????????\n??????????????????????????????\n??????????????????????????????\n??????????????????????????????\n??????????????????????????????\n??????????????????????????????\n??????????????????????????????\n??????????????????????????????\n??????????????????????????????\n??????????????????????????????\n??????????????????????????????\n??????????????????????????????\n??????????????????????????????\n",
+   "size_at_preferred_tilesize": [
+    660,
+    380
+   ],
+   "solve_error": "Game has not been started yet"
+  },
+  {
+   "preset": "9x9, 25% mines, Squares wrapping",
+   "params": "9x9t1p25",
+   "seed": "stppc-conformance-6",
+   "generate_ms": 0.4,
+   "random_seed_id": "9x9t1p25#stppc-conformance-6",
+   "game_id": "9x9t1:rp25,u,03b8a5bbb472466543b8634263b3a021530e6589350feb1c97598ffba7ecc36f73d0577b20c9cfc82d22bcf027b47e45c0f2b89e74537840a531de2502",
+   "text": "?????????\n?????????\n?????????\n?????????\n?????????\n?????????\n?????????\n?????????\n?????????\n",
+   "size_at_preferred_tilesize": [
+    240,
+    240
+   ],
+   "solve_error": "Game has not been started yet"
+  },
+  {
+   "preset": "10x10, 20% mines, Honeycomb",
+   "params": "10x10t2p20",
+   "seed": "stppc-conformance-7",
+   "generate_ms": 2.9,
+   "random_seed_id": "10x10t2p20#stppc-conformance-7",
+   "game_id": "10x10t2:rp20,u,c2fb45d4424b649f07e50c00f42926e33814bc1c6407bf26f316e23daf94dd3e2ad5e4de1663a2b7bdeea08d1edeeaa86fce49226a3858ebad277a4102",
+   "size_at_preferred_tilesize": [
+    266,
+    302
+   ],
+   "solve_error": "Game has not been started yet"
+  },
+  {
+   "preset": "8x8, 25% mines, Honeycomb wrapping",
+   "params": "8x8t3p25",
+   "seed": "stppc-conformance-8",
+   "generate_ms": 1.9,
+   "random_seed_id": "8x8t3p25#stppc-conformance-8",
+   "game_id": "8x8t3:rp25,u,3081568d6ca26dd353f8c0bb16351290b64603072fb11f109fd151e2d0e61289e4095dab075656bf79b7f902b661fd080b5bfbe79a8ddffa162fe36e02",
+   "size_at_preferred_tilesize": [
+    226,
+    256
+   ],
+   "solve_error": "Game has not been started yet"
+  },
+  {
+   "preset": "7x7, 35% mines, Triangular",
+   "params": "7x7t5p35",
+   "seed": "stppc-conformance-9",
+   "generate_ms": 0.3,
+   "random_seed_id": "7x7t5p35#stppc-conformance-9",
+   "game_id": "7x7t5:0_rp35,u,9e1467a8d2e1ba4aba0e57ca6af87a82460370514d465307df2227774b8e7f041b653866b24e4ab7e2d3cd5568f8662dd4a1c3f287afa50273c4ce6f02",
+   "size_at_preferred_tilesize": [
+    326,
+    262
+   ],
+   "solve_error": "Game has not been started yet"
+  },
+  {
+   "preset": "10x10, 35% mines, Triangular",
+   "params": "10x10t5p35",
+   "seed": "stppc-conformance-10",
+   "generate_ms": 0.5,
+   "random_seed_id": "10x10t5p35#stppc-conformance-10",
+   "game_id": "10x10t5:0_rp35,u,27726cb3d02da1c64f3facc08d0c00eb2ce35f3cd6005546188daf31430a470e8a7af6dd806501465dbe633475539a2cf1696694bfcbb91683f5091f02",
+   "size_at_preferred_tilesize": [
+    426,
+    348
+   ],
+   "solve_error": "Game has not been started yet"
+  },
+  {
+   "preset": "5x6, 35% mines, Triangular wrapping",
+   "params": "5x6t6p35",
+   "seed": "stppc-conformance-11",
+   "generate_ms": 0.2,
+   "random_seed_id": "5x6t6p35#stppc-conformance-11",
+   "game_id": "5x6t6:rp35,u,30d4cb87f276c2794f6be236176291e0836fd5ab561134421724eb465f0c36fea7f5f68ed9ab1d45f44630ff6a02b8fb92ff37616fd60e67452e4e1702",
+   "size_at_preferred_tilesize": [
+    243,
+    233
+   ],
+   "solve_error": "Game has not been started yet"
+  },
+  {
+   "preset": "More (small) / 9x9, 15% mines, Octagonal",
+   "params": "9x9t4p15",
+   "seed": "stppc-conformance-12",
+   "generate_ms": 3.6,
+   "random_seed_id": "9x9t4p15#stppc-conformance-12",
+   "game_id": "9x9t4:rp15,u,c21d416314305db14a2756060aaff1f3ea270e562d6014062e43a62b28e8761e8a156a9160dea4005e605826fe098f0a329b51138faf8be1c76a31bf02",
+   "text": "?????????\n?????????\n?????????\n?????????\n?????????\n?????????\n?????????\n?????????\n?????????\n",
+   "size_at_preferred_tilesize": [
+    266,
+    266
+   ],
+   "solve_error": "Game has not been started yet"
+  },
+  {
+   "preset": "More (small) / 5x5, 30% mines, Snub-Square",
+   "params": "5x5t7p30",
+   "seed": "stppc-conformance-13",
+   "generate_ms": 0.3,
+   "random_seed_id": "5x5t7p30#stppc-conformance-13",
+   "game_id": "5x5t7:rp30,u,e0128012fe122c21cf1024dcd23f23c4179f6c7b4859d9d90b342aab782f50be62303642317ad3520465847298cc1dac14b20bded54120fe1e27864a02",
+   "size_at_preferred_tilesize": [
+    287,
+    287
+   ],
+   "solve_error": "Game has not been started yet"
+  },
+  {
+   "preset": "More (small) / 7x7, 20% mines, Cairo",
+   "params": "7x7t8p20",
+   "seed": "stppc-conformance-14",
+   "generate_ms": 1.2,
+   "random_seed_id": "7x7t8p20#stppc-conformance-14",
+   "game_id": "7x7t8:rp20,u,0b37e8a3c0d9ffd6b4f8af1ef60527ca92effbab5d9b653fb82565504fb38bff7da94fcf10d252f62845a08613e7380f054735aeaf92b25ca2eda6c702",
+   "size_at_preferred_tilesize": [
+    277,
+    277
+   ],
+   "solve_error": "Game has not been started yet"
+  },
+  {
+   "preset": "More (small) / 4x4, 15% mines, Kites",
+   "params": "4x4t9p15",
+   "seed": "stppc-conformance-15",
+   "generate_ms": 0.8,
+   "random_seed_id": "4x4t9p15#stppc-conformance-15",
+   "game_id": "4x4t9:rp15,u,4f10c1dff78a42fd07739282a93e113707e28ea1f039e148dd18d67e8021035eb48a2326b1a289a8c24829cca1d2fcc44ac2c8dc93b1a72328956ad202",
+   "size_at_preferred_tilesize": [
+    320,
+    276
+   ],
+   "solve_error": "Game has not been started yet"
+  },
+  {
+   "preset": "More (small) / 5x4, 25% mines, Great Hexagonal",
+   "params": "5x4t10p25",
+   "seed": "stppc-conformance-16",
+   "generate_ms": 1.1,
+   "random_seed_id": "5x4t10p25#stppc-conformance-16",
+   "game_id": "5x4t10:rp25,u,f62ef49ae6ee75091a8f82403642a5d2b1f07de3eebdf5de8bdb82da73bd7cc4e0bd389b53079e57d287a08d09874bce7653cbbe53364bff9cbcb65c02",
+   "size_at_preferred_tilesize": [
+    372,
+    368
+   ],
+   "solve_error": "Game has not been started yet"
+  },
+  {
+   "preset": "More (small) / 5x4, 25% mines, Kagome",
+   "params": "5x4t11p25",
+   "seed": "stppc-conformance-17",
+   "generate_ms": 0.7,
+   "random_seed_id": "5x4t11p25#stppc-conformance-17",
+   "game_id": "5x4t11:rp25,u,666f3330752d89af6ca8bb555d4220b1e6d64af3cb3ab257790e33c72dd55a962c5f48f0e2c0a5a60f9ae34be66a987c2047f9aa0492fb6ddd78d45402",
+   "size_at_preferred_tilesize": [
+    426,
+    291
+   ],
+   "solve_error": "Game has not been started yet"
+  },
+  {
+   "preset": "More (small) / 4x4, 20% mines, Floret",
+   "params": "4x4t12p20",
+   "seed": "stppc-conformance-18",
+   "generate_ms": 1.9,
+   "random_seed_id": "4x4t12p20#stppc-conformance-18",
+   "game_id": "4x4t12:rp20,u,b023d9c9e76b32fc2a4aca7d0c7246b1df108800ab3c16af21eb3810e6fa73e77936c1a8a48346aedb2f4a3bc4bd248044fe70eed70e9c82f110d24102",
+   "size_at_preferred_tilesize": [
+    287,
+    311
+   ],
+   "solve_error": "Game has not been started yet"
+  },
+  {
+   "preset": "More (small) / 5x4, 25% mines, Great-Dodecagonal",
+   "params": "5x4t14p25",
+   "seed": "stppc-conformance-19",
+   "generate_ms": 9.6,
+   "random_seed_id": "5x4t14p25#stppc-conformance-19",
+   "game_id": "5x4t14:rp25,u,91e9795362bf123f330affd0735a5517bedb280ab09703383eaf72ddcbba93affedb2e838f7b696db4d5a9995ba82121ea02930232ee5df326a0176d02",
+   "size_at_preferred_tilesize": [
+    637,
+    430
+   ],
+   "solve_error": "Game has not been started yet"
+  },
+  {
+   "preset": "More (small) / 3x2, 30% mines, Great-Great-Dodecagonal",
+   "params": "3x2t15p30",
+   "seed": "stppc-conformance-20",
+   "generate_ms": 3.2,
+   "random_seed_id": "3x2t15p30#stppc-conformance-20",
+   "game_id": "3x2t15:rp30,u,02650995929ec89c7875a95d2320caa8775b726b17c2a557e52865b8e7002a346510f2480c3c361bd8ccbe834515edb7a47c91f1dd1af1aa09c3670701",
+   "size_at_preferred_tilesize": [
+    461,
+    255
+   ],
+   "solve_error": "Game has not been started yet"
+  },
+  {
+   "preset": "More (small) / 9x9, 25% mines, Penrose Rhombs",
+   "params": "9x9t17p25",
+   "seed": "stppc-conformance-21",
+   "generate_ms": 1.4,
+   "random_seed_id": "9x9t17p25#stppc-conformance-21",
+   "game_id": "9x9t17:91XXYYYCXYXXYYCCXY_rp25,u,f94f93902371f20f406c4dd56fec7ad75815de69e6dd93d131de90eef6b993962e0bb52804f925813bbeec2be2fe24d25b073f11219cc86950ad55bb08",
+   "size_at_preferred_tilesize": [
+    285,
+    285
+   ],
+   "solve_error": "Game has not been started yet"
+  },
+  {
+   "preset": "More (small) / 10x10, 25% mines, Penrose Kite/Dart",
+   "params": "10x10t19p25",
+   "seed": "stppc-conformance-22",
+   "generate_ms": 1.4,
+   "random_seed_id": "10x10t19p25#stppc-conformance-22",
+   "game_id": "10x10t19:72VVVVVBBBUAAAVBUUA_rp25,u,9abd5f3914c592a112f4a0703b4a418e50abf953ad56d3e000a180ea1f9a6bcfa25c525a0b01614f8a3b62a120fb7aaa26299235c73da11577b31d1010",
+   "size_at_preferred_tilesize": [
+    310,
+    310
+   ],
+   "solve_error": "Game has not been started yet"
+  },
+  {
+   "preset": "More (small) / 10x10, 35% mines, Hats",
+   "params": "10x10t18p35",
+   "seed": "stppc-conformance-23",
+   "generate_ms": 40.1,
+   "random_seed_id": "10x10t18p35#stppc-conformance-23",
+   "game_id": "10x10t18:7,2,0,2,1,H_rp35,u,38296dd1cfacc629aaa2d5f48da7103798e86624825c4f8cc16edf1ed2ce0d514350d4c2c5bcb8718f5417497540d005a8536aad109061c46e85af3913",
+   "size_at_preferred_tilesize": [
+    354,
+    312
+   ],
+   "solve_error": "Game has not been started yet"
+  },
+  {
+   "preset": "More (small) / 10x10, 35% mines, Spectres",
+   "params": "10x10t20p35",
+   "seed": "stppc-conformance-24",
+   "generate_ms": 35.6,
+   "random_seed_id": "10x10t20p35#stppc-conformance-24",
+   "game_id": "10x10t20:0054705D_rp35,u,2a02779e215c74f105988075a52f62db62cf932dc96ec6bd2726f1091052ad030e777a9c6d47a7cb500a20a2030a82239a3d034f9ada283dc391d65f0b",
+   "size_at_preferred_tilesize": [
+    354,
+    354
+   ],
+   "solve_error": "Game has not been started yet"
+  },
+  {
+   "preset": "More / 16x16, 15% mines, Octagonal",
+   "params": "16x16t4p15",
+   "seed": "stppc-conformance-25",
+   "generate_ms": 10.6,
+   "random_seed_id": "16x16t4p15#stppc-conformance-25",
+   "game_id": "16x16t4:rp15,u,4f060267e66bbcb8e3fc04ab2d6d1ea053b43282f7eea231158b560eaeb8c8061695cafca62656e37c1c195cedbc5e2537f19f52f36aed13392524b302",
+   "text": "????????????????\n????????????????\n????????????????\n????????????????\n????????????????\n????????????????\n????????????????\n????????????????\n????????????????\n????????????????\n????????????????\n????????????????\n????????????????\n????????????????\n????????????????\n????????????????\n",
+   "size_at_preferred_tilesize": [
+    409,
+    409
+   ],
+   "solve_error": "Game has not been started yet"
+  },
+  {
+   "preset": "More / 30x16, 20% mines, Octagonal",
+   "params": "30x16t4p20",
+   "seed": "stppc-conformance-26",
+   "generate_ms": 20.3,
+   "random_seed_id": "30x16t4p20#stppc-conformance-26",
+   "game_id": "30x16t4:rp20,u,b1bf3778025f9936c5b19b36eb80d56134b32d818133aadec8c056e3f6b5cffdac60c774b9176d5b58f6b96b2c12e4bc54be7542404a1516a32d483902",
+   "text": "??????????????????????????????\n??????????????????????????????\n??????????????????????????????\n??????????????????????????????\n??????????????????????????????\n??????????????????????????????\n??????????????????????????????\n??????????????????????????????\n??????????????????????????????\n??????????????????????????????\n??????????????????????????????\n??????????????????????????????\n??????????????????????????????\n??????????????????????????????\n??????????????????????????????\n??????????????????????????????\n",
+   "size_at_preferred_tilesize": [
+    710,
+    409
+   ],
+   "solve_error": "Game has not been started yet"
+  },
+  {
+   "preset": "More / 30x16, 30% mines, Octagonal",
+   "params": "30x16t4p30",
+   "seed": "stppc-conformance-27",
+   "generate_ms": 19.8,
+   "random_seed_id": "30x16t4p30#stppc-conformance-27",
+   "game_id": "30x16t4:rp30,u,6a1a1e19540a5f524c2edda390b2ef47438ff122615151ae681701d202372ebad93f0543545ee677902376726da15ab18c1f1fe7224ade4805eadd5b02",
+   "text": "??????????????????????????????\n??????????????????????????????\n??????????????????????????????\n??????????????????????????????\n??????????????????????????????\n??????????????????????????????\n??????????????????????????????\n??????????????????????????????\n??????????????????????????????\n??????????????????????????????\n??????????????????????????????\n??????????????????????????????\n??????????????????????????????\n??????????????????????????????\n??????????????????????????????\n??????????????????????????????\n",
+   "size_at_preferred_tilesize": [
+    710,
+    409
+   ],
+   "solve_error": "Game has not been started yet"
+  },
+  {
+   "preset": "More / 7x7, 30% mines, Snub-Square",
+   "params": "7x7t7p30",
+   "seed": "stppc-conformance-28",
+   "generate_ms": 0.6,
+   "random_seed_id": "7x7t7p30#stppc-conformance-28",
+   "game_id": "7x7t7:rp30,u,0391fc0a40f7964276b1b78903a70d976aeb0bd1f2499cc015b7d9e67098fea6252a8410d6300371d8bcc407cee5117f67612d2db67dbdd1fe7e17cd02",
+   "size_at_preferred_tilesize": [
+    378,
+    378
+   ],
+   "solve_error": "Game has not been started yet"
+  },
+  {
+   "preset": "More / 9x9, 20% mines, Cairo",
+   "params": "9x9t8p20",
+   "seed": "stppc-conformance-29",
+   "generate_ms": 2.1,
+   "random_seed_id": "9x9t8p20#stppc-conformance-29",
+   "game_id": "9x9t8:rp20,u,06dc8dbd47c85a83a5798b62a9e5ee586054564a7ae2f70e0d6a7462255a7fb41e45e8c2fb02636544226f59afcff792fa1f1dadf7ca36dac934adb502",
+   "size_at_preferred_tilesize": [
+    339,
+    339
+   ],
+   "solve_error": "Game has not been started yet"
+  },
+  {
+   "preset": "More / 9x7, 10% mines, Kites",
+   "params": "9x7t9p10",
+   "seed": "stppc-conformance-30",
+   "generate_ms": 2.7,
+   "random_seed_id": "9x7t9p10#stppc-conformance-30",
+   "game_id": "9x7t9:rp10,u,320abfe6492a2ed551daf54bd755e913144e3b26cf7f055d2c0b3ed32dc8a84712ab639c8b8c3ee681ecaf7484a3907c1fed5471487db3638e45393102",
+   "size_at_preferred_tilesize": [
+    608,
+    426
+   ],
+   "solve_error": "Game has not been started yet"
+  },
+  {
+   "preset": "More / 9x5, 20% mines, Great Hexagonal",
+   "params": "9x5t10p20",
+   "seed": "stppc-conformance-31",
+   "generate_ms": 2.6,
+   "random_seed_id": "9x5t10p20#stppc-conformance-31",
+   "game_id": "9x5t10:rp20,u,d0748f2d217f407b770cefab441d21aba4c3ea56d566a8e31533576c64f5c1f7d724b247020c7caa5f039fc5d1d332b6d2a362b9e71d993001ed551402",
+   "size_at_preferred_tilesize": [
+    630,
+    442
+   ],
+   "solve_error": "Game has not been started yet"
+  },
+  {
+   "preset": "More / 7x6, 15% mines, Kagome",
+   "params": "7x6t11p15",
+   "seed": "stppc-conformance-32",
+   "generate_ms": 1.5,
+   "random_seed_id": "7x6t11p15#stppc-conformance-32",
+   "game_id": "7x6t11:rp15,u,8f4d3ddda5807b7eb6f2fa14236aa692bda3b89fc7b6c21d80b5c78c7481cdde4d8b318614cd200be00d120487645551bb348745d8a0ce4f28f4dcfd02",
+   "size_at_preferred_tilesize": [
+    560,
+    406
+   ],
+   "solve_error": "Game has not been started yet"
+  },
+  {
+   "preset": "More / 5x5, 15% mines, Floret",
+   "params": "5x5t12p15",
+   "seed": "stppc-conformance-33",
+   "generate_ms": 3.0,
+   "random_seed_id": "5x5t12p15#stppc-conformance-33",
+   "game_id": "5x5t12:rp15,u,abb459b8995aa4624b78ee6eb87cf6294e40c10fa8bbfa725ab78e7dbf0622fa5b65e1370a3e5c20e05644cffe63fca6c92235261cd5f8a081ae090302",
+   "size_at_preferred_tilesize": [
+    340,
+    372
+   ],
+   "solve_error": "Game has not been started yet"
+  },
+  {
+   "preset": "More / 7x6, 30% mines, Great-Dodecagonal",
+   "params": "7x6t14p30",
+   "seed": "stppc-conformance-34",
+   "generate_ms": 18.6,
+   "random_seed_id": "7x6t14p30#stppc-conformance-34",
+   "game_id": "7x6t14:rp30,u,b3098470cf84ab8b669c96e04c70ef419a5d1af855a3ea357af2ecfff7356b7f6c14f27a654c71909994c2d4b18c737bc625d1d0bbcf056d67ee7c7602",
+   "size_at_preferred_tilesize": [
+    856,
+    619
+   ],
+   "solve_error": "Game has not been started yet"
+  },
+  {
+   "preset": "More / 5x3, 20% mines, Great-Great-Dodecagonal",
+   "params": "5x3t15p20",
+   "seed": "stppc-conformance-35",
+   "generate_ms": 7.4,
+   "random_seed_id": "5x3t15p20#stppc-conformance-35",
+   "game_id": "5x3t15:rp20,u,60d48ae0d45dd94c80f8ec05593777529c85e2fa30d42945b94edfa9b2ba8415add5eddba26dddf5d93d12aa8bf3566f638753a8bc6a57f98388d20502",
+   "size_at_preferred_tilesize": [
+    713,
+    364
+   ],
+   "solve_error": "Game has not been started yet"
+  },
+  {
+   "preset": "More / 16x16, 20% mines, Penrose Rhombs",
+   "params": "16x16t17p20",
+   "seed": "stppc-conformance-36",
+   "generate_ms": 3.2,
+   "random_seed_id": "16x16t17p20#stppc-conformance-36",
+   "game_id": "16x16t17:02DYYXXYYXYCX_rp20,u,c2c3ef90488aa9bd6f748859825a6a27357b32b4f424bb48efb915c3e73b358adc5a87d3e0bf189e08481f1c690cce54008e0ff3f9cbcbcea4cea6f808",
+   "size_at_preferred_tilesize": [
+    460,
+    460
+   ],
+   "solve_error": "Game has not been started yet"
+  },
+  {
+   "preset": "More / 16x16, 20% mines, Penrose Kite/Dart",
+   "params": "16x16t19p20",
+   "seed": "stppc-conformance-37",
+   "generate_ms": 3.3,
+   "random_seed_id": "16x16t19p20#stppc-conformance-37",
+   "game_id": "16x16t19:51BBABBUUABUAA_rp20,u,0a4157b61bc63c2fb28909e0597d83d181bc633e44f13095f6db777a0804c156f64bc47a7f97236fe7374807e4c51bbbde05637f7daf2f80e38732340c",
+   "size_at_preferred_tilesize": [
+    460,
+    460
+   ],
+   "solve_error": "Game has not been started yet"
+  },
+  {
+   "preset": "More / 16x16, 35% mines, Hats",
+   "params": "16x16t18p35",
+   "seed": "stppc-conformance-38",
+   "generate_ms": 115.7,
+   "random_seed_id": "16x16t18p35#stppc-conformance-38",
+   "game_id": "16x16t18:5,0,0,8,6,F_rp35,u,85dc212b00d1f2547cd1a32305bbe8c7c5033dc4d9318982a74e4b655c7ee895e7ef52752529ea7fc6bd21c0536dd3877d736ff33226e38ffa0afd1713",
+   "size_at_preferred_tilesize": [
+    531,
+    464
+   ],
+   "solve_error": "Game has not been started yet"
+  },
+  {
+   "preset": "More / 16x16, 35% mines, Spectres",
+   "params": "16x16t20p35",
+   "seed": "stppc-conformance-39",
+   "generate_ms": 109.2,
+   "random_seed_id": "16x16t20p35#stppc-conformance-39",
+   "game_id": "16x16t20:20663643G_rp35,u,24c21a33b3c042ba6d6306e82c9474d78ac67cd0d54c726cea6b314800460450dab22a25e3cc11b9dd2a6da90cf6de1ca0421ea5dcee6c2dd81982100f",
+   "size_at_preferred_tilesize": [
+    531,
+    531
+   ],
+   "solve_error": "Game has not been started yet"
+  }
+ ],
+ "colour_names": [
+  "COL_BACKGROUND",
+  "COL_BACKGROUND2",
+  "COL_1",
+  "COL_2",
+  "COL_3",
+  "COL_4",
+  "COL_5",
+  "COL_6",
+  "COL_7",
+  "COL_8",
+  "COL_9",
+  "COL_10",
+  "COL_11",
+  "COL_12",
+  "COL_MINE",
+  "COL_BANG",
+  "COL_CROSS",
+  "COL_FLAG",
+  "COL_FLAGBASE",
+  "COL_QUERY",
+  "COL_HIGHLIGHT",
+  "COL_LOWLIGHT",
+  "COL_WRONGNUMBER",
+  "COL_CURSOR",
+  "COL_FLAGLIGHT",
+  "COL_CYCLIC_ARROW"
+ ]
+}

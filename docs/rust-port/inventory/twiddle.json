@@ -1,0 +1,276 @@
+{
+ "name": "Twiddle",
+ "htmlhelp_topic": "twiddle",
+ "winhelp_topic": "games.twiddle",
+ "can_configure": true,
+ "can_solve": true,
+ "can_format_as_text_ever": true,
+ "can_print": false,
+ "can_print_in_colour": false,
+ "wants_statusbar": true,
+ "is_timed": false,
+ "has_get_prefs": false,
+ "has_request_keys": false,
+ "has_cursor_location": true,
+ "preferred_tilesize": 48,
+ "flags": {
+  "raw": 0,
+  "SOLVE_ANIMATES": false,
+  "REQUIRE_RBUTTON": false,
+  "REQUIRE_NUMPAD": false,
+  "STYLUS_SUPPORT": false,
+  "button_beats_bits": 0
+ },
+ "default_params": "3x3n2",
+ "default_cparams": "3x3n2",
+ "preset_id_limit": 8,
+ "presets": [
+  {
+   "title": "3x3 rows only",
+   "id": 0,
+   "params": "3x3n2r",
+   "cparams": "3x3n2r"
+  },
+  {
+   "title": "3x3 normal",
+   "id": 1,
+   "params": "3x3n2",
+   "cparams": "3x3n2"
+  },
+  {
+   "title": "3x3 orientable",
+   "id": 2,
+   "params": "3x3n2o",
+   "cparams": "3x3n2o"
+  },
+  {
+   "title": "4x4 normal",
+   "id": 3,
+   "params": "4x4n2",
+   "cparams": "4x4n2"
+  },
+  {
+   "title": "4x4 orientable",
+   "id": 4,
+   "params": "4x4n2o",
+   "cparams": "4x4n2o"
+  },
+  {
+   "title": "4x4, rotating 3x3 blocks",
+   "id": 5,
+   "params": "4x4n3",
+   "cparams": "4x4n3"
+  },
+  {
+   "title": "5x5, rotating 3x3 blocks",
+   "id": 6,
+   "params": "5x5n3",
+   "cparams": "5x5n3"
+  },
+  {
+   "title": "6x6, rotating 4x4 blocks",
+   "id": 7,
+   "params": "6x6n4",
+   "cparams": "6x6n4"
+  }
+ ],
+ "settings_title": "Twiddle configuration",
+ "settings": [
+  {
+   "name": "Width",
+   "kw": null,
+   "type": "string",
+   "value": "3"
+  },
+  {
+   "name": "Height",
+   "kw": null,
+   "type": "string",
+   "value": "3"
+  },
+  {
+   "name": "Rotating block size",
+   "kw": null,
+   "type": "string",
+   "value": "2"
+  },
+  {
+   "name": "One number per row",
+   "kw": null,
+   "type": "boolean",
+   "value": false
+  },
+  {
+   "name": "Orientation matters",
+   "kw": null,
+   "type": "boolean",
+   "value": false
+  },
+  {
+   "name": "Number of shuffling moves",
+   "kw": null,
+   "type": "string",
+   "value": "0"
+  }
+ ],
+ "prefs": [
+  {
+   "name": "Keyboard shortcuts without Ctrl",
+   "kw": "one-key-shortcuts",
+   "type": "boolean",
+   "value": true
+  }
+ ],
+ "ncolours": 8,
+ "colours": [
+  "#d5d5d5",
+  "#000000",
+  "#ffffff",
+  "#eaeaea",
+  "#adadad",
+  "#bfbfbf",
+  "#d56a6a",
+  "#804040"
+ ],
+ "highlight_roles": [
+  [
+   0,
+   2,
+   4
+  ]
+ ],
+ "request_keys_default": [],
+ "samples": [
+  {
+   "preset": "3x3 rows only",
+   "params": "3x3n2r",
+   "seed": "stppc-conformance-0",
+   "generate_ms": 0.0,
+   "random_seed_id": "3x3n2r#stppc-conformance-0",
+   "game_id": "3x3n2r:1,2,1,2,3,3,1,2,3",
+   "text": "1 2 1\n2 3 3\n1 2 3\n",
+   "size_at_preferred_tilesize": [
+    192,
+    192
+   ],
+   "status_after_solve": 1,
+   "solved_text": "1 1 1\n2 2 2\n3 3 3\n",
+   "save": "SAVEFILE:41:Simon Tatham's Portable Puzzle Collection\nVERSION :1:1\nGAME    :7:Twiddle\nPARAMS  :6:3x3n2r\nCPARAMS :6:3x3n2r\nSEED    :19:stppc-conformance-0\nDESC    :17:1,2,1,2,3,3,1,2,3\nNSTATES :1:2\nSTATEPOS:1:2\nSOLVE   :1:S\n"
+  },
+  {
+   "preset": "3x3 normal",
+   "params": "3x3n2",
+   "seed": "stppc-conformance-1",
+   "generate_ms": 0.0,
+   "random_seed_id": "3x3n2#stppc-conformance-1",
+   "game_id": "3x3n2:3,8,1,9,6,7,2,5,4",
+   "text": "3 8 1\n9 6 7\n2 5 4\n",
+   "size_at_preferred_tilesize": [
+    192,
+    192
+   ],
+   "status_after_solve": 1,
+   "solved_text": "1 2 3\n4 5 6\n7 8 9\n"
+  },
+  {
+   "preset": "3x3 orientable",
+   "params": "3x3n2o",
+   "seed": "stppc-conformance-2",
+   "generate_ms": 0.0,
+   "random_seed_id": "3x3n2o#stppc-conformance-2",
+   "game_id": "3x3n2o:9u1l4r5r8l3l2l7l6l",
+   "text": "9^ 1< 4>\n5> 8< 3<\n2< 7< 6<\n",
+   "size_at_preferred_tilesize": [
+    192,
+    192
+   ],
+   "status_after_solve": 1,
+   "solved_text": "1^ 2^ 3^\n4^ 5^ 6^\n7^ 8^ 9^\n"
+  },
+  {
+   "preset": "4x4 normal",
+   "params": "4x4n2",
+   "seed": "stppc-conformance-3",
+   "generate_ms": 0.0,
+   "random_seed_id": "4x4n2#stppc-conformance-3",
+   "game_id": "4x4n2:3,13,4,11,7,14,15,5,8,12,16,9,2,10,6,1",
+   "text": " 3 13  4 11\n 7 14 15  5\n 8 12 16  9\n 2 10  6  1\n",
+   "size_at_preferred_tilesize": [
+    240,
+    240
+   ],
+   "status_after_solve": 1,
+   "solved_text": " 1  2  3  4\n 5  6  7  8\n 9 10 11 12\n13 14 15 16\n"
+  },
+  {
+   "preset": "4x4 orientable",
+   "params": "4x4n2o",
+   "seed": "stppc-conformance-4",
+   "generate_ms": 0.0,
+   "random_seed_id": "4x4n2o#stppc-conformance-4",
+   "game_id": "4x4n2o:15r8r10l3l6r5l13d14u2l1r11d9l16r12l4d7l",
+   "text": "15>  8> 10<  3<\n 6>  5< 13v 14^\n 2<  1> 11v  9<\n16> 12<  4v  7<\n",
+   "size_at_preferred_tilesize": [
+    240,
+    240
+   ],
+   "status_after_solve": 1,
+   "solved_text": " 1^  2^  3^  4^\n 5^  6^  7^  8^\n 9^ 10^ 11^ 12^\n13^ 14^ 15^ 16^\n"
+  },
+  {
+   "preset": "4x4, rotating 3x3 blocks",
+   "params": "4x4n3",
+   "seed": "stppc-conformance-5",
+   "generate_ms": 0.0,
+   "random_seed_id": "4x4n3#stppc-conformance-5",
+   "game_id": "4x4n3:1,10,16,15,13,9,7,6,11,5,14,2,12,8,4,3",
+   "text": " 1 10 16 15\n13  9  7  6\n11  5 14  2\n12  8  4  3\n",
+   "size_at_preferred_tilesize": [
+    240,
+    240
+   ],
+   "status_after_solve": 1,
+   "solved_text": " 1  2  3  4\n 5  6  7  8\n 9 10 11 12\n13 14 15 16\n"
+  },
+  {
+   "preset": "5x5, rotating 3x3 blocks",
+   "params": "5x5n3",
+   "seed": "stppc-conformance-6",
+   "generate_ms": 0.1,
+   "random_seed_id": "5x5n3#stppc-conformance-6",
+   "game_id": "5x5n3:17,20,19,6,15,24,1,16,11,2,3,22,21,18,23,14,25,8,5,12,7,4,13,10,9",
+   "text": "17 20 19  6 15\n24  1 16 11  2\n 3 22 21 18 23\n14 25  8  5 12\n 7  4 13 10  9\n",
+   "size_at_preferred_tilesize": [
+    288,
+    288
+   ],
+   "status_after_solve": 1,
+   "solved_text": " 1  2  3  4  5\n 6  7  8  9 10\n11 12 13 14 15\n16 17 18 19 20\n21 22 23 24 25\n"
+  },
+  {
+   "preset": "6x6, rotating 4x4 blocks",
+   "params": "6x6n4",
+   "seed": "stppc-conformance-7",
+   "generate_ms": 0.1,
+   "random_seed_id": "6x6n4#stppc-conformance-7",
+   "game_id": "6x6n4:30,14,28,22,21,5,9,1,34,20,15,18,16,8,36,11,32,23,24,33,7,27,31,35,26,10,17,4,25,2,6,13,29,3,19,12",
+   "text": "30 14 28 22 21  5\n 9  1 34 20 15 18\n16  8 36 11 32 23\n24 33  7 27 31 35\n26 10 17  4 25  2\n 6 13 29  3 19 12\n",
+   "size_at_preferred_tilesize": [
+    336,
+    336
+   ],
+   "status_after_solve": 1,
+   "solved_text": " 1  2  3  4  5  6\n 7  8  9 10 11 12\n13 14 15 16 17 18\n19 20 21 22 23 24\n25 26 27 28 29 30\n31 32 33 34 35 36\n"
+  }
+ ],
+ "colour_names": [
+  "COL_BACKGROUND",
+  "COL_TEXT",
+  "COL_HIGHLIGHT",
+  "COL_HIGHLIGHT_GENTLE",
+  "COL_LOWLIGHT",
+  "COL_LOWLIGHT_GENTLE",
+  "COL_HIGHCURSOR",
+  "COL_LOWCURSOR"
+ ]
+}

@@ -1,0 +1,380 @@
+{
+ "name": "Unequal",
+ "htmlhelp_topic": "unequal",
+ "winhelp_topic": "games.unequal",
+ "can_configure": true,
+ "can_solve": true,
+ "can_format_as_text_ever": true,
+ "can_print": true,
+ "can_print_in_colour": false,
+ "wants_statusbar": false,
+ "is_timed": false,
+ "has_get_prefs": true,
+ "has_request_keys": true,
+ "has_cursor_location": true,
+ "preferred_tilesize": 32,
+ "flags": {
+  "raw": 3072,
+  "SOLVE_ANIMATES": false,
+  "REQUIRE_RBUTTON": true,
+  "REQUIRE_NUMPAD": true,
+  "STYLUS_SUPPORT": false,
+  "button_beats_bits": 0
+ },
+ "default_params": "4de",
+ "default_cparams": "4",
+ "preset_id_limit": 12,
+ "presets": [
+  {
+   "title": "Unequal: 4x4 Easy",
+   "id": 0,
+   "params": "4de",
+   "cparams": "4"
+  },
+  {
+   "title": "Unequal: 5x5 Easy",
+   "id": 1,
+   "params": "5de",
+   "cparams": "5"
+  },
+  {
+   "title": "Unequal: 5x5 Tricky",
+   "id": 2,
+   "params": "5dk",
+   "cparams": "5"
+  },
+  {
+   "title": "Adjacent: 5x5 Tricky",
+   "id": 3,
+   "params": "5adk",
+   "cparams": "5a"
+  },
+  {
+   "title": "Unequal: 5x5 Extreme",
+   "id": 4,
+   "params": "5dx",
+   "cparams": "5"
+  },
+  {
+   "title": "Unequal: 6x6 Easy",
+   "id": 5,
+   "params": "6de",
+   "cparams": "6"
+  },
+  {
+   "title": "Unequal: 6x6 Tricky",
+   "id": 6,
+   "params": "6dk",
+   "cparams": "6"
+  },
+  {
+   "title": "Adjacent: 6x6 Tricky",
+   "id": 7,
+   "params": "6adk",
+   "cparams": "6a"
+  },
+  {
+   "title": "Unequal: 6x6 Extreme",
+   "id": 8,
+   "params": "6dx",
+   "cparams": "6"
+  },
+  {
+   "title": "Unequal: 7x7 Tricky",
+   "id": 9,
+   "params": "7dk",
+   "cparams": "7"
+  },
+  {
+   "title": "Adjacent: 7x7 Tricky",
+   "id": 10,
+   "params": "7adk",
+   "cparams": "7a"
+  },
+  {
+   "title": "Unequal: 7x7 Extreme",
+   "id": 11,
+   "params": "7dx",
+   "cparams": "7"
+  }
+ ],
+ "settings_title": "Unequal configuration",
+ "settings": [
+  {
+   "name": "Mode",
+   "kw": null,
+   "type": "choices",
+   "choices": [
+    "Unequal",
+    "Adjacent"
+   ],
+   "value": 0
+  },
+  {
+   "name": "Size (s*s)",
+   "kw": null,
+   "type": "string",
+   "value": "4"
+  },
+  {
+   "name": "Difficulty",
+   "kw": null,
+   "type": "choices",
+   "choices": [
+    "Trivial",
+    "Easy",
+    "Tricky",
+    "Extreme",
+    "Recursive"
+   ],
+   "value": 1
+  }
+ ],
+ "prefs": [
+  {
+   "name": "Keyboard shortcuts without Ctrl",
+   "kw": "one-key-shortcuts",
+   "type": "boolean",
+   "value": true
+  },
+  {
+   "name": "Keep mouse highlight after changing a pencil mark",
+   "kw": "pencil-keep-highlight",
+   "type": "boolean",
+   "value": false
+  }
+ ],
+ "ncolours": 8,
+ "colours": [
+  "#d5d5d5",
+  "#808080",
+  "#000000",
+  "#008000",
+  "#ff0000",
+  "#6a6ad5",
+  "#ffffff",
+  "#adadad"
+ ],
+ "highlight_roles": [
+  [
+   0,
+   6,
+   7
+  ]
+ ],
+ "request_keys_default": [
+  {
+   "button": 49,
+   "label": "1"
+  },
+  {
+   "button": 50,
+   "label": "2"
+  },
+  {
+   "button": 51,
+   "label": "3"
+  },
+  {
+   "button": 52,
+   "label": "4"
+  },
+  {
+   "button": 8,
+   "label": "Clear"
+  }
+ ],
+ "samples": [
+  {
+   "preset": "Unequal: 4x4 Easy",
+   "params": "4de",
+   "seed": "stppc-conformance-0",
+   "generate_ms": 0.1,
+   "random_seed_id": "4de#stppc-conformance-0",
+   "game_id": "4:0,0L,0,0,0,0U,0,0,0,0,3,0,0U,0L,0R,0,",
+   "text": ".<. . .\n  ^    \n. . . .\n       \n. . 3 .\n^      \n.<. .>.\n",
+   "size_at_preferred_tilesize": [
+    208,
+    208
+   ],
+   "status_after_solve": 1,
+   "solved_text": "1<2 4 3\n  ^    \n4 3 1 2\n       \n2 1 3 4\n^      \n3<4 2>1\n",
+   "save": "SAVEFILE:41:Simon Tatham's Portable Puzzle Collection\nVERSION :1:1\nGAME    :7:Unequal\nPARAMS  :3:4de\nCPARAMS :3:4de\nSEED    :19:stppc-conformance-0\nDESC    :37:0,0L,0,0,0,0U,0,0,0,0,3,0,0U,0L,0R,0,\nAUXINFO :34:56cdfc7cea416db6cacd872f4575810873\nNSTATES :1:2\nSTATEPOS:1:2\nSOLVE   :17:S1243431221343421\n"
+  },
+  {
+   "preset": "Unequal: 5x5 Easy",
+   "params": "5de",
+   "seed": "stppc-conformance-1",
+   "generate_ms": 0.2,
+   "random_seed_id": "5de#stppc-conformance-1",
+   "game_id": "5:0,0R,0,4,0D,0,0R,0,0,0D,0,0,0L,0,0L,0,0,0,0D,0L,0,0,0,0,0,",
+   "text": ". .>. 4 .\n        v\n. .>. . .\n        v\n. .<. .<.\n         \n. . . .<.\n      v  \n. . . . .\n",
+   "size_at_preferred_tilesize": [
+    256,
+    256
+   ],
+   "status_after_solve": 1,
+   "solved_text": "3 2>1 4 5\n        v\n1 4>2 5 3\n        v\n5 3<4 1<2\n         \n2 1 5 3<4\n      v  \n4 5 3 2 1\n"
+  },
+  {
+   "preset": "Unequal: 5x5 Tricky",
+   "params": "5dk",
+   "seed": "stppc-conformance-2",
+   "generate_ms": 1.9,
+   "random_seed_id": "5dk#stppc-conformance-2",
+   "game_id": "5:0D,0,0,0,0L,0D,0R,0D,0L,0,0D,0,0,0,0,0,0,0,0,3,0,0,3,0U,0L,",
+   "text": ". . . .<.\nv        \n. .>.<. .\nv   v    \n. . . . .\nv        \n. . . . 3\n      ^  \n. . 3 .<.\n",
+   "size_at_preferred_tilesize": [
+    256,
+    256
+   ],
+   "status_after_solve": 1,
+   "solved_text": "5 3 4 1<2\nv        \n4 5>2<3 1\nv   v    \n3 2 1 5 4\nv        \n1 4 5 2 3\n      ^  \n2 1 3 4<5\n"
+  },
+  {
+   "preset": "Adjacent: 5x5 Tricky",
+   "params": "5adk",
+   "seed": "stppc-conformance-3",
+   "generate_ms": 0.0,
+   "random_seed_id": "5adk#stppc-conformance-3",
+   "game_id": "5a:0D,0R,0DL,0D,0D,0UD,0,0U,0U,0U,0UR,0DL,0D,0,2,0,0U,0URD,0DL,0,0,0R,0URL,0UL,0,",
+   "text": ". .|. . .\n-   - - -\n. . . . .\n-        \n.|. . . 2\n  - -    \n. . .|. .\n    - -  \n. .|.|. .\n",
+   "size_at_preferred_tilesize": [
+    256,
+    256
+   ],
+   "status_after_solve": 1,
+   "solved_text": "2 5|4 1 3\n-   - - -\n3 1 5 2 4\n-        \n4|3 1 5 2\n  - -    \n1 4 2|3 5\n    - -  \n5 2|3|4 1\n"
+  },
+  {
+   "preset": "Unequal: 5x5 Extreme",
+   "params": "5dx",
+   "seed": "stppc-conformance-4",
+   "generate_ms": 5.7,
+   "random_seed_id": "5dx#stppc-conformance-4",
+   "game_id": "5:0D,0,0,0,0,0D,0,0,0,0,0,0,0U,0R,0,0,0RD,0,0UR,0,0U,0RL,0,0,0L,",
+   "text": ". . . . .\nv        \n. . . . .\nv   ^    \n. . . .>.\n      ^  \n. .>. .>.\n^ v      \n.<.>. .<.\n",
+   "size_at_preferred_tilesize": [
+    256,
+    256
+   ],
+   "status_after_solve": 1,
+   "solved_text": "5 2 3 1 4\nv        \n4 1 2 5 3\nv   ^    \n3 4 5 2>1\n      ^  \n1 5>4 3>2\n^ v      \n2<3>1 4<5\n"
+  },
+  {
+   "preset": "Unequal: 6x6 Easy",
+   "params": "6de",
+   "seed": "stppc-conformance-5",
+   "generate_ms": 0.6,
+   "random_seed_id": "6de#stppc-conformance-5",
+   "game_id": "6:0D,0R,0,6,0,0,0,0,0DL,0DL,0R,0U,0,0,0,0,0R,0,0,0,0,0,0R,0,0,0L,4,0,0L,0,0,0U,0L,0,0RL,0,",
+   "text": ". .>. 6 . .\nv         ^\n. .<.<. .>.\n    v v    \n. . . . .>.\n           \n. . . . .>.\n           \n.<. 4 .<. .\n  ^        \n. .<. .<.>.\n",
+   "size_at_preferred_tilesize": [
+    304,
+    304
+   ],
+   "status_after_solve": 1,
+   "solved_text": "3 5>2 6 1 4\nv         ^\n2 1<3<4 6>5\n    v v    \n5 6 1 2 4>3\n           \n4 3 6 5 2>1\n           \n1<2 4 3<5 6\n  ^        \n6 4<5 1<3>2\n"
+  },
+  {
+   "preset": "Unequal: 6x6 Tricky",
+   "params": "6dk",
+   "seed": "stppc-conformance-6",
+   "generate_ms": 1.1,
+   "random_seed_id": "6dk#stppc-conformance-6",
+   "game_id": "6:0,0L,0,0,0,0L,0D,0R,0U,0,0L,0D,0,0,0U,0,0,0L,0D,0,0R,0D,0,0,0R,0,0U,0,0U,0L,0,0,0U,0,0,0,",
+   "text": ".<. . . .<.\n    ^      \n. .>. .<. .\nv   ^     v\n. . . . .<.\n           \n. . .>. . .\nv   ^ v ^  \n.>. . . .<.\n    ^      \n. . . . . .\n",
+   "size_at_preferred_tilesize": [
+    304,
+    304
+   ],
+   "status_after_solve": 1,
+   "solved_text": "2<4 1 6 3<5\n    ^      \n5 3>2 1<6 4\nv   ^     v\n4 6 3 5 1<2\n           \n6 5 4>3 2 1\nv   ^ v ^  \n3>1 5 2 4<6\n    ^      \n1 2 6 4 5 3\n"
+  },
+  {
+   "preset": "Adjacent: 6x6 Tricky",
+   "params": "6adk",
+   "seed": "stppc-conformance-7",
+   "generate_ms": 0.2,
+   "random_seed_id": "6adk#stppc-conformance-7",
+   "game_id": "6a:0RD,0RDL,0RL,0RL,0RDL,0L,0UR,0UL,0RD,0DL,0UR,0DL,0RD,0DL,0UR,0UL,6R,0UL,0UR,0UL,0RD,0L,0R,0DL,0RD,0DL,0U,0RD,0DL,0U,0UR,0URL,0L,0UR,0UL,0,",
+   "text": ".|.|.|.|.|.\n- -     -  \n.|. .|. .|.\n    - -   -\n.|. .|. 6|.\n- -        \n.|. .|. .|.\n    -     -\n.|. . .|. .\n- -   - -  \n.|.|. .|. .\n",
+   "size_at_preferred_tilesize": [
+    304,
+    304
+   ],
+   "status_after_solve": 1,
+   "solved_text": "6|5|4|3|2|1\n- -     -  \n5|6 2|1 3|4\n    - -   -\n3|4 1|2 6|5\n- -        \n4|3 5|6 1|2\n    -     -\n2|1 6 4|5 3\n- -   - -  \n1|2|3 5|4 6\n"
+  },
+  {
+   "preset": "Unequal: 6x6 Extreme",
+   "params": "6dx",
+   "seed": "stppc-conformance-8",
+   "generate_ms": 7.9,
+   "random_seed_id": "6dx#stppc-conformance-8",
+   "game_id": "6:0R,0,0D,0,0DL,0L,0,0L,0,0D,0R,0,3,0,0D,0,0R,0,0R,0,0R,0,0,2L,0,0,0,0,0,0,0R,0,0,0U,0L,0U,",
+   "text": ".>. . .<.<.\n    v   v  \n.<. . . .>.\n      v    \n3 . . . .>.\n    v      \n.>. .>. .<2\n           \n. . . . . .\n      ^   ^\n.>. . .<. .\n",
+   "size_at_preferred_tilesize": [
+    304,
+    304
+   ],
+   "status_after_solve": 1,
+   "solved_text": "4>2 3 1<5<6\n    v   v  \n1<5 2 6 4>3\n      v    \n3 4 6 5 2>1\n    v      \n6>3 5>4 1<2\n           \n5 6 1 2 3 4\n      ^   ^\n2>1 4 3<6 5\n"
+  },
+  {
+   "preset": "Unequal: 7x7 Tricky",
+   "params": "7dk",
+   "seed": "stppc-conformance-9",
+   "generate_ms": 7.9,
+   "random_seed_id": "7dk#stppc-conformance-9",
+   "game_id": "7:0,0L,0,0,0D,5,0,0D,0U,0,0,0D,0,0,0,0,0D,0,0R,0D,0,0,3,0R,0U,0,0L,0U,0,0R,3,0L,0D,0,0U,0D,0R,0D,0,0,0,0,0,0,0,0,0,0,0L,",
+   "text": ".<. . . . 5 .\n  ^     v    \n. . . . . . .\nv       v    \n. . . . .>. .\n    v ^   v ^\n. 3 .>. .<. .\n            ^\n. .>3<. . . .\n        v    \n. .>. . . . .\nv   v        \n. . . . . .<.\n",
+   "size_at_preferred_tilesize": [
+    352,
+    352
+   ],
+   "status_after_solve": 1,
+   "solved_text": "1<2 4 6 7 5 3\n  ^     v    \n5 4 1 3 6 7 2\nv       v    \n3 6 7 2 5>4 1\n    v ^   v ^\n7 3 6>4 1<2 5\n            ^\n2 5>3<7 4 1 6\n        v    \n6 7>5 1 2 3 4\nv   v        \n4 1 2 5 3 6<7\n"
+  },
+  {
+   "preset": "Adjacent: 7x7 Tricky",
+   "params": "7adk",
+   "seed": "stppc-conformance-10",
+   "generate_ms": 0.7,
+   "random_seed_id": "7adk#stppc-conformance-10",
+   "game_id": "7a:0,0,0D,0,0RD,0L,0D,0,0R,0UDL,0R,0UL,0R,0UL,0R,0L,0UR,0L,0RD,0L,0,0,0,0D,0R,0UL,0D,0,0R,0RL,0URL,0RL,0RL,0UL,7,0D,2,0D,1,0,0D,0D,0UR,0L,0U,0,0,0U,0U,",
+   "text": ". . . . .|. .\n    -   -   -\n. .|. .|. .|.\n    -        \n.|. .|. .|. .\n        -    \n. . . .|. . .\n    -     -  \n.|.|.|.|.|. 7\n             \n. 2 . 1 . . .\n-   -     - -\n.|. . . . . .\n",
+   "size_at_preferred_tilesize": [
+    352,
+    352
+   ],
+   "status_after_solve": 1,
+   "solved_text": "2 7 1 6 4|3 5\n    -   -   -\n5 1|2 4|3 7|6\n    -        \n7|6 3|2 5|4 1\n        -    \n1 3 5 7|6 2 4\n    -     -  \n6|5|4|3|2|1 7\n             \n4 2 6 1 7 5 3\n-   -     - -\n3|4 7 5 1 6 2\n"
+  },
+  {
+   "preset": "Unequal: 7x7 Extreme",
+   "params": "7dx",
+   "seed": "stppc-conformance-11",
+   "generate_ms": 22.4,
+   "random_seed_id": "7dx#stppc-conformance-11",
+   "game_id": "7:0,5,0,0,0,0,6D,0,0,4,0,0U,0L,0,0R,0U,0,0,0R,0,0D,0,0,0L,0,0U,0L,0,0,0,0L,0,6,0D,3,0R,0,0L,0,0,0D,0,0U,0,0U,0,0L,0,0,",
+   "text": ". 5 . . . . 6\n        ^   v\n. . 4 . .<. .\n  ^          \n.>. . . .>. .\n        ^   v\n. .<. . .<. .\n             \n. .<. . 6 . 3\n          v  \n.>.<. . . . .\n^   ^     v  \n. . . .<. . .\n",
+   "size_at_preferred_tilesize": [
+    352,
+    352
+   ],
+   "status_after_solve": 1,
+   "solved_text": "7 5 2 4 1 3 6\n        ^   v\n5 3 4 7 2<6 1\n  ^          \n6>4 1 5 3>2 7\n        ^   v\n1 6<7 3 4<5 2\n             \n4 2<5 1 6 7 3\n          v  \n2>1<3 6 7 4 5\n^   ^     v  \n3 7 6 2<5 1 4\n"
+  }
+ ],
+ "colour_names": [
+  "COL_BACKGROUND",
+  "COL_GRID",
+  "COL_TEXT",
+  "COL_GUESS",
+  "COL_ERROR",
+  "COL_PENCIL",
+  "COL_HIGHLIGHT",
+  "COL_LOWLIGHT"
+ ]
+}

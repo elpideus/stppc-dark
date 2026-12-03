@@ -1,0 +1,350 @@
+{
+ "blackbox": [
+  "drawing",
+  "malloc",
+  "midend",
+  "misc",
+  "random"
+ ],
+ "bridges": [
+  "drawing",
+  "dsf",
+  "findloop",
+  "malloc",
+  "midend",
+  "misc",
+  "random"
+ ],
+ "cube": [
+  "drawing",
+  "malloc",
+  "midend",
+  "misc",
+  "random"
+ ],
+ "dominosa": [
+  "drawing",
+  "dsf",
+  "findloop",
+  "laydomino",
+  "malloc",
+  "midend",
+  "misc",
+  "random",
+  "sort"
+ ],
+ "fifteen": [
+  "drawing",
+  "malloc",
+  "midend",
+  "misc",
+  "random"
+ ],
+ "filling": [
+  "drawing",
+  "dsf",
+  "malloc",
+  "midend",
+  "misc",
+  "random"
+ ],
+ "flip": [
+  "drawing",
+  "malloc",
+  "midend",
+  "misc",
+  "random",
+  "tree234"
+ ],
+ "flood": [
+  "drawing",
+  "malloc",
+  "midend",
+  "misc",
+  "random"
+ ],
+ "galaxies": [
+  "drawing",
+  "dsf",
+  "malloc",
+  "midend",
+  "misc",
+  "random"
+ ],
+ "guess": [
+  "drawing",
+  "malloc",
+  "midend",
+  "misc",
+  "random"
+ ],
+ "inertia": [
+  "drawing",
+  "malloc",
+  "midend",
+  "misc",
+  "random"
+ ],
+ "keen": [
+  "drawing",
+  "dsf",
+  "latin",
+  "malloc",
+  "matching",
+  "midend",
+  "misc",
+  "random",
+  "tree234"
+ ],
+ "lightup": [
+  "combi",
+  "drawing",
+  "malloc",
+  "midend",
+  "misc",
+  "random"
+ ],
+ "loopy": [
+  "drawing",
+  "dsf",
+  "grid",
+  "hat",
+  "loopgen",
+  "malloc",
+  "midend",
+  "misc",
+  "penrose",
+  "penrose-legacy",
+  "random",
+  "spectre",
+  "tree234"
+ ],
+ "magnets": [
+  "drawing",
+  "laydomino",
+  "malloc",
+  "midend",
+  "misc",
+  "random"
+ ],
+ "map": [
+  "drawing",
+  "dsf",
+  "malloc",
+  "midend",
+  "misc",
+  "random"
+ ],
+ "mines": [
+  "drawing",
+  "dsf",
+  "grid",
+  "hat",
+  "malloc",
+  "midend",
+  "misc",
+  "penrose",
+  "penrose-legacy",
+  "random",
+  "spectre",
+  "tree234"
+ ],
+ "mosaic": [
+  "drawing",
+  "malloc",
+  "midend",
+  "misc",
+  "random"
+ ],
+ "net": [
+  "drawing",
+  "dsf",
+  "findloop",
+  "malloc",
+  "midend",
+  "misc",
+  "random",
+  "tree234"
+ ],
+ "netslide": [
+  "drawing",
+  "malloc",
+  "midend",
+  "misc",
+  "random",
+  "tree234"
+ ],
+ "palisade": [
+  "divvy",
+  "drawing",
+  "dsf",
+  "malloc",
+  "midend",
+  "misc",
+  "random"
+ ],
+ "pattern": [
+  "drawing",
+  "malloc",
+  "midend",
+  "misc",
+  "random"
+ ],
+ "pearl": [
+  "drawing",
+  "dsf",
+  "grid",
+  "hat",
+  "loopgen",
+  "malloc",
+  "midend",
+  "misc",
+  "penrose",
+  "penrose-legacy",
+  "random",
+  "spectre",
+  "tdq",
+  "tree234"
+ ],
+ "pegs": [
+  "drawing",
+  "malloc",
+  "midend",
+  "misc",
+  "random",
+  "tree234"
+ ],
+ "range": [
+  "drawing",
+  "dsf",
+  "malloc",
+  "midend",
+  "misc",
+  "random"
+ ],
+ "rect": [
+  "drawing",
+  "malloc",
+  "midend",
+  "misc",
+  "random"
+ ],
+ "samegame": [
+  "drawing",
+  "malloc",
+  "midend",
+  "misc",
+  "random"
+ ],
+ "signpost": [
+  "drawing",
+  "dsf",
+  "malloc",
+  "midend",
+  "misc",
+  "random"
+ ],
+ "singles": [
+  "drawing",
+  "dsf",
+  "latin",
+  "malloc",
+  "matching",
+  "midend",
+  "misc",
+  "random",
+  "tree234"
+ ],
+ "sixteen": [
+  "drawing",
+  "malloc",
+  "midend",
+  "misc",
+  "random"
+ ],
+ "slant": [
+  "drawing",
+  "dsf",
+  "findloop",
+  "malloc",
+  "midend",
+  "misc",
+  "random"
+ ],
+ "solo": [
+  "divvy",
+  "drawing",
+  "dsf",
+  "malloc",
+  "midend",
+  "misc",
+  "random"
+ ],
+ "tents": [
+  "drawing",
+  "dsf",
+  "malloc",
+  "matching",
+  "midend",
+  "misc",
+  "random"
+ ],
+ "towers": [
+  "drawing",
+  "latin",
+  "malloc",
+  "matching",
+  "midend",
+  "misc",
+  "random",
+  "tree234"
+ ],
+ "tracks": [
+  "drawing",
+  "dsf",
+  "findloop",
+  "malloc",
+  "midend",
+  "misc",
+  "random"
+ ],
+ "twiddle": [
+  "drawing",
+  "malloc",
+  "midend",
+  "misc",
+  "random"
+ ],
+ "undead": [
+  "drawing",
+  "malloc",
+  "midend",
+  "misc",
+  "random"
+ ],
+ "unequal": [
+  "drawing",
+  "latin",
+  "malloc",
+  "matching",
+  "midend",
+  "misc",
+  "random",
+  "tree234"
+ ],
+ "unruly": [
+  "drawing",
+  "malloc",
+  "midend",
+  "misc",
+  "random"
+ ],
+ "untangle": [
+  "drawing",
+  "malloc",
+  "midend",
+  "misc",
+  "random",
+  "tree234"
+ ]
+}

@@ -1,0 +1,312 @@
+{
+ "name": "Keen",
+ "htmlhelp_topic": "keen",
+ "winhelp_topic": "games.keen",
+ "can_configure": true,
+ "can_solve": true,
+ "can_format_as_text_ever": false,
+ "can_print": true,
+ "can_print_in_colour": false,
+ "wants_statusbar": false,
+ "is_timed": false,
+ "has_get_prefs": true,
+ "has_request_keys": true,
+ "has_cursor_location": true,
+ "preferred_tilesize": 48,
+ "flags": {
+  "raw": 3072,
+  "SOLVE_ANIMATES": false,
+  "REQUIRE_RBUTTON": true,
+  "REQUIRE_NUMPAD": true,
+  "STYLUS_SUPPORT": false,
+  "button_beats_bits": 0
+ },
+ "default_params": "6dn",
+ "default_cparams": "6",
+ "preset_id_limit": 10,
+ "presets": [
+  {
+   "title": "4x4 Easy",
+   "id": 0,
+   "params": "4de",
+   "cparams": "4"
+  },
+  {
+   "title": "5x5 Easy",
+   "id": 1,
+   "params": "5de",
+   "cparams": "5"
+  },
+  {
+   "title": "5x5 Easy, multiplication only",
+   "id": 2,
+   "params": "5dem",
+   "cparams": "5"
+  },
+  {
+   "title": "6x6 Easy",
+   "id": 3,
+   "params": "6de",
+   "cparams": "6"
+  },
+  {
+   "title": "6x6 Normal",
+   "id": 4,
+   "params": "6dn",
+   "cparams": "6"
+  },
+  {
+   "title": "6x6 Normal, multiplication only",
+   "id": 5,
+   "params": "6dnm",
+   "cparams": "6"
+  },
+  {
+   "title": "6x6 Hard",
+   "id": 6,
+   "params": "6dh",
+   "cparams": "6"
+  },
+  {
+   "title": "6x6 Extreme",
+   "id": 7,
+   "params": "6dx",
+   "cparams": "6"
+  },
+  {
+   "title": "6x6 Unreasonable",
+   "id": 8,
+   "params": "6du",
+   "cparams": "6"
+  },
+  {
+   "title": "9x9 Normal",
+   "id": 9,
+   "params": "9dn",
+   "cparams": "9"
+  }
+ ],
+ "settings_title": "Keen configuration",
+ "settings": [
+  {
+   "name": "Grid size",
+   "kw": null,
+   "type": "string",
+   "value": "6"
+  },
+  {
+   "name": "Difficulty",
+   "kw": null,
+   "type": "choices",
+   "choices": [
+    "Easy",
+    "Normal",
+    "Hard",
+    "Extreme",
+    "Unreasonable"
+   ],
+   "value": 1
+  },
+  {
+   "name": "Multiplication only",
+   "kw": null,
+   "type": "boolean",
+   "value": false
+  }
+ ],
+ "prefs": [
+  {
+   "name": "Keyboard shortcuts without Ctrl",
+   "kw": "one-key-shortcuts",
+   "type": "boolean",
+   "value": true
+  },
+  {
+   "name": "Keep mouse highlight after changing a pencil mark",
+   "kw": "pencil-keep-highlight",
+   "type": "boolean",
+   "value": false
+  }
+ ],
+ "ncolours": 6,
+ "colours": [
+  "#e6e6e6",
+  "#000000",
+  "#008a00",
+  "#b3b3b3",
+  "#ff0000",
+  "#7373e6"
+ ],
+ "highlight_roles": [],
+ "request_keys_default": [
+  {
+   "button": 49,
+   "label": "1"
+  },
+  {
+   "button": 50,
+   "label": "2"
+  },
+  {
+   "button": 51,
+   "label": "3"
+  },
+  {
+   "button": 52,
+   "label": "4"
+  },
+  {
+   "button": 53,
+   "label": "5"
+  },
+  {
+   "button": 54,
+   "label": "6"
+  },
+  {
+   "button": 8,
+   "label": "Clear"
+  }
+ ],
+ "samples": [
+  {
+   "preset": "4x4 Easy",
+   "params": "4de",
+   "seed": "stppc-conformance-0",
+   "generate_ms": 0.1,
+   "random_seed_id": "4de#stppc-conformance-0",
+   "game_id": "4:a_8a5ba,a6m3d2d2s1m8s2",
+   "size_at_preferred_tilesize": [
+    240,
+    240
+   ],
+   "status_after_solve": 1,
+   "save": "SAVEFILE:41:Simon Tatham's Portable Puzzle Collection\nVERSION :1:1\nGAME    :4:Keen\nPARAMS  :3:4dn\nCPARAMS :3:4de\nSEED    :19:stppc-conformance-0\nDESC    :22:a_8a5ba,a6m3d2d2s1m8s2\nAUXINFO :34:34137ae361f02109ac9f4f2886c53f7e9f\nNSTATES :1:2\nSTATEPOS:1:2\nSOLVE   :17:S2314143232414123\n"
+  },
+  {
+   "preset": "5x5 Easy",
+   "params": "5de",
+   "seed": "stppc-conformance-1",
+   "generate_ms": 0.2,
+   "random_seed_id": "5de#stppc-conformance-1",
+   "game_id": "5:a_a_6b__aa_a__a_aa_ba_a,s1a5m2s2s3a14s3a5m20d2m15",
+   "size_at_preferred_tilesize": [
+    288,
+    288
+   ],
+   "status_after_solve": 1
+  },
+  {
+   "preset": "5x5 Easy, multiplication only",
+   "params": "5dem",
+   "seed": "stppc-conformance-2",
+   "generate_ms": 0.2,
+   "random_seed_id": "5dem#stppc-conformance-2",
+   "game_id": "5:a_8a_7a4b_b_ba_,m2m12m10m20m4m15m2m6m15m8m5m12",
+   "size_at_preferred_tilesize": [
+    288,
+    288
+   ],
+   "status_after_solve": 1
+  },
+  {
+   "preset": "6x6 Easy",
+   "params": "6de",
+   "seed": "stppc-conformance-3",
+   "generate_ms": 0.2,
+   "random_seed_id": "6de#stppc-conformance-3",
+   "game_id": "6:aa_a_3a_3aa__a_3a_6a_5a_3acabaa,d2a6m10a5m5s1d3d2d3d3s2a16m2m5s2s2a7",
+   "size_at_preferred_tilesize": [
+    336,
+    336
+   ],
+   "status_after_solve": 1
+  },
+  {
+   "preset": "6x6 Normal",
+   "params": "6dn",
+   "seed": "stppc-conformance-4",
+   "generate_ms": 2.2,
+   "random_seed_id": "6dn#stppc-conformance-4",
+   "game_id": "6:_3a_6a_5a_4badb_aa_a5__aa__,m120d2m6m54d2a9s2a5s1s1s1a11a13m6d3",
+   "size_at_preferred_tilesize": [
+    336,
+    336
+   ],
+   "status_after_solve": 1
+  },
+  {
+   "preset": "6x6 Normal, multiplication only",
+   "params": "6dnm",
+   "seed": "stppc-conformance-5",
+   "generate_ms": 20.5,
+   "random_seed_id": "6dnm#stppc-conformance-5",
+   "game_id": "6:aa_a_3b_a3__a_3aa__b_3b__aa_b__b_a_,m18m30m4m24m10m4m30m6m24m24m6m15m2m120m30",
+   "size_at_preferred_tilesize": [
+    336,
+    336
+   ],
+   "status_after_solve": 1
+  },
+  {
+   "preset": "6x6 Hard",
+   "params": "6dh",
+   "seed": "stppc-conformance-6",
+   "generate_ms": 0.3,
+   "random_seed_id": "6dh#stppc-conformance-6",
+   "game_id": "6:a4_13a__ba_aa__a_3a__aa_a5,m6a9m12d2a9s1d3d2d2m30s2d2s2a4a5m48s2",
+   "size_at_preferred_tilesize": [
+    336,
+    336
+   ],
+   "status_after_solve": 1
+  },
+  {
+   "preset": "6x6 Extreme",
+   "params": "6dx",
+   "seed": "stppc-conformance-7",
+   "generate_ms": 6.7,
+   "random_seed_id": "6dx#stppc-conformance-7",
+   "game_id": "6:b_3a_3a_aa_a_3a__a_ab_3a_3caa_3a__a,m90a10a6s2d3a6s2d2a11s2s3d3m10m6m60d2",
+   "size_at_preferred_tilesize": [
+    336,
+    336
+   ],
+   "status_after_solve": 1
+  },
+  {
+   "preset": "6x6 Unreasonable",
+   "params": "6du",
+   "seed": "stppc-conformance-8",
+   "generate_ms": 6.4,
+   "random_seed_id": "6du#stppc-conformance-8",
+   "game_id": "6:aa__a__a__aa_aa_aa_aba_6a__ac_3a_4,s3d2a6s3m120a7m6a9s1m40s2a7m6s1a7m6",
+   "size_at_preferred_tilesize": [
+    336,
+    336
+   ],
+   "status_after_solve": 1
+  },
+  {
+   "preset": "9x9 Normal",
+   "params": "9dn",
+   "seed": "stppc-conformance-9",
+   "generate_ms": 13.8,
+   "random_seed_id": "9dn#stppc-conformance-9",
+   "game_id": "9:a_aaba_b_5a_8aa_3aa__a_3a_a_3a_5aa_5aa_a__a_4aa_a_3a3_aa__a__a__a__a3_a_a3_ab,m14m405m15m24s7m18s7m56m15a12d2d3s7m12a13a13a7m112s5s3a13d3a13s4a10m48a13s6m18m84a7s1s5a6a14s7s2",
+   "size_at_preferred_tilesize": [
+    480,
+    480
+   ],
+   "status_after_solve": 1
+  }
+ ],
+ "colour_names": [
+  "COL_BACKGROUND",
+  "COL_GRID",
+  "COL_USER",
+  "COL_HIGHLIGHT",
+  "COL_ERROR",
+  "COL_PENCIL"
+ ]
+}

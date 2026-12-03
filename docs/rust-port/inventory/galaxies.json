@@ -1,0 +1,222 @@
+{
+ "name": "Galaxies",
+ "htmlhelp_topic": "galaxies",
+ "winhelp_topic": "games.galaxies",
+ "can_configure": true,
+ "can_solve": true,
+ "can_format_as_text_ever": true,
+ "can_print": true,
+ "can_print_in_colour": false,
+ "wants_statusbar": false,
+ "is_timed": false,
+ "has_get_prefs": false,
+ "has_request_keys": false,
+ "has_cursor_location": true,
+ "preferred_tilesize": 32,
+ "flags": {
+  "raw": 1024,
+  "SOLVE_ANIMATES": false,
+  "REQUIRE_RBUTTON": true,
+  "REQUIRE_NUMPAD": false,
+  "STYLUS_SUPPORT": false,
+  "button_beats_bits": 0
+ },
+ "default_params": "7x7dn",
+ "default_cparams": "7x7",
+ "preset_id_limit": 6,
+ "presets": [
+  {
+   "title": "7x7 Normal",
+   "id": 0,
+   "params": "7x7dn",
+   "cparams": "7x7"
+  },
+  {
+   "title": "7x7 Unreasonable",
+   "id": 1,
+   "params": "7x7du",
+   "cparams": "7x7"
+  },
+  {
+   "title": "10x10 Normal",
+   "id": 2,
+   "params": "10x10dn",
+   "cparams": "10x10"
+  },
+  {
+   "title": "10x10 Unreasonable",
+   "id": 3,
+   "params": "10x10du",
+   "cparams": "10x10"
+  },
+  {
+   "title": "15x15 Normal",
+   "id": 4,
+   "params": "15x15dn",
+   "cparams": "15x15"
+  },
+  {
+   "title": "15x15 Unreasonable",
+   "id": 5,
+   "params": "15x15du",
+   "cparams": "15x15"
+  }
+ ],
+ "settings_title": "Galaxies configuration",
+ "settings": [
+  {
+   "name": "Width",
+   "kw": null,
+   "type": "string",
+   "value": "7"
+  },
+  {
+   "name": "Height",
+   "kw": null,
+   "type": "string",
+   "value": "7"
+  },
+  {
+   "name": "Difficulty",
+   "kw": null,
+   "type": "choices",
+   "choices": [
+    "Normal",
+    "Unreasonable"
+   ],
+   "value": 0
+  }
+ ],
+ "prefs": [
+  {
+   "name": "Keyboard shortcuts without Ctrl",
+   "kw": "one-key-shortcuts",
+   "type": "boolean",
+   "value": true
+  }
+ ],
+ "ncolours": 9,
+ "colours": [
+  "#d5d5d5",
+  "#ffffff",
+  "#404040",
+  "#ffffff",
+  "#000000",
+  "#aaaaaa",
+  "#000000",
+  "#000000",
+  "#ffaaaa"
+ ],
+ "highlight_roles": [
+  [
+   0,
+   1,
+   2
+  ]
+ ],
+ "request_keys_default": [],
+ "samples": [
+  {
+   "preset": "7x7 Normal",
+   "params": "7x7dn",
+   "seed": "stppc-conformance-0",
+   "generate_ms": 0.3,
+   "random_seed_id": "7x7dn#stppc-conformance-0",
+   "game_id": "7x7:ajobuwibizfebot",
+   "text": "+-+-+-+-+-+-+-+\n|o         o  |\n+ + + + + + +o+\n| o           |\n+ + + + + o + +\n|             |\n+ + + +o+ + + +\n|  o o        |\n+o+ + + + + + +\n|             |\n+ + + o + +o+o+\n|             |\n+ o + + + + + +\n|        o    |\n+-+-+-+-+-+-+-+\n",
+   "size_at_preferred_tilesize": [
+    288,
+    288
+   ],
+   "status_after_solve": 1,
+   "solved_text": "+-+-+-+-+-+-+-+\n|o| | |   |o| |\n+-+ + + + +-+o+\n| o | |     | |\n+ +-+ +-+ o +-+\n| | |   |     |\n+-+ +-+o+-+ + +\n| |o|o|   |   |\n+o+ +-+-+ +-+-+\n| | |   | | | |\n+-+-+ o + +o+o+\n|   |   | | | |\n+ o +-+-+-+-+-+\n|   |    o    |\n+-+-+-+-+-+-+-+\n",
+   "save": "SAVEFILE:41:Simon Tatham's Portable Puzzle Collection\nVERSION :1:1\nGAME    :8:Galaxies\nPARAMS  :5:7x7dn\nCPARAMS :5:7x7dn\nSEED    :19:stppc-conformance-0\nDESC    :15:ajobuwibizfebot\nAUXINFO :1500:170fe8507bdb18831a88f9f7884e1c8aa3efd2abc2e9ae987abfedfdd338483fad202ca0b27f0b33cfd279347520431b9cac5607cb207cd7ad6c3e80b5f8cae57f83ce713a542d2d09815476b55392efac85973ecfb20e4da0843fb0e644c48d72914a39ef8b1a3cd61621660828f73990a90c091114435a9f4922a2c26d91287a875db585548bf4982ea815dec5ea4977a57281ec7a5b72d4792878122ee5dcab9959a5c8e05933a7f1aca45ae68a43b494230ef438975cd5c3333b1b0fc03af8e3de9043723d33a5ff27e8a6ac2f460e9ac6b46e5a00b32c34bbf97cc68b43a0dcfdea8c5e547fbb945f9b947ff66a03cec75af0edf94020b865411c1fa80bf49c08b0bc1908eff462526aa1bf14246c6021bc645f4dc168ac0933a8fb29eb63647e7a3d652a7585db27d89851dc8d341e569891b8af5e04aa02d422497aaed6c05f9dab5b941c583a8507da4e77d3991887948a1125eccddd73c79a1838e9f9eb4155a252332f1d96015008c6804f7da89e4e7a2e5b9a822ef4faba7c9a0ab460598bba960491ec9eb20c714fca11fe7dcc50230f8856a83c1ae8f8c61e9863bbcdba8b77b745b1c4a17c9c9574749ddaa5b67acd9a6b2b68a65260c821264f4a8b3406153bd24f6c74338182d85951058d0afb24a006a9f2c7c049a4c1249dda5489c6af8af4430ab9a6a4d78c00322a3c609c99cea7f3a87398c0aaaaa32bd66946e19a758d9c0d8af6dd325684981e6a4282528f3221045fc089bbba69f115a10c05e1b00d20d02df8f38bdc1e759e2a47a39d9e78ab7eb3d1e8f7bdd9599ef37d2a44d4f8e99be8d30dd7b7701e97b23de341e28703f3380abaf0c1af75aa032470d6a53fbaf7ebe00577e62c790f2a1ef6f202c11384dbd12d5687f45fecdbd3d8d78fe726758b73a6bf0381a2ee201ce928d13a1eea388d27b2dab60dfc6196800170240fcd5e1182657783e87362ba1d5d0aa3491fc2fe97055c72cdf3230550949840c5cd40498847278781d293f231af3741be9f27370bd3a8c381f083f54819068060f38af8b4b0\nNSTATES :1:2\nSTATEPOS:1:2\nSOLVE   :247:S;E1,2;E1,6;E1,10;E2,1;E2,5;E2,7;E2,9;E3,4;E3,10;E4,1;E4,3;E4,5;E4,7;E4,9;E4,11;E4,13;E5,6;E5,8;E5,12;E6,1;E6,3;E6,7;E7,4;E7,8;E7,12;E8,5;E8,9;E8,11;E9,6;E9,12;E10,1;E10,7;E10,9;E10,11;E11,2;E11,8;E11,12;E12,1;E12,3;E12,9;E12,11;E13,4;E13,8;E13,12\n"
+  },
+  {
+   "preset": "7x7 Unreasonable",
+   "params": "7x7du",
+   "seed": "stppc-conformance-1",
+   "generate_ms": 7.3,
+   "random_seed_id": "7x7du#stppc-conformance-1",
+   "game_id": "7x7:seekzvjgczfcqg",
+   "text": "+-+-+-+-+-+-+-+\n|             |\n+ + + o + +o+ +\n|  o          |\n+o+ + + + + + +\n|             |\n+ + + + + + + +\n|        o    |\n+ + + o + + +o+\n|  o          |\n+ + + + + + + +\n|       o  o  |\n+ + + + + + + +\n| o      o    |\n+-+-+-+-+-+-+-+\n",
+   "size_at_preferred_tilesize": [
+    288,
+    288
+   ],
+   "status_after_solve": 1,
+   "solved_text": "+-+-+-+-+-+-+-+\n|   |   |     |\n+-+ + o + +o+ +\n| |o|   |     |\n+o+ +-+-+-+-+-+\n| |   |     | |\n+-+-+-+ +-+ + +\n|       |o| | |\n+ +-+ o +-+ +o+\n| |o|       | |\n+ +-+ +-+-+-+ +\n|     | o |o| |\n+-+-+-+-+-+-+-+\n| o |    o    |\n+-+-+-+-+-+-+-+\n"
+  },
+  {
+   "preset": "10x10 Normal",
+   "params": "10x10dn",
+   "seed": "stppc-conformance-2",
+   "generate_ms": 1.1,
+   "random_seed_id": "10x10dn#stppc-conformance-2",
+   "game_id": "10x10:amkdzeximivzizajznhdedznbfdlwg",
+   "text": "+-+-+-+-+-+-+-+-+-+-+\n|o            o     |\n+ + + o + o + + + + +\n|                   |\n+ o + + + + + + + + +\n|      o        o   |\n+ + + + + o + + + +o+\n|                   |\n+ +o+ + + + + + + + +\n|                 o |\n+ + + + + + + + + + +\n|     o         o   |\n+ + + + + + + + + + +\n|                o  |\n+ + + o + o + +o+ +o+\n|                   |\n+ + + + + + + + + + +\n|o o     o   o      |\n+ + + o + + + + + + +\n|         o      o  |\n+-+-+-+-+-+-+-+-+-+-+\n",
+   "size_at_preferred_tilesize": [
+    384,
+    384
+   ],
+   "status_after_solve": 1,
+   "solved_text": "+-+-+-+-+-+-+-+-+-+-+\n|o| |   |   | o |   |\n+-+ + o + o +-+-+ + +\n|   |   |   |   |   |\n+ o +-+-+-+-+ +-+ +-+\n|   | |o|     | o | |\n+ +-+ +-+ o +-+ +-+o+\n| |   |     |   | | |\n+-+o+-+ +-+-+ + + +-+\n|   |   |   |   | o |\n+ +-+-+-+ +-+-+-+-+ +\n| |   o   |   | o | |\n+-+ +-+-+-+-+ +-+-+-+\n|   |   |   |   |o| |\n+-+-+ o + o +-+o+-+o+\n| | |   |   | |   | |\n+ + +-+-+-+-+ +-+ +-+\n|o|o|   |o|  o  |   |\n+ + + o +-+-+ +-+-+-+\n| | |   | o | |  o  |\n+-+-+-+-+-+-+-+-+-+-+\n"
+  },
+  {
+   "preset": "10x10 Unreasonable",
+   "params": "10x10du",
+   "seed": "stppc-conformance-3",
+   "generate_ms": 3.1,
+   "random_seed_id": "10x10du#stppc-conformance-3",
+   "game_id": "10x10:ajzfehzjzjlzgbzwjztdedzpfbeig",
+   "text": "+-+-+-+-+-+-+-+-+-+-+\n|o         o        |\n+ + + + + + + + + + +\n|   o    o       o  |\n+ + + + + + + + + + +\n|             o     |\n+ + + + + + + + + + +\n|          o        |\n+ + o + + + + + + + +\n|                o o|\n+ + + + + + + + + + +\n|                   |\n+ + + + + o + + + + +\n|o                  |\n+ + + + + + + + + + +\n|       o   o    o  |\n+ o + + + + + + + + +\n|                   |\n+ + +o+ + +o+o+ + o +\n|       o      o    |\n+-+-+-+-+-+-+-+-+-+-+\n",
+   "size_at_preferred_tilesize": [
+    384,
+    384
+   ],
+   "status_after_solve": 1,
+   "solved_text": "+-+-+-+-+-+-+-+-+-+-+\n|o|     |  o  |     |\n+-+ + + +-+-+-+ +-+ +\n|   o   |o|     |o| |\n+ + + +-+-+ + + +-+ +\n|     | |     o     |\n+-+-+-+ + +-+ + + +-+\n|       | |o|     | |\n+ + o + + +-+ +-+-+ +\n|       |     | |o|o|\n+ +-+-+-+-+-+-+ +-+ +\n| |               | |\n+-+ + + + o + + + +-+\n|o|               | |\n+-+-+ +-+-+-+-+-+-+ +\n|   | | o | o |  o  |\n+ o +-+-+-+-+-+ +-+-+\n|   |     | | | |   |\n+-+-+o+-+-+o+o+-+ o +\n|     | o | | |o|   |\n+-+-+-+-+-+-+-+-+-+-+\n"
+  },
+  {
+   "preset": "15x15 Normal",
+   "params": "15x15dn",
+   "seed": "stppc-conformance-4",
+   "generate_ms": 1.9,
+   "random_seed_id": "15x15dn#stppc-conformance-4",
+   "game_id": "15x15:dlmmsfptrnzfifzgodzsezizikekhzzazsmtzkfzzzgznfpqzkspdehyj",
+   "text": "+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+\n|   o           o            o|\n+ + + + + + +o+ + + + + + + + +\n|  o     o               o    |\n+ + + + + + + + o + + + + + + +\n|    o             o          |\n+ + + + + + + + + + +o+ + + + +\n|o     o                      |\n+ + + + + o + + + + + + +o+ +o+\n|                             |\n+ + + + + + + +o+ + o + + + + +\n|                        o    |\n+ + + + + + + + + + + + + + + +\n|o          o    o          o |\n+ + + +o+ + + + + + + + + + + +\n|                            o|\n+ + + + + + + + + + + + + + + +\n|              o            o |\n+ + + + + + + + + +o+ + + + + +\n|                         o   |\n+ +o+ + + + + + + + + + + + + +\n|                             |\n+ + + + + + + + + + + + + +o+ +\n|                             |\n+ + + + o + + o + + + + + + + +\n|o                o           |\n+ + + + + + + + + + + + +o+ + +\n|              o              |\n+ o + o + +o+ + + +o+ + + + + +\n|              o         o    |\n+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+\n",
+   "size_at_preferred_tilesize": [
+    544,
+    544
+   ],
+   "status_after_solve": 1,
+   "solved_text": "+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+\n|   o   |   | | o | |       |o|\n+-+-+-+-+ + +o+-+-+ + + + + +-+\n|  o  |  o  | |     |    o    |\n+-+-+-+ + +-+-+ o +-+-+ + + + +\n| | |o|   | |     |o| |       |\n+ + +-+-+-+ + +-+-+-+o+-+-+-+-+\n|o|   |o|   | |     | |     | |\n+ + + +-+ o +-+-+-+ +-+ +o+ +o+\n| |     |   |     |   |     | |\n+-+ + + + +-+ +o+ + o +-+-+-+-+\n|       | | |     |   |  o  | |\n+-+ + + +-+ +-+-+-+-+ +-+-+-+ +\n|o|       | o | |o| |     | o |\n+-+-+ +o+ +-+ + +-+ +-+-+-+ +-+\n|   |       | |           | |o|\n+ + +-+ + + +-+-+ + + + + +-+-+\n|     |       |o|         | o |\n+ + + + + + +-+-+ +o+ +-+-+-+-+\n|     |     |         |   o   |\n+ +o+ +-+ + + + + + + +-+-+-+-+\n|     | |   |           |     |\n+ + + + +-+ +-+-+-+ +-+ + +o+ +\n|     |   | |     | | | |     |\n+-+ + + o +-+ o +-+-+ +-+-+-+-+\n|o|   |   |     | o |         |\n+-+-+-+-+ +-+-+-+-+-+ + +o+ + +\n|   |   | |   |o|   |         |\n+ o + o +-+o+-+-+-+o+-+-+-+-+ +\n|   |   |   |  o  |   |  o  | |\n+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+\n"
+  },
+  {
+   "preset": "15x15 Unreasonable",
+   "params": "15x15du",
+   "seed": "stppc-conformance-5",
+   "generate_ms": 24.4,
+   "random_seed_id": "15x15du#stppc-conformance-5",
+   "game_id": "15x15:beoztgjvjukzhzgdltdzzofqzajnpzbfztrwjzhzgzgmttmiczzewwalg",
+   "text": "+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+\n| o    o              o       |\n+ + + + + + + + + + + + + + + +\n|        o      o         o   |\n+ + + + + + + + + +o+ + + + +o+\n|                    o        |\n+ +o+ + + + + + + + + + + + + +\n|      o                      |\n+ + + + + o + o + + + + + o + +\n|                o   o        |\n+ + + + + + + + + + + + + + + +\n|                           o |\n+ + +o+ + + + + + + + o + + + +\n|                  o         o|\n+ + + + + + + o + + + + + + + +\n|o                          o |\n+ + +o+ + + + + + + + + + + + +\n|                    o        |\n+ + + + + o + + + + + + + + + +\n|   o         o               |\n+ + + + + + + + + o + + + + + +\n|                    o        |\n+ + + + + + + + + + + + o + + +\n|       o                   o |\n+ + + + + + + + + +o+ + + + + +\n|  o        o  o              |\n+ + + + + + + + + + + + + + + +\n|           o                 |\n+ + + o + + + + + + + + + + +o+\n|o           o      o         |\n+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+\n",
+   "size_at_preferred_tilesize": [
+    544,
+    544
+   ],
+   "status_after_solve": 1,
+   "solved_text": "+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+\n| o | |o|     |   |   o   |   |\n+-+-+ +-+ + + + + +-+-+-+-+ +-+\n|   |    o    | o | |   | o | |\n+ + + + + +-+ + + +o+ +-+ +-+o+\n|   |     | | |   | |o|   | | |\n+-+o+-+-+-+ +-+-+-+-+ +-+-+ +-+\n| |   |o|   |   | |   |       |\n+ + + +-+ o + o + +-+-+ + o + +\n| |   | |   |   |o| |o|       |\n+ +-+-+ + +-+-+-+ + +-+-+ +-+-+\n| |     | |     | |     | | o |\n+ + +o+ +-+ + + +-+-+ o +-+-+-+\n| |     |         |o|     | |o|\n+ + +-+-+-+ + o + +-+-+-+ + +-+\n|o| | |   |         |   | | o |\n+ +-+o+-+ +-+ + + +-+-+ +-+-+ +\n| | | | |   |     | |o|     | |\n+ + +-+ + o +-+-+-+ +-+ + + +-+\n| | o | |   | o |     |     | |\n+ +-+ + +-+ +-+-+ o +-+ + +-+ +\n| | | |   |   |     |o|   |   |\n+ + +-+ + +-+-+-+ +-+-+ o + + +\n| |   | o |     | |   |   | o |\n+-+ + + + +-+-+ +-+o+-+ + + + +\n|  o  |   | o |o|   |     |   |\n+ + +-+-+ +-+-+ +-+-+ + + + +-+\n|   |   | | o |     |     | | |\n+-+ + o + +-+-+-+-+-+-+-+ +-+o+\n|o| |   | |  o  |   o   |   | |\n+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+\n"
+  }
+ ],
+ "colour_names": [
+  "COL_BACKGROUND",
+  "COL_WHITEBG",
+  "COL_BLACKBG",
+  "COL_WHITEDOT",
+  "COL_BLACKDOT",
+  "COL_GRID",
+  "COL_EDGE",
+  "COL_ARROW",
+  "COL_CURSOR"
+ ]
+}

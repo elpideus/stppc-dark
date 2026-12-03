@@ -1,0 +1,161 @@
+#!/usr/bin/env python3
+"""Generate the porting map tables from the native build and inventory.
+
+Reads the object files tools/inventory/run.sh compiled (.cache/native)
+and the per-game inventory JSON, and writes:
+
+  docs/rust-port/dependencies.json  game -> shared modules it links
+                                    (closure over the linker's view:
+                                    `nm` undefined/defined symbols)
+  docs/rust-port/games.md           one row per game: size, modules,
+                                    capabilities, presets, palette
+  docs/rust-port/modules.md         one row per shared C module: size,
+                                    purpose, which games need it
+
+Usage: report.py <upstream dir> <native obj dir> <docs/rust-port dir>
+"""
+import json
+import pathlib
+import re
+import subprocess
+import sys
+
+CORE = ["combi", "divvy", "draw-poly", "drawing", "dsf", "findloop", "grid",
+        "latin", "laydomino", "loopgen", "malloc", "matching", "midend",
+        "misc", "penrose", "penrose-legacy", "ps", "random", "sort", "tdq",
+        "tree234", "version", "hat", "spectre"]
+# Always linked, part of the frame every game runs in (not game logic).
+FRAME = {"midend", "misc", "malloc", "drawing", "random", "version", "ps"}
+
+
+def symbols(obj, flag):
+    out = subprocess.run(["nm", flag, str(obj)], capture_output=True, text=True).stdout
+    syms = set()
+    for line in out.splitlines():
+        parts = line.split()
+        if flag == "-u":
+            syms.add(parts[-1])
+        elif len(parts) == 3 and parts[1] in "TDBR":
+            syms.add(parts[2])
+    return syms
+
+
+# Where a module's header comment doesn't summarise it well.
+PURPOSE = {
+    "combi": "Iterate over all k-element combinations of n items.",
+    "grid": "General planar grids (square, triangular, hexagonal, Penrose, hat, spectre and more): faces, edges and dots.",
+    "latin": "Latin-square solver and generator shared by the number puzzles.",
+    "ps": "PostScript printing; not linked by the web build.",
+    "version": "The version string.",
+    "draw-poly": "Software polygon filler for front ends without one; unused here (the canvas fills polygons).",
+}
+
+
+def purpose(src):
+    if src.stem in PURPOSE:
+        return PURPOSE[src.stem]
+    text = src.read_text(errors="replace")
+    m = re.search(r"/\*(.*?)\*/", text, re.S)
+    if not m:
+        return ""
+    body = " ".join(l.strip(" *") for l in m.group(1).splitlines()).strip()
+    body = re.sub(r"^\S+\.c:\s*", "", body)
+    sentence = re.split(r"(?<=[.!?])\s", body)[0]
+    return sentence[:160]
+
+
+def lines(path):
+    return sum(1 for _ in path.open(errors="replace"))
+
+
+def main():
+    up, obj, docs = map(pathlib.Path, sys.argv[1:4])
+    inv_dir = docs / "inventory"
+    games = sorted(p.stem for p in inv_dir.glob("*.json"))
+
+    defined = {m: symbols(obj / f"{m}.o", "--defined-only") for m in CORE}
+    needs = {m: symbols(obj / f"{m}.o", "-u") for m in CORE}
+    provider = {}
+    for m, syms in defined.items():
+        for s in syms:
+            provider.setdefault(s, m)
+
+    def closure(undefined):
+        seen, todo = set(), list(undefined)
+        while todo:
+            s = todo.pop()
+            m = provider.get(s)
+            if m and m not in seen:
+                seen.add(m)
+                todo.extend(needs[m])
+        return seen
+
+    deps = {}
+    for g in games:
+        deps[g] = sorted(closure(symbols(obj / f"{g}.o", "-u")))
+    (docs / "dependencies.json").write_text(json.dumps(deps, indent=1) + "\n")
+
+    # games.md
+    rows = []
+    total = 0
+    for g in games:
+        d = json.loads((inv_dir / f"{g}.json").read_text())
+        n = lines(up / f"{g}.c")
+        total += n
+        own = [m for m in deps[g] if m not in FRAME]
+        npresets = 0
+
+        def count(menu):
+            c = 0
+            for e in menu:
+                c += count(e["submenu"]) if "submenu" in e else 1
+            return c
+        npresets = count(d["presets"])
+        caps = []
+        if d["can_solve"]: caps.append("solve")
+        if d["can_format_as_text_ever"]: caps.append("text")
+        if d["wants_statusbar"]: caps.append("status bar")
+        if d["is_timed"]: caps.append("timed")
+        if d["flags"]["REQUIRE_RBUTTON"]: caps.append("right button")
+        if d["flags"]["REQUIRE_NUMPAD"]: caps.append("numbers")
+        if d["flags"]["SOLVE_ANIMATES"]: caps.append("animated solve")
+        nprefs = len(d.get("prefs", []))
+        gen = max((s.get("generate_ms", 0) for s in d["samples"]), default=0)
+        rows.append(f"| [{d['name']}](inventory/{g}.json) | `{g}.c` | {n:,} | "
+                    f"{', '.join(f'`{m}`' for m in own) or '–'} | {', '.join(caps) or '–'} | "
+                    f"{npresets} | {d['ncolours']} | {nprefs} | {gen:.0f} |")
+    rows.sort(key=lambda r: int(r.split("|")[3].replace(",", "")))
+    md = ["# Games, smallest first",
+          "",
+          "Generated by `tools/inventory/run.sh` (via `report.py`); do not edit by hand.",
+          "",
+          f"The 40 puzzles are {total:,} lines of C in their own files, on top of the shared",
+          "modules in [modules.md](modules.md). Every game also links the frame modules",
+          "(`" + "`, `".join(sorted(FRAME)) + "`), which are left out of the Modules column.",
+          "Ported in this order, each game only needs modules that earlier ones already brought in.",
+          "",
+          "| Game | Source | Lines | Modules | Capabilities | Presets | Colours | Prefs | Slowest preset to generate (ms) |",
+          "|---|---|---:|---|---|---:|---:|---:|---:|"] + rows + [""]
+    (docs / "games.md").write_text("\n".join(md))
+
+    # modules.md
+    users = {m: [g for g in games if m in deps[g]] for m in CORE}
+    mrows = []
+    for m in CORE:
+        src = up / f"{m}.c"
+        role = "frame" if m in FRAME else "shared"
+        u = users[m]
+        who = "all" if len(u) == len(games) else ", ".join(u) or "–"
+        mrows.append(f"| `{m}.c` | {lines(src):,} | {role} | {purpose(src)} | {who} |")
+    md = ["# Shared C modules",
+          "",
+          "Generated by `tools/inventory/run.sh` (via `report.py`); do not edit by hand.",
+          "Dependencies come from the linker (`nm`), closed transitively, so they are exact.",
+          "",
+          "| Module | Lines | Role | Purpose (from its header comment) | Used by |",
+          "|---|---:|---|---|---|"] + mrows + [""]
+    (docs / "modules.md").write_text("\n".join(md))
+
+
+if __name__ == "__main__":
+    main()

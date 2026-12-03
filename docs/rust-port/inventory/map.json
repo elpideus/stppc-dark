@@ -1,0 +1,239 @@
+{
+ "name": "Map",
+ "htmlhelp_topic": "map",
+ "winhelp_topic": "games.map",
+ "can_configure": true,
+ "can_solve": true,
+ "can_format_as_text_ever": false,
+ "can_print": true,
+ "can_print_in_colour": true,
+ "wants_statusbar": false,
+ "is_timed": false,
+ "has_get_prefs": true,
+ "has_request_keys": false,
+ "has_cursor_location": true,
+ "preferred_tilesize": 20,
+ "flags": {
+  "raw": 1024,
+  "SOLVE_ANIMATES": false,
+  "REQUIRE_RBUTTON": true,
+  "REQUIRE_NUMPAD": false,
+  "STYLUS_SUPPORT": false,
+  "button_beats_bits": 0
+ },
+ "default_params": "20x15n30dn",
+ "default_cparams": "20x15n30",
+ "preset_id_limit": 6,
+ "presets": [
+  {
+   "title": "20x15, 30 regions, Easy",
+   "id": 0,
+   "params": "20x15n30de",
+   "cparams": "20x15n30"
+  },
+  {
+   "title": "20x15, 30 regions, Normal",
+   "id": 1,
+   "params": "20x15n30dn",
+   "cparams": "20x15n30"
+  },
+  {
+   "title": "20x15, 30 regions, Hard",
+   "id": 2,
+   "params": "20x15n30dh",
+   "cparams": "20x15n30"
+  },
+  {
+   "title": "20x15, 30 regions, Unreasonable",
+   "id": 3,
+   "params": "20x15n30du",
+   "cparams": "20x15n30"
+  },
+  {
+   "title": "30x25, 75 regions, Normal",
+   "id": 4,
+   "params": "30x25n75dn",
+   "cparams": "30x25n75"
+  },
+  {
+   "title": "30x25, 75 regions, Hard",
+   "id": 5,
+   "params": "30x25n75dh",
+   "cparams": "30x25n75"
+  }
+ ],
+ "settings_title": "Map configuration",
+ "settings": [
+  {
+   "name": "Width",
+   "kw": null,
+   "type": "string",
+   "value": "20"
+  },
+  {
+   "name": "Height",
+   "kw": null,
+   "type": "string",
+   "value": "15"
+  },
+  {
+   "name": "Regions",
+   "kw": null,
+   "type": "string",
+   "value": "30"
+  },
+  {
+   "name": "Difficulty",
+   "kw": null,
+   "type": "choices",
+   "choices": [
+    "Easy",
+    "Normal",
+    "Hard",
+    "Unreasonable"
+   ],
+   "value": 1
+  }
+ ],
+ "prefs": [
+  {
+   "name": "Keyboard shortcuts without Ctrl",
+   "kw": "one-key-shortcuts",
+   "type": "boolean",
+   "value": true
+  },
+  {
+   "name": "Victory flash effect",
+   "kw": "flash-type",
+   "type": "choices",
+   "choices": [
+    "Cyclic",
+    "Each to white",
+    "All to white"
+   ],
+   "value": 0,
+   "choicekws": ":cyclic:each-white:all-white"
+  },
+  {
+   "name": "Number regions",
+   "kw": "show-numbers",
+   "type": "boolean",
+   "value": false
+  },
+  {
+   "name": "Display style for stipple marks",
+   "kw": "stipple-style",
+   "type": "choices",
+   "choices": [
+    "Small",
+    "Large"
+   ],
+   "value": 0,
+   "choicekws": ":small:large"
+  }
+ ],
+ "ncolours": 8,
+ "colours": [
+  "#e6e6e6",
+  "#000000",
+  "#b38066",
+  "#ccb366",
+  "#809966",
+  "#8c7359",
+  "#ff0000",
+  "#ffffff"
+ ],
+ "highlight_roles": [],
+ "request_keys_default": [],
+ "samples": [
+  {
+   "preset": "20x15, 30 regions, Easy",
+   "params": "20x15n30de",
+   "seed": "stppc-conformance-0",
+   "generate_ms": 0.4,
+   "random_seed_id": "20x15n30de#stppc-conformance-0",
+   "game_id": "20x15n30:bbabqabibabbhaabbbdabaabbbaamaabcadecbbaebebccchbbaafbdaajaabaabdaaccfddaaebfabaaaabcaaadaabbbbbaaeaealamacaeacaadedcafabbbaccicdbbadbcabaabfcbbabdaabcacfaacbebbcgabbeaecabiaeacdbadaaaabcfaaaadahacbacbacciae,230a3a3d1b2a23a3002d2a2",
+   "size_at_preferred_tilesize": [
+    441,
+    341
+   ],
+   "status_after_solve": 1,
+   "save": "SAVEFILE:41:Simon Tatham's Portable Puzzle Collection\nVERSION :1:1\nGAME    :3:Map\nPARAMS  :10:20x15n30dn\nCPARAMS :10:20x15n30de\nSEED    :19:stppc-conformance-0\nDESC    :231:bbabqabibabbhaabbbdabaabbbaamaabcadecbbaebebccchbbaafbdaajaabaabdaaccfddaaebfabaaaabcaaadaabbbbbaaeaealamacaeacaadedcafabbbaccicdbbadbcabaabfcbbabdaabcacfaacbebbcgabbeaecabiaeacdbadaaaabcfaaaadahacbacbacciae,230a3a3d1b2a23a3002d2a2\nAUXINFO :282:2a606046aa3d6f851963f00dabd491ec97665e806ed0fbc06cbfd2192c2b493e643b41c1b59891f9c54d38026c015d0640e5afbc6bff7544bb7f77d39ff5a2eef2dc3eb11ecdc42d4851d37ea12405c40f72b43b18a4ff99f97746103fbcb8e4fd0b8c4acb609e2b6823af057a6340d62a501d647986d6505fea98c2ae2a3c75580d3396062dd6d00c99a0dc26\nNSTATES :1:2\nSTATEPOS:1:2\nSOLVE   :141:S;2:0;3:1;0:2;1:3;3:4;2:5;3:6;3:7;0:8;2:9;0:10;1:11;1:12;0:13;2:14;0:15;2:16;3:17;2:18;3:19;0:20;0:21;2:22;2:23;3:24;1:25;1:26;2:27;3:28;2:29\n"
+  },
+  {
+   "preset": "20x15, 30 regions, Normal",
+   "params": "20x15n30dn",
+   "seed": "stppc-conformance-1",
+   "generate_ms": 1.1,
+   "random_seed_id": "20x15n30dn#stppc-conformance-1",
+   "game_id": "20x15n30:caaacahccagabaaafaabfcbaeabfbbbacbbaabacdabaeagcabcdjacbaadaeabeeabdaaabbbcaaaeabaddaaaadacdabdehaaaeaaceajabamacaeacbdaaedbbaabcaabbeacaaabjcaaebbaecdafaccajibdbbacaaafbacbbccaadbaadajaabbahdacjabbbbabaaabeaaabadaaaabf,a1a2a0a200d0b0b1a2c3a13",
+   "size_at_preferred_tilesize": [
+    441,
+    341
+   ],
+   "status_after_solve": 1
+  },
+  {
+   "preset": "20x15, 30 regions, Hard",
+   "params": "20x15n30dh",
+   "seed": "stppc-conformance-2",
+   "generate_ms": 5.6,
+   "random_seed_id": "20x15n30dh#stppc-conformance-2",
+   "game_id": "20x15n30:ccdadafabacacbkaaabbcajadbbaeaaabbabcaaacccaagcdcbcbeadaaaaaacabifbccahaeaacaaaacbcffaabbajbbaaaiacafaecfbcaeacaacbadceabacadccecbdadbdbaaaaaacaccaaaceababaccaaccabdebakacabdbadaabfdbbfaccaacaacabdcebobbakababalbab,1c2d3a1a3b12c3c13202",
+   "size_at_preferred_tilesize": [
+    441,
+    341
+   ],
+   "status_after_solve": 1
+  },
+  {
+   "preset": "20x15, 30 regions, Unreasonable",
+   "params": "20x15n30du",
+   "seed": "stppc-conformance-3",
+   "generate_ms": 8.7,
+   "random_seed_id": "20x15n30du#stppc-conformance-3",
+   "game_id": "20x15n30:bcbcjabaabbcaambabdataeacabfecabaaibabaabaabddaabaabfaacabgdeaebaanbbaadafbaaacabaibcbaacdcadabaaccbccjaecbabaabbacaaaeabadbbclaaaaaaaacadabfddacacadacbadbbacgbbccafbdbcciccccaeccbebcfadcaabhbabbbhbdbbfdac,323a100h2c0a0c3a0b",
+   "size_at_preferred_tilesize": [
+    441,
+    341
+   ],
+   "status_after_solve": 1
+  },
+  {
+   "preset": "30x25, 75 regions, Normal",
+   "params": "30x25n75dn",
+   "seed": "stppc-conformance-4",
+   "generate_ms": 1.0,
+   "random_seed_id": "30x25n75dn#stppc-conformance-4",
+   "game_id": "30x25n75:caebaabacacaaagacbcabdiadblcfbabjabacaaaeadadadaaaabaabcebdafbaaaabacddacdedhdbacbbabacbeabbbagdadcecbbabbcaaaabeacabaababdaabcaaaaafaabbfdacaabfbbbaaabfagcabbbaaaaaadbaiacafdaacfaebfabbaabaccacbbeaabccaaabaacadaaaacaedababcaeaacbccabdabbbbcacadbfbdcdafacabcbagbeaccaefafbaadddbbciabcgahaaaebbaadcafaaadbbbaacddafcbadbadccdaabcabaibdcbafaccbababaabaadbmacaaabacafbcabaaaaegbcaabiacdcacaecaaabaabcdaaaacaabacadadbabeeabaekbbbacaadabbacaacacabebddabagacakaabbafedaaaabaddagbbabbcaeadbebeabbaabaaagdbacddbadeaabaabcdadacacageebhaaagbabbaebaajacccadbbadacbbdaafcbccdbadadahaaaacaacda,a02b0b31b2a0a03e1b3e0a21a2e02d3e1a3d1a2a0b2012a3",
+   "size_at_preferred_tilesize": [
+    641,
+    541
+   ],
+   "status_after_solve": 1
+  },
+  {
+   "preset": "30x25, 75 regions, Hard",
+   "params": "30x25n75dh",
+   "seed": "stppc-conformance-5",
+   "generate_ms": 5.3,
+   "random_seed_id": "30x25n75dh#stppc-conformance-5",
+   "game_id": "30x25n75:habbebdacbbagabcaabadabagbcdaabebafgeababaaabaachbaabdgaaaoalbcaahaaebcaaadaaaebbaeaaaaaebhaaaaaabeaabhbabccdaaadbaafbaadcbbgadaaaadecgcaaeacafecbdeccjaadhaabbcaacdfafaadbaaadaebfdbafabaeadcaabbefadadeabaeagabbaedcababaacadbdbaadababafcfaaafabeaaaacahadacaadbafbaafabbabaadbcbeafeeabbcadbdamelalbgabdgaaaadbaabhdaabaahacgacbaabaacccaaabbaaabfbbcaabbcaabeadcacaeafabdbadbaaaadccbaagacabagbaaadecbbaaaacbdebcbgbacadafafcacbaaaabbabakbaabccaababaaeabaaabaaadabadbabaaaaacadbcgbaadadbcabaeaaacadaebaadabcacaaedbbdaebdaeabadaaabefdaadaabeamabaeaccaaeabbacbbebabcagdcaccc,a02b23c2a3f3a10d3d1d3333a1c2e1b2b231b3d03a1b2",
+   "size_at_preferred_tilesize": [
+    641,
+    541
+   ],
+   "status_after_solve": 1
+  }
+ ],
+ "colour_names": [
+  "COL_BACKGROUND",
+  "COL_GRID",
+  "COL_0",
+  "COL_1",
+  "COL_2",
+  "COL_3",
+  "COL_ERROR",
+  "COL_ERRTEXT"
+ ]
+}

@@ -1,0 +1,187 @@
+{
+ "name": "Sixteen",
+ "htmlhelp_topic": "sixteen",
+ "winhelp_topic": "games.sixteen",
+ "can_configure": true,
+ "can_solve": true,
+ "can_format_as_text_ever": true,
+ "can_print": false,
+ "can_print_in_colour": false,
+ "wants_statusbar": true,
+ "is_timed": false,
+ "has_get_prefs": false,
+ "has_request_keys": false,
+ "has_cursor_location": true,
+ "preferred_tilesize": 48,
+ "flags": {
+  "raw": 0,
+  "SOLVE_ANIMATES": false,
+  "REQUIRE_RBUTTON": false,
+  "REQUIRE_NUMPAD": false,
+  "STYLUS_SUPPORT": false,
+  "button_beats_bits": 0
+ },
+ "default_params": "4x4",
+ "default_cparams": "4x4",
+ "preset_id_limit": 5,
+ "presets": [
+  {
+   "title": "3x3",
+   "id": 0,
+   "params": "3x3",
+   "cparams": "3x3"
+  },
+  {
+   "title": "4x3",
+   "id": 1,
+   "params": "4x3",
+   "cparams": "4x3"
+  },
+  {
+   "title": "4x4",
+   "id": 2,
+   "params": "4x4",
+   "cparams": "4x4"
+  },
+  {
+   "title": "5x4",
+   "id": 3,
+   "params": "5x4",
+   "cparams": "5x4"
+  },
+  {
+   "title": "5x5",
+   "id": 4,
+   "params": "5x5",
+   "cparams": "5x5"
+  }
+ ],
+ "settings_title": "Sixteen configuration",
+ "settings": [
+  {
+   "name": "Width",
+   "kw": null,
+   "type": "string",
+   "value": "4"
+  },
+  {
+   "name": "Height",
+   "kw": null,
+   "type": "string",
+   "value": "4"
+  },
+  {
+   "name": "Number of shuffling moves",
+   "kw": null,
+   "type": "string",
+   "value": "0"
+  }
+ ],
+ "prefs": [
+  {
+   "name": "Keyboard shortcuts without Ctrl",
+   "kw": "one-key-shortcuts",
+   "type": "boolean",
+   "value": true
+  }
+ ],
+ "ncolours": 4,
+ "colours": [
+  "#d5d5d5",
+  "#000000",
+  "#ffffff",
+  "#adadad"
+ ],
+ "highlight_roles": [
+  [
+   0,
+   2,
+   3
+  ]
+ ],
+ "request_keys_default": [],
+ "samples": [
+  {
+   "preset": "3x3",
+   "params": "3x3",
+   "seed": "stppc-conformance-0",
+   "generate_ms": 0.0,
+   "random_seed_id": "3x3#stppc-conformance-0",
+   "game_id": "3x3:4,1,8,9,2,3,7,6,5",
+   "text": "4 1 8\n9 2 3\n7 6 5\n",
+   "size_at_preferred_tilesize": [
+    240,
+    240
+   ],
+   "status_after_solve": 1,
+   "solved_text": "1 2 3\n4 5 6\n7 8 9\n",
+   "save": "SAVEFILE:41:Simon Tatham's Portable Puzzle Collection\nVERSION :1:1\nGAME    :7:Sixteen\nPARAMS  :3:3x3\nCPARAMS :3:3x3\nSEED    :19:stppc-conformance-0\nDESC    :17:4,1,8,9,2,3,7,6,5\nNSTATES :1:2\nSTATEPOS:1:2\nSOLVE   :1:S\n"
+  },
+  {
+   "preset": "4x3",
+   "params": "4x3",
+   "seed": "stppc-conformance-1",
+   "generate_ms": 0.0,
+   "random_seed_id": "4x3#stppc-conformance-1",
+   "game_id": "4x3:4,3,6,8,2,12,9,1,7,10,5,11",
+   "text": " 4  3  6  8\n 2 12  9  1\n 7 10  5 11\n",
+   "size_at_preferred_tilesize": [
+    288,
+    240
+   ],
+   "status_after_solve": 1,
+   "solved_text": " 1  2  3  4\n 5  6  7  8\n 9 10 11 12\n"
+  },
+  {
+   "preset": "4x4",
+   "params": "4x4",
+   "seed": "stppc-conformance-2",
+   "generate_ms": 0.0,
+   "random_seed_id": "4x4#stppc-conformance-2",
+   "game_id": "4x4:15,3,8,12,16,2,13,6,5,1,9,10,7,4,14,11",
+   "text": "15  3  8 12\n16  2 13  6\n 5  1  9 10\n 7  4 14 11\n",
+   "size_at_preferred_tilesize": [
+    288,
+    288
+   ],
+   "status_after_solve": 1,
+   "solved_text": " 1  2  3  4\n 5  6  7  8\n 9 10 11 12\n13 14 15 16\n"
+  },
+  {
+   "preset": "5x4",
+   "params": "5x4",
+   "seed": "stppc-conformance-3",
+   "generate_ms": 0.0,
+   "random_seed_id": "5x4#stppc-conformance-3",
+   "game_id": "5x4:3,18,8,13,5,1,6,9,14,2,19,17,12,11,10,4,20,16,15,7",
+   "text": " 3 18  8 13  5\n 1  6  9 14  2\n19 17 12 11 10\n 4 20 16 15  7\n",
+   "size_at_preferred_tilesize": [
+    336,
+    288
+   ],
+   "status_after_solve": 1,
+   "solved_text": " 1  2  3  4  5\n 6  7  8  9 10\n11 12 13 14 15\n16 17 18 19 20\n"
+  },
+  {
+   "preset": "5x5",
+   "params": "5x5",
+   "seed": "stppc-conformance-4",
+   "generate_ms": 0.0,
+   "random_seed_id": "5x5#stppc-conformance-4",
+   "game_id": "5x5:6,16,17,23,24,5,20,10,12,1,19,3,4,22,14,9,7,18,21,8,11,2,13,15,25",
+   "text": " 6 16 17 23 24\n 5 20 10 12  1\n19  3  4 22 14\n 9  7 18 21  8\n11  2 13 15 25\n",
+   "size_at_preferred_tilesize": [
+    336,
+    336
+   ],
+   "status_after_solve": 1,
+   "solved_text": " 1  2  3  4  5\n 6  7  8  9 10\n11 12 13 14 15\n16 17 18 19 20\n21 22 23 24 25\n"
+  }
+ ],
+ "colour_names": [
+  "COL_BACKGROUND",
+  "COL_TEXT",
+  "COL_HIGHLIGHT",
+  "COL_LOWLIGHT"
+ ]
+}

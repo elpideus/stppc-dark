@@ -1,0 +1,108 @@
+{
+ "name": "Fifteen",
+ "htmlhelp_topic": "fifteen",
+ "winhelp_topic": "games.fifteen",
+ "can_configure": true,
+ "can_solve": true,
+ "can_format_as_text_ever": true,
+ "can_print": false,
+ "can_print_in_colour": false,
+ "wants_statusbar": true,
+ "is_timed": false,
+ "has_get_prefs": true,
+ "has_request_keys": false,
+ "has_cursor_location": true,
+ "preferred_tilesize": 48,
+ "flags": {
+  "raw": 0,
+  "SOLVE_ANIMATES": false,
+  "REQUIRE_RBUTTON": false,
+  "REQUIRE_NUMPAD": false,
+  "STYLUS_SUPPORT": false,
+  "button_beats_bits": 0
+ },
+ "default_params": "4x4",
+ "default_cparams": "4x4",
+ "preset_id_limit": 1,
+ "presets": [
+  {
+   "title": "4x4",
+   "id": 0,
+   "params": "4x4",
+   "cparams": "4x4"
+  }
+ ],
+ "settings_title": "Fifteen configuration",
+ "settings": [
+  {
+   "name": "Width",
+   "kw": null,
+   "type": "string",
+   "value": "4"
+  },
+  {
+   "name": "Height",
+   "kw": null,
+   "type": "string",
+   "value": "4"
+  }
+ ],
+ "prefs": [
+  {
+   "name": "Keyboard shortcuts without Ctrl",
+   "kw": "one-key-shortcuts",
+   "type": "boolean",
+   "value": true
+  },
+  {
+   "name": "Sense of arrow keys",
+   "kw": "arrow-semantics",
+   "type": "choices",
+   "choices": [
+    "Move the tile",
+    "Move the gap"
+   ],
+   "value": 0,
+   "choicekws": ":tile:gap"
+  }
+ ],
+ "ncolours": 4,
+ "colours": [
+  "#d5d5d5",
+  "#000000",
+  "#ffffff",
+  "#adadad"
+ ],
+ "highlight_roles": [
+  [
+   0,
+   2,
+   3
+  ]
+ ],
+ "request_keys_default": [],
+ "samples": [
+  {
+   "preset": "4x4",
+   "params": "4x4",
+   "seed": "stppc-conformance-0",
+   "generate_ms": 0.0,
+   "random_seed_id": "4x4#stppc-conformance-0",
+   "game_id": "4x4:1,14,0,7,2,10,8,12,11,13,15,3,6,9,5,4",
+   "text": " 1 14     7\n 2 10  8 12\n11 13 15  3\n 6  9  5  4\n",
+   "size_at_preferred_tilesize": [
+    240,
+    240
+   ],
+   "status_after_solve": 1,
+   "solved_text": " 1  2  3  4\n 5  6  7  8\n 9 10 11 12\n13 14 15   \n",
+   "save": "SAVEFILE:41:Simon Tatham's Portable Puzzle Collection\nVERSION :1:1\nGAME    :7:Fifteen\nPARAMS  :3:4x4\nCPARAMS :3:4x4\nSEED    :19:stppc-conformance-0\nDESC    :37:1,14,0,7,2,10,8,12,11,13,15,3,6,9,5,4\nNSTATES :1:2\nSTATEPOS:1:2\nSOLVE   :1:S\n"
+  }
+ ],
+ "colour_names": [
+  "COL_BACKGROUND",
+  "COL_TEXT",
+  "COL_HIGHLIGHT",
+  "COL_LOWLIGHT"
+ ]
+}

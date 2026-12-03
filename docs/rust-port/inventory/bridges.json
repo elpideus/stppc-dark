@@ -1,0 +1,345 @@
+{
+ "name": "Bridges",
+ "htmlhelp_topic": "bridges",
+ "winhelp_topic": "games.bridges",
+ "can_configure": true,
+ "can_solve": true,
+ "can_format_as_text_ever": true,
+ "can_print": true,
+ "can_print_in_colour": false,
+ "wants_statusbar": false,
+ "is_timed": false,
+ "has_get_prefs": true,
+ "has_request_keys": false,
+ "has_cursor_location": true,
+ "preferred_tilesize": 24,
+ "flags": {
+  "raw": 1024,
+  "SOLVE_ANIMATES": false,
+  "REQUIRE_RBUTTON": true,
+  "REQUIRE_NUMPAD": false,
+  "STYLUS_SUPPORT": false,
+  "button_beats_bits": 0
+ },
+ "default_params": "7x7i30e10m2d0",
+ "default_cparams": "7x7m2",
+ "preset_id_limit": 9,
+ "presets": [
+  {
+   "title": "7x7 easy",
+   "id": 0,
+   "params": "7x7i30e10m2d0",
+   "cparams": "7x7m2"
+  },
+  {
+   "title": "7x7 medium",
+   "id": 1,
+   "params": "7x7i30e10m2d1",
+   "cparams": "7x7m2"
+  },
+  {
+   "title": "7x7 hard",
+   "id": 2,
+   "params": "7x7i30e10m2d2",
+   "cparams": "7x7m2"
+  },
+  {
+   "title": "10x10 easy",
+   "id": 3,
+   "params": "10x10i30e10m2d0",
+   "cparams": "10x10m2"
+  },
+  {
+   "title": "10x10 medium",
+   "id": 4,
+   "params": "10x10i30e10m2d1",
+   "cparams": "10x10m2"
+  },
+  {
+   "title": "10x10 hard",
+   "id": 5,
+   "params": "10x10i30e10m2d2",
+   "cparams": "10x10m2"
+  },
+  {
+   "title": "15x15 easy",
+   "id": 6,
+   "params": "15x15i30e10m2d0",
+   "cparams": "15x15m2"
+  },
+  {
+   "title": "15x15 medium",
+   "id": 7,
+   "params": "15x15i30e10m2d1",
+   "cparams": "15x15m2"
+  },
+  {
+   "title": "15x15 hard",
+   "id": 8,
+   "params": "15x15i30e10m2d2",
+   "cparams": "15x15m2"
+  }
+ ],
+ "settings_title": "Bridges configuration",
+ "settings": [
+  {
+   "name": "Width",
+   "kw": null,
+   "type": "string",
+   "value": "7"
+  },
+  {
+   "name": "Height",
+   "kw": null,
+   "type": "string",
+   "value": "7"
+  },
+  {
+   "name": "Difficulty",
+   "kw": null,
+   "type": "choices",
+   "choices": [
+    "Easy",
+    "Medium",
+    "Hard"
+   ],
+   "value": 0
+  },
+  {
+   "name": "Allow loops",
+   "kw": null,
+   "type": "boolean",
+   "value": true
+  },
+  {
+   "name": "Max. bridges per direction",
+   "kw": null,
+   "type": "choices",
+   "choices": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "value": 1
+  },
+  {
+   "name": "%age of island squares",
+   "kw": null,
+   "type": "choices",
+   "choices": [
+    "5%",
+    "10%",
+    "15%",
+    "20%",
+    "25%",
+    "30%"
+   ],
+   "value": 5
+  },
+  {
+   "name": "Expansion factor (%age)",
+   "kw": null,
+   "type": "choices",
+   "choices": [
+    "0%",
+    "10%",
+    "20%",
+    "30%",
+    "40%",
+    "50%",
+    "60%",
+    "70%",
+    "80%",
+    "90%",
+    "100%"
+   ],
+   "value": 1
+  }
+ ],
+ "prefs": [
+  {
+   "name": "Keyboard shortcuts without Ctrl",
+   "kw": "one-key-shortcuts",
+   "type": "boolean",
+   "value": true
+  },
+  {
+   "name": "Show possible bridge locations",
+   "kw": "show-hints",
+   "type": "boolean",
+   "value": false
+  }
+ ],
+ "ncolours": 10,
+ "colours": [
+  "#d5d5d5",
+  "#000000",
+  "#ffffff",
+  "#adadad",
+  "#40ff40",
+  "#ffffff",
+  "#adadad",
+  "#c1c1c1",
+  "#ff4040",
+  "#ffaaaa"
+ ],
+ "highlight_roles": [
+  [
+   0,
+   2,
+   3
+  ]
+ ],
+ "request_keys_default": [],
+ "samples": [
+  {
+   "preset": "7x7 easy",
+   "params": "7x7i30e10m2d0",
+   "seed": "stppc-conformance-0",
+   "generate_ms": 0.1,
+   "random_seed_id": "7x7i30e10m2d0#stppc-conformance-0",
+   "game_id": "7x7m2:1e3a3a5a2e1a5a2e2b7b3h1a5b2",
+   "text": "1.....3\n.3.5.2.\n....1.5\n.2.....\n2..7..3\n.......\n.1.5..2\n",
+   "size_at_preferred_tilesize": [
+    192,
+    192
+   ],
+   "status_after_solve": 1,
+   "solved_text": "1-----3\n.3-5=2\"\n.\".\"1-5\n.2.\"..\"\n2==7--3\n...\"...\n.1-5==2\n",
+   "save": "SAVEFILE:41:Simon Tatham's Portable Puzzle Collection\nVERSION :1:1\nGAME    :7:Bridges\nPARAMS  :13:7x7i30e10m2d0\nCPARAMS :13:7x7i30e10m2d0\nSEED    :19:stppc-conformance-0\nDESC    :27:1e3a3a5a2e1a5a2e2b7b3h1a5b2\nAUXINFO :428:d0c9a02d0777825370cbddb4390099cc4c47ed78b51f10ca414c46952784ffad0cfb9e970463f3e3675336e1f721b12e12eef29b4c1a36f462b2e910d0fb63a8c1d191a17940cf2f47c72c37c83006dfd8ff74fcdf9630a98f1448e87b7c998caf4f92fc006286d310b8fe233074cee11da9b6c481fdff1b4c95c4ae524e444686e94c6c357911c42423f9842244db6ac97d0a6d87c8aa06c53661906ad63bc2232fc00ef7990a774ab5bfa50af855854c107da13442598dbe1dbf33d8f2ce890caf69af6ff257568028fab63318638af9460124bbdf\nNSTATES :1:2\nSTATEPOS:1:2\nSOLVE   :214:S;L0,0,6,0,1;M0,0;L6,0,6,2,2;M6,0;L1,1,3,1,1;L1,1,1,3,2;M1,1;L3,1,5,1,2;L3,1,3,4,2;M3,1;M5,1;L4,2,6,2,1;M4,2;L6,2,6,4,2;M6,2;M1,3;L0,4,3,4,2;M0,4;L3,4,6,4,1;L3,4,3,6,2;M3,4;M6,4;L1,6,3,6,1;M1,6;L3,6,6,6,2;M3,6;M6,6\n"
+  },
+  {
+   "preset": "7x7 medium",
+   "params": "7x7i30e10m2d1",
+   "seed": "stppc-conformance-1",
+   "generate_ms": 0.5,
+   "random_seed_id": "7x7i30e10m2d1#stppc-conformance-1",
+   "game_id": "7x7m2:2a2a1a1g4b4b3k1a31b3a2g1",
+   "text": "2.2.1.1\n.......\n4..4..3\n.......\n....1.3\n1..3.2.\n......1\n",
+   "size_at_preferred_tilesize": [
+    192,
+    192
+   ],
+   "status_after_solve": 1,
+   "solved_text": "2-2-1.1\n|.....|\n4==4--3\n|..|..|\n|..|1-3\n1..3=2|\n......1\n"
+  },
+  {
+   "preset": "7x7 hard",
+   "params": "7x7i30e10m2d2",
+   "seed": "stppc-conformance-2",
+   "generate_ms": 0.4,
+   "random_seed_id": "7x7i30e10m2d2#stppc-conformance-2",
+   "game_id": "7x7m2:4c4a4j2b4g4a3a2a1g2e2",
+   "text": "4...4.4\n.......\n...2..4\n.......\n4.3.2.1\n.......\n2.....2\n",
+   "size_at_preferred_tilesize": [
+    192,
+    192
+   ],
+   "status_after_solve": 1,
+   "solved_text": "4===4=4\n\".....\"\n\"..2==4\n\"......\n4-3=2.1\n|.....|\n2-----2\n"
+  },
+  {
+   "preset": "10x10 easy",
+   "params": "10x10i30e10m2d0",
+   "seed": "stppc-conformance-3",
+   "generate_ms": 0.1,
+   "random_seed_id": "10x10i30e10m2d0#stppc-conformance-3",
+   "game_id": "10x10m2:a2g3k5c4a2l1b2a2c4j2c1d3k2a3a3a1b3c4d3",
+   "text": ".2.......3\n..........\n.5...4.2..\n..........\n1..2.2...4\n..........\n2...1....3\n..........\n.2.3.3.1..\n3...4....3\n",
+   "size_at_preferred_tilesize": [
+    264,
+    264
+   ],
+   "status_after_solve": 1,
+   "solved_text": ".2-------3\n.|.......\"\n.5===4=2.\"\n.\".......\"\n1\".2-2---4\n|\".|.....|\n2\".|1----3\n|\".|.....|\n|2.3=3-1.|\n3===4====3\n"
+  },
+  {
+   "preset": "10x10 medium",
+   "params": "10x10i30e10m2d1",
+   "seed": "stppc-conformance-4",
+   "generate_ms": 0.8,
+   "random_seed_id": "10x10i30e10m2d1#stppc-conformance-4",
+   "game_id": "10x10m2:a1b3b4a44b2b2o1a4a4c5f5a4b3c1v1j1a3d3a1",
+   "text": ".1..3..4.4\n4..2..2...\n..........\n..1.4.4...\n5......5.4\n..3...1...\n..........\n.........1\n..........\n1.3....3.1\n",
+   "size_at_preferred_tilesize": [
+    264,
+    264
+   ],
+   "status_after_solve": 1,
+   "solved_text": ".1--3--4=4\n4==2|.2|.\"\n\"...|.\"|.\"\n\".1-4=4|.\"\n5======5-4\n|.3---1|.|\n|.\"....|.|\n|.\"....|.1\n|.\"....|..\n1.3----3-1\n"
+  },
+  {
+   "preset": "10x10 hard",
+   "params": "10x10i30e10m2d2",
+   "seed": "stppc-conformance-5",
+   "generate_ms": 0.3,
+   "random_seed_id": "10x10i30e10m2d2#stppc-conformance-5",
+   "game_id": "10x10m2:2a1a2b2k2a4b6a3o1c1c4k3a5b4a5k2h4c4a3b4",
+   "text": "2.1.2..2..\n.........2\n.4..6.3...\n..........\n..1...1...\n4.........\n..3.5..4.5\n..........\n.2........\n4...4.3..4\n",
+   "size_at_preferred_tilesize": [
+    264,
+    264
+   ],
+   "status_after_solve": 1,
+   "solved_text": "2.1-2..2..\n\"...|..\".2\n\"4==6=3\".\"\n\"\"..|.|\".\"\n\"\"1.|.1\".\"\n4\"|.|..\".\"\n\"\"3=5--4-5\n\"\"..|....\"\n\"2..|....\"\n4===4-3==4\n"
+  },
+  {
+   "preset": "15x15 easy",
+   "params": "15x15i30e10m2d0",
+   "seed": "stppc-conformance-6",
+   "generate_ms": 1.0,
+   "random_seed_id": "15x15i30e10m2d0#stppc-conformance-6",
+   "game_id": "15x15m2:2o1f4c2a2o6e5a6e6a1zc3b4a5d1a1t2k5a2b7a5b3s2b2a5f2a4g3e5p1b3d4d4",
+   "text": "2..............\n.1......4...2.2\n...............\n6.....5.6.....6\n.1.............\n...............\n.3..4.5....1.1.\n...............\n....2..........\n.5.2..7.5..3...\n...............\n.2..2.5......2.\n4.......3.....5\n...............\n.1..3....4....4\n",
+   "size_at_preferred_tilesize": [
+    384,
+    384
+   ],
+   "status_after_solve": 1,
+   "solved_text": "2..............\n\"1------4===2.2\n\".......|.....\"\n6=====5=6=====6\n\"1....|.|.....\"\n\"|....|.|.....\"\n\"3..4=5.|..1.1\"\n\"\"..\".\".|..|.|\"\n\"\"..2.\".|..|.|\"\n\"5-2--7=5==3.|\"\n\"\"....\"......|\"\n\"2..2=5------2\"\n4=======3-----5\n..............\"\n.1--3====4====4\n"
+  },
+  {
+   "preset": "15x15 medium",
+   "params": "15x15i30e10m2d1",
+   "seed": "stppc-conformance-7",
+   "generate_ms": 1.5,
+   "random_seed_id": "15x15i30e10m2d1#stppc-conformance-7",
+   "game_id": "15x15m2:b1i2a23h3c2b3l5b3a3a2d4v4f5b5q4a2zc1z3zc2m4a5k4",
+   "text": "..1.........2.2\n3........3...2.\n.3............5\n..3.3.2....4...\n...............\n....4......5..5\n...............\n..4.2..........\n...............\n....1..........\n...............\n.3.............\n...............\n.2.............\n4.5...........4\n",
+   "size_at_preferred_tilesize": [
+    384,
+    384
+   ],
+   "status_after_solve": 1,
+   "solved_text": "..1---------2-2\n3--------3===2|\n\"3============5\n\"|3-3.2====4..\"\n\"|\".\"......\"..\"\n\"|\".4======5--5\n\"|\"...........\"\n\"|4-2.........\"\n\"||.|.........\"\n\"||.1.........\"\n\"||...........\"\n\"3|...........\"\n\"\"|...........\"\n\"2|...........\"\n4=5===========4\n"
+  },
+  {
+   "preset": "15x15 hard",
+   "params": "15x15i30e10m2d2",
+   "seed": "stppc-conformance-8",
+   "generate_ms": 0.8,
+   "random_seed_id": "15x15i30e10m2d2#stppc-conformance-8",
+   "game_id": "15x15m2:4b3a1a1a3a5a4p4j4a4c2c4a1a2a2c3b2b1a2d2c1a2m1a3b2l4b5e4a6a4b1d1h2d5a54b7b6a4a3b2e2g1b3b6d1b2g3a5c3b3b2a5a2c3d3",
+   "text": "4..3.1.1.3.5.4.\n...............\n4..........4.4.\n..2...4.1.2.2..\n.3..2..1.2....2\n...1.2.........\n....1.3..2.....\n.......4..5....\n.4.6.4..1....1.\n.......2....5.5\n4..7..6.4.3..2.\n....2.......1..\n3..6....1..2...\n....3.5...3..3.\n.2.5.2...3....3\n",
+   "size_at_preferred_tilesize": [
+    384,
+    384
+   ],
+   "status_after_solve": 1,
+   "solved_text": "4==3-1.1-3=5=4.\n\"..........|.\".\n4----------4-4.\n|.2===4-1.2|2|.\n|3--2.|1-2\"|\"|2\n|\".1|2|..|\"|\"|\"\n|\".|1\"3--2\"|\"|\"\n|\".|.\"|4==5|\"|\"\n|4=6=4|\"1.||\"1\"\n|..|..|2|.||5=5\n4==7==6-4=3||2|\n|..\"2.\"....|1\"|\n3==6\".\".1--2.\"|\n...\"3-5===3--3|\n.2=5-2---3====3\n"
+  }
+ ],
+ "colour_names": [
+  "COL_BACKGROUND",
+  "COL_FOREGROUND",
+  "COL_HIGHLIGHT",
+  "COL_LOWLIGHT",
+  "COL_SELECTED",
+  "COL_MARK",
+  "COL_HINT",
+  "COL_GRID",
+  "COL_WARNING",
+  "COL_CURSOR"
+ ]
+}

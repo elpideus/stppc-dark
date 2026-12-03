@@ -1,0 +1,152 @@
+{
+ "name": "Cube",
+ "htmlhelp_topic": "cube",
+ "winhelp_topic": "games.cube",
+ "can_configure": true,
+ "can_solve": false,
+ "can_format_as_text_ever": false,
+ "can_print": false,
+ "can_print_in_colour": false,
+ "wants_statusbar": true,
+ "is_timed": false,
+ "has_get_prefs": false,
+ "has_request_keys": false,
+ "has_cursor_location": true,
+ "preferred_tilesize": 48,
+ "flags": {
+  "raw": 0,
+  "SOLVE_ANIMATES": false,
+  "REQUIRE_RBUTTON": false,
+  "REQUIRE_NUMPAD": false,
+  "STYLUS_SUPPORT": false,
+  "button_beats_bits": 0
+ },
+ "default_params": "c4x4",
+ "default_cparams": "c4x4",
+ "preset_id_limit": 4,
+ "presets": [
+  {
+   "title": "Cube",
+   "id": 0,
+   "params": "c4x4",
+   "cparams": "c4x4"
+  },
+  {
+   "title": "Tetrahedron",
+   "id": 1,
+   "params": "t1x2",
+   "cparams": "t1x2"
+  },
+  {
+   "title": "Octahedron",
+   "id": 2,
+   "params": "o2x2",
+   "cparams": "o2x2"
+  },
+  {
+   "title": "Icosahedron",
+   "id": 3,
+   "params": "i3x3",
+   "cparams": "i3x3"
+  }
+ ],
+ "settings_title": "Cube configuration",
+ "settings": [
+  {
+   "name": "Type of solid",
+   "kw": null,
+   "type": "choices",
+   "choices": [
+    "Tetrahedron",
+    "Cube",
+    "Octahedron",
+    "Icosahedron"
+   ],
+   "value": 1
+  },
+  {
+   "name": "Width / top",
+   "kw": null,
+   "type": "string",
+   "value": "4"
+  },
+  {
+   "name": "Height / bottom",
+   "kw": null,
+   "type": "string",
+   "value": "4"
+  }
+ ],
+ "prefs": [
+  {
+   "name": "Keyboard shortcuts without Ctrl",
+   "kw": "one-key-shortcuts",
+   "type": "boolean",
+   "value": true
+  }
+ ],
+ "ncolours": 3,
+ "colours": [
+  "#e6e6e6",
+  "#000000",
+  "#0000ff"
+ ],
+ "highlight_roles": [],
+ "request_keys_default": [],
+ "samples": [
+  {
+   "preset": "Cube",
+   "params": "c4x4",
+   "seed": "stppc-conformance-0",
+   "generate_ms": 0.0,
+   "random_seed_id": "c4x4#stppc-conformance-0",
+   "game_id": "c4x4:E122,8",
+   "size_at_preferred_tilesize": [
+    240,
+    240
+   ],
+   "save": "SAVEFILE:41:Simon Tatham's Portable Puzzle Collection\nVERSION :1:1\nGAME    :4:Cube\nPARAMS  :4:c4x4\nCPARAMS :4:c4x4\nSEED    :19:stppc-conformance-0\nDESC    :6:E122,8\nNSTATES :1:1\nSTATEPOS:1:1\n"
+  },
+  {
+   "preset": "Tetrahedron",
+   "params": "t1x2",
+   "seed": "stppc-conformance-1",
+   "generate_ms": 0.0,
+   "random_seed_id": "t1x2#stppc-conformance-1",
+   "game_id": "t1x2:0498,1",
+   "size_at_preferred_tilesize": [
+    172,
+    153
+   ]
+  },
+  {
+   "preset": "Octahedron",
+   "params": "o2x2",
+   "seed": "stppc-conformance-2",
+   "generate_ms": 0.0,
+   "random_seed_id": "o2x2#stppc-conformance-2",
+   "game_id": "o2x2:512056,4",
+   "size_at_preferred_tilesize": [
+    240,
+    214
+   ]
+  },
+  {
+   "preset": "Icosahedron",
+   "params": "i3x3",
+   "seed": "stppc-conformance-3",
+   "generate_ms": 0.0,
+   "random_seed_id": "i3x3#stppc-conformance-3",
+   "game_id": "i3x3:29101C1A152E8C,16",
+   "size_at_preferred_tilesize": [
+    364,
+    326
+   ]
+  }
+ ],
+ "colour_names": [
+  "COL_BACKGROUND",
+  "COL_BORDER",
+  "COL_BLUE"
+ ]
+}

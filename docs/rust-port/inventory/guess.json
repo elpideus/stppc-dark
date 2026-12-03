@@ -1,0 +1,160 @@
+{
+ "name": "Guess",
+ "htmlhelp_topic": "guess",
+ "winhelp_topic": "games.guess",
+ "can_configure": true,
+ "can_solve": true,
+ "can_format_as_text_ever": false,
+ "can_print": false,
+ "can_print_in_colour": false,
+ "wants_statusbar": false,
+ "is_timed": false,
+ "has_get_prefs": true,
+ "has_request_keys": false,
+ "has_cursor_location": true,
+ "preferred_tilesize": 32,
+ "flags": {
+  "raw": 0,
+  "SOLVE_ANIMATES": false,
+  "REQUIRE_RBUTTON": false,
+  "REQUIRE_NUMPAD": false,
+  "STYLUS_SUPPORT": false,
+  "button_beats_bits": 0
+ },
+ "default_params": "c6p4g10Bm",
+ "default_cparams": "c6p4g10Bm",
+ "preset_id_limit": 2,
+ "presets": [
+  {
+   "title": "Standard",
+   "id": 0,
+   "params": "c6p4g10Bm",
+   "cparams": "c6p4g10Bm"
+  },
+  {
+   "title": "Super",
+   "id": 1,
+   "params": "c8p5g12Bm",
+   "cparams": "c8p5g12Bm"
+  }
+ ],
+ "settings_title": "Guess configuration",
+ "settings": [
+  {
+   "name": "Colours",
+   "kw": null,
+   "type": "string",
+   "value": "6"
+  },
+  {
+   "name": "Pegs per guess",
+   "kw": null,
+   "type": "string",
+   "value": "4"
+  },
+  {
+   "name": "Guesses",
+   "kw": null,
+   "type": "string",
+   "value": "10"
+  },
+  {
+   "name": "Allow blanks",
+   "kw": null,
+   "type": "boolean",
+   "value": false
+  },
+  {
+   "name": "Allow duplicates",
+   "kw": null,
+   "type": "boolean",
+   "value": true
+  }
+ ],
+ "prefs": [
+  {
+   "name": "Keyboard shortcuts without Ctrl",
+   "kw": "one-key-shortcuts",
+   "type": "boolean",
+   "value": true
+  },
+  {
+   "name": "Label colours with numbers",
+   "kw": "show-labels",
+   "type": "boolean",
+   "value": false
+  }
+ ],
+ "ncolours": 18,
+ "colours": [
+  "#d4d4d4",
+  "#000000",
+  "#000000",
+  "#80ffff",
+  "#ff8080",
+  "#8e8e8e",
+  "#ff0000",
+  "#ffff00",
+  "#00ff00",
+  "#334dff",
+  "#ff8000",
+  "#8000b3",
+  "#804d4d",
+  "#66ccff",
+  "#b3ffb3",
+  "#ff99ff",
+  "#000000",
+  "#ffffff"
+ ],
+ "highlight_roles": [],
+ "request_keys_default": [],
+ "samples": [
+  {
+   "preset": "Standard",
+   "params": "c6p4g10Bm",
+   "seed": "stppc-conformance-0",
+   "generate_ms": 0.0,
+   "random_seed_id": "c6p4g10Bm#stppc-conformance-0",
+   "game_id": "c6p4g10Bm:8ee8b731",
+   "size_at_preferred_tilesize": [
+    263,
+    420
+   ],
+   "status_after_solve": -1,
+   "save": "SAVEFILE:41:Simon Tatham's Portable Puzzle Collection\nVERSION :1:1\nGAME    :5:Guess\nPARAMS  :9:c6p4g10Bm\nCPARAMS :9:c6p4g10Bm\nSEED    :19:stppc-conformance-0\nDESC    :8:8ee8b731\nUI      :7:0,0,0,0\nNSTATES :1:2\nSTATEPOS:1:2\nSOLVE   :1:S\n"
+  },
+  {
+   "preset": "Super",
+   "params": "c8p5g12Bm",
+   "seed": "stppc-conformance-1",
+   "generate_ms": 0.0,
+   "random_seed_id": "c8p5g12Bm#stppc-conformance-1",
+   "game_id": "c8p5g12Bm:43a06a6673",
+   "size_at_preferred_tilesize": [
+    312,
+    490
+   ],
+   "status_after_solve": -1
+  }
+ ],
+ "colour_names": [
+  "COL_BACKGROUND",
+  "COL_FRAME",
+  "COL_CURSOR",
+  "COL_FLASH",
+  "COL_HOLD",
+  "COL_EMPTY",
+  "COL_1",
+  "COL_2",
+  "COL_3",
+  "COL_4",
+  "COL_5",
+  "COL_6",
+  "COL_7",
+  "COL_8",
+  "COL_9",
+  "COL_10",
+  "COL_CORRECTPLACE",
+  "COL_CORRECTCOLOUR"
+ ]
+}

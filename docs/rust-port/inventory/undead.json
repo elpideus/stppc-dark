@@ -1,0 +1,307 @@
+{
+ "name": "Undead",
+ "htmlhelp_topic": "undead",
+ "winhelp_topic": "games.undead",
+ "can_configure": true,
+ "can_solve": true,
+ "can_format_as_text_ever": true,
+ "can_print": false,
+ "can_print_in_colour": false,
+ "wants_statusbar": false,
+ "is_timed": false,
+ "has_get_prefs": true,
+ "has_request_keys": true,
+ "has_cursor_location": true,
+ "preferred_tilesize": 64,
+ "flags": {
+  "raw": 0,
+  "SOLVE_ANIMATES": false,
+  "REQUIRE_RBUTTON": false,
+  "REQUIRE_NUMPAD": false,
+  "STYLUS_SUPPORT": false,
+  "button_beats_bits": 0
+ },
+ "default_params": "4x4dn",
+ "default_cparams": "4x4",
+ "preset_id_limit": 8,
+ "presets": [
+  {
+   "title": "4x4 Easy",
+   "id": 0,
+   "params": "4x4de",
+   "cparams": "4x4"
+  },
+  {
+   "title": "4x4 Normal",
+   "id": 1,
+   "params": "4x4dn",
+   "cparams": "4x4"
+  },
+  {
+   "title": "4x4 Tricky",
+   "id": 2,
+   "params": "4x4dt",
+   "cparams": "4x4"
+  },
+  {
+   "title": "5x5 Easy",
+   "id": 3,
+   "params": "5x5de",
+   "cparams": "5x5"
+  },
+  {
+   "title": "5x5 Normal",
+   "id": 4,
+   "params": "5x5dn",
+   "cparams": "5x5"
+  },
+  {
+   "title": "5x5 Tricky",
+   "id": 5,
+   "params": "5x5dt",
+   "cparams": "5x5"
+  },
+  {
+   "title": "7x7 Easy",
+   "id": 6,
+   "params": "7x7de",
+   "cparams": "7x7"
+  },
+  {
+   "title": "7x7 Normal",
+   "id": 7,
+   "params": "7x7dn",
+   "cparams": "7x7"
+  }
+ ],
+ "settings_title": "Undead configuration",
+ "settings": [
+  {
+   "name": "Width",
+   "kw": null,
+   "type": "string",
+   "value": "4"
+  },
+  {
+   "name": "Height",
+   "kw": null,
+   "type": "string",
+   "value": "4"
+  },
+  {
+   "name": "Difficulty",
+   "kw": null,
+   "type": "choices",
+   "choices": [
+    "Easy",
+    "Normal",
+    "Tricky"
+   ],
+   "value": 1
+  }
+ ],
+ "prefs": [
+  {
+   "name": "Keyboard shortcuts without Ctrl",
+   "kw": "one-key-shortcuts",
+   "type": "boolean",
+   "value": true
+  },
+  {
+   "name": "Keep mouse highlight after changing a pencil mark",
+   "kw": "pencil-keep-highlight",
+   "type": "boolean",
+   "value": false
+  },
+  {
+   "name": "Monster representation",
+   "kw": "monsters",
+   "type": "choices",
+   "choices": [
+    "Pictures",
+    "Letters"
+   ],
+   "value": 0,
+   "choicekws": ":pictures:letters"
+  },
+  {
+   "name": "Monster count display",
+   "kw": "count-style",
+   "type": "choices",
+   "choices": [
+    "Total",
+    "Remaining",
+    "Placed/Total"
+   ],
+   "value": 0,
+   "choicekws": ":total:remaining:placed-total"
+  }
+ ],
+ "ncolours": 10,
+ "colours": [
+  "#e6e6e6",
+  "#000000",
+  "#000000",
+  "#ff0000",
+  "#b3b3b3",
+  "#ffffff",
+  "#73e6e6",
+  "#73e673",
+  "#e6cfcf",
+  "#999999"
+ ],
+ "highlight_roles": [],
+ "request_keys_default": [
+  {
+   "button": 71,
+   "label": "Ghost"
+  },
+  {
+   "button": 86,
+   "label": "Vampire"
+  },
+  {
+   "button": 90,
+   "label": "Zombie"
+  },
+  {
+   "button": 8,
+   "label": "Clear"
+  }
+ ],
+ "samples": [
+  {
+   "preset": "4x4 Easy",
+   "params": "4x4de",
+   "seed": "stppc-conformance-0",
+   "generate_ms": 0.0,
+   "random_seed_id": "4x4de#stppc-conformance-0",
+   "game_id": "4x4:5,3,2,aLbLLbRbLbRa,3,2,3,0,0,1,2,1,3,1,0,4,3,0,0,2",
+   "text": "G: 5 V: 3 Z: 2\n\n   3 2 3 0  \n 2 . \\ . . 0\n 0 \\ \\ . . 1\n 0 / . . \\ 2\n 3 . . / . 1\n   4 0 1 3  \n",
+   "size_at_preferred_tilesize": [
+    416,
+    480
+   ],
+   "status_after_solve": 0,
+   "solved_text": "G: 5 V: 3 Z: 2\n\n   3 2 3 0  \n 2 V \\ G G 0\n 0 \\ \\ V G 1\n 0 / G Z \\ 2\n 3 V G / Z 1\n   4 0 1 3  \n",
+   "save": "SAVEFILE:41:Simon Tatham's Portable Puzzle Collection\nVERSION :1:1\nGAME    :6:Undead\nPARAMS  :5:4x4dn\nCPARAMS :5:4x4de\nSEED    :19:stppc-conformance-0\nDESC    :50:5,3,2,aLbLLbRbLbRa,3,2,3,0,0,1,2,1,3,1,0,4,3,0,0,2\nNSTATES :1:2\nSTATEPOS:1:2\nSOLVE   :31:S;V0;G1;G2;V3;G4;G5;Z6;V7;G8;Z9\n"
+  },
+  {
+   "preset": "4x4 Normal",
+   "params": "4x4dn",
+   "seed": "stppc-conformance-1",
+   "generate_ms": 2.9,
+   "random_seed_id": "4x4dn#stppc-conformance-1",
+   "game_id": "4x4:3,3,3,aRcRaRaRaLbLR,2,1,4,2,2,0,0,0,0,2,4,2,2,0,2,0",
+   "text": "G: 3 V: 3 Z: 3\n\n   2 1 4 2  \n 0 . / . . 2\n 2 . / . / 0\n 0 . / . \\ 0\n 2 . . \\ / 0\n   2 4 2 0  \n",
+   "size_at_preferred_tilesize": [
+    416,
+    480
+   ],
+   "status_after_solve": 0,
+   "solved_text": "G: 3 V: 3 Z: 3\n\n   2 1 4 2  \n 0 G / Z V 2\n 2 V / V / 0\n 0 G / G \\ 0\n 2 Z Z \\ / 0\n   2 4 2 0  \n"
+  },
+  {
+   "preset": "4x4 Tricky",
+   "params": "4x4dt",
+   "seed": "stppc-conformance-2",
+   "generate_ms": 0.9,
+   "random_seed_id": "4x4dt#stppc-conformance-2",
+   "game_id": "4x4:2,5,3,bLLLgRaLL,1,3,1,0,0,4,3,1,3,0,3,0,0,3,0,3",
+   "text": "G: 2 V: 5 Z: 3\n\n   1 3 1 0  \n 3 . . \\ \\ 0\n 0 \\ . . . 4\n 3 . . . . 3\n 0 / . \\ \\ 1\n   0 3 0 3  \n",
+   "size_at_preferred_tilesize": [
+    416,
+    480
+   ],
+   "status_after_solve": 0,
+   "solved_text": "G: 2 V: 5 Z: 3\n\n   1 3 1 0  \n 3 G V \\ \\ 0\n 0 \\ V Z V 4\n 3 V G Z Z 3\n 0 / V \\ \\ 1\n   0 3 0 3  \n"
+  },
+  {
+   "preset": "5x5 Easy",
+   "params": "5x5de",
+   "seed": "stppc-conformance-3",
+   "generate_ms": 0.0,
+   "random_seed_id": "5x5de#stppc-conformance-3",
+   "game_id": "5x5:4,9,3,eLbLLbLbLbLaRLRb,2,4,0,2,1,3,1,4,3,2,4,1,0,0,0,0,0,2,0,3",
+   "text": "G: 4 V: 9 Z: 3\n\n   2 4 0 2 1  \n 3 . . . . . 3\n 0 \\ . . \\ \\ 1\n 2 . . \\ . . 4\n 0 \\ . . \\ . 3\n 0 / \\ / . . 2\n   0 0 0 1 4  \n",
+   "size_at_preferred_tilesize": [
+    480,
+    544
+   ],
+   "status_after_solve": 0,
+   "solved_text": "G: 4 V: 9 Z: 3\n\n   2 4 0 2 1  \n 3 G V G Z Z 3\n 0 \\ V G \\ \\ 1\n 2 V G \\ V V 4\n 0 \\ V V \\ Z 3\n 0 / \\ / V V 2\n   0 0 0 1 4  \n"
+  },
+  {
+   "preset": "5x5 Normal",
+   "params": "5x5dn",
+   "seed": "stppc-conformance-4",
+   "generate_ms": 2.9,
+   "random_seed_id": "5x5dn#stppc-conformance-4",
+   "game_id": "5x5:4,12,3,ReLaLRhRaRd,0,2,4,0,2,4,1,5,2,4,3,2,4,4,1,5,3,5,0,0",
+   "text": "G: 4 V: 12 Z: 3\n\n   0 2 4 0 2  \n 0 / . . . . 4\n 0 . \\ . \\ / 1\n 5 . . . . . 5\n 3 . . . / . 2\n 5 / . . . . 4\n   1 4 4 2 3  \n",
+   "size_at_preferred_tilesize": [
+    480,
+    544
+   ],
+   "status_after_solve": 0,
+   "solved_text": "G: 4 V: 12 Z: 3\n\n   0 2 4 0 2  \n 0 / Z G G V 4\n 0 G \\ V \\ / 1\n 5 V V V V V 5\n 3 G V V / Z 2\n 5 / V V Z V 4\n   1 4 4 2 3  \n"
+  },
+  {
+   "preset": "5x5 Tricky",
+   "params": "5x5dt",
+   "seed": "stppc-conformance-5",
+   "generate_ms": 0.1,
+   "random_seed_id": "5x5dt#stppc-conformance-5",
+   "game_id": "5x5:2,10,4,bLLaLdLcLdRbRLL,2,4,0,0,2,1,5,1,0,0,0,0,0,4,2,3,4,0,2,3",
+   "text": "G: 2 V: 10 Z: 4\n\n   2 4 0 0 2  \n 3 . . \\ \\ . 1\n 2 \\ . . . . 5\n 0 \\ . . . \\ 1\n 4 . . . . / 0\n 3 . . / \\ \\ 0\n   2 4 0 0 0  \n",
+   "size_at_preferred_tilesize": [
+    480,
+    544
+   ],
+   "status_after_solve": 0,
+   "solved_text": "G: 2 V: 10 Z: 4\n\n   2 4 0 0 2  \n 3 G V \\ \\ V 1\n 2 \\ Z V V Z 5\n 0 \\ V V V \\ 1\n 4 V Z Z V / 0\n 3 V G / \\ \\ 0\n   2 4 0 0 0  \n"
+  },
+  {
+   "preset": "7x7 Easy",
+   "params": "7x7de",
+   "seed": "stppc-conformance-6",
+   "generate_ms": 0.1,
+   "random_seed_id": "7x7de#stppc-conformance-6",
+   "game_id": "7x7:4,19,2,LcLRbLaRLaLRRbLaRLRaRdRaLcLaLbLLbLRaLL,2,2,5,0,0,0,1,1,1,0,4,2,0,1,0,0,4,0,1,2,0,1,1,3,2,0,3,0",
+   "text": "G: 4 V: 19 Z: 2\n\n   2 2 5 0 0 0 1  \n 0 \\ . . . \\ / . 1\n 3 . \\ . / \\ . \\ 1\n 0 / / . . \\ . / 0\n 2 \\ / . / . . . 4\n 3 . / . \\ . . . 2\n 1 \\ . \\ . . \\ \\ 0\n 1 . . \\ / . \\ \\ 1\n   0 2 1 0 4 0 0  \n",
+   "size_at_preferred_tilesize": [
+    608,
+    672
+   ],
+   "status_after_solve": 0,
+   "solved_text": "G: 4 V: 19 Z: 2\n\n   2 2 5 0 0 0 1  \n 0 \\ V V G \\ / Z 1\n 3 V \\ V / \\ V \\ 1\n 0 / / V Z \\ V / 0\n 2 \\ / V / V V V 4\n 3 V / V \\ G V V 2\n 1 \\ G \\ V V \\ \\ 0\n 1 G V \\ / V \\ \\ 1\n   0 2 1 0 4 0 0  \n"
+  },
+  {
+   "preset": "7x7 Normal",
+   "params": "7x7dn",
+   "seed": "stppc-conformance-7",
+   "generate_ms": 50.2,
+   "random_seed_id": "7x7dn#stppc-conformance-7",
+   "game_id": "7x7:12,17,2,RdRaRLLdLRaLbRaLRbLeRdLdRLRcR,0,6,3,2,3,0,4,2,2,5,0,0,5,0,0,3,4,5,5,0,0,0,2,6,3,0,0,0",
+   "text": "G: 12 V: 17 Z: 2\n\n   0 6 3 2 3 0 4  \n 0 / . . . . / . 2\n 0 / \\ \\ . . . . 2\n 0 \\ / . \\ . . / 5\n 3 . \\ / . . \\ . 0\n 6 . . . . / . . 0\n 2 . . \\ . . . . 5\n 0 / \\ / . . . / 0\n   0 0 5 5 4 3 0  \n",
+   "size_at_preferred_tilesize": [
+    608,
+    672
+   ],
+   "status_after_solve": 0,
+   "solved_text": "G: 12 V: 17 Z: 2\n\n   0 6 3 2 3 0 4  \n 0 / V V V V / V 2\n 0 / \\ \\ G G V V 2\n 0 \\ / G \\ G V / 5\n 3 V \\ / V V \\ G 0\n 6 V V V Z / G G 0\n 2 V G \\ Z V G G 5\n 0 / \\ / G V G / 0\n   0 0 5 5 4 3 0  \n"
+  }
+ ],
+ "colour_names": [
+  "COL_BACKGROUND",
+  "COL_GRID",
+  "COL_TEXT",
+  "COL_ERROR",
+  "COL_HIGHLIGHT",
+  "COL_FLASH",
+  "COL_GHOST",
+  "COL_ZOMBIE",
+  "COL_VAMPIRE",
+  "COL_DONE"
+ ]
+}

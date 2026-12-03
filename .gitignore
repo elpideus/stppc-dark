@@ -1,0 +1,8 @@
+# Toolchain, upstream checkout, build trees and captures
+.cache/
+# Built site (CI builds it; run scripts/build-site.mjs locally)
+dist/
+# Local tooling
+.claude/
+.taste-skill/
+node_modules/

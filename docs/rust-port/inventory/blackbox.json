@@ -1,0 +1,193 @@
+{
+ "name": "Black Box",
+ "htmlhelp_topic": "blackbox",
+ "winhelp_topic": "games.blackbox",
+ "can_configure": true,
+ "can_solve": true,
+ "can_format_as_text_ever": false,
+ "can_print": false,
+ "can_print_in_colour": false,
+ "wants_statusbar": true,
+ "is_timed": false,
+ "has_get_prefs": false,
+ "has_request_keys": false,
+ "has_cursor_location": true,
+ "preferred_tilesize": 32,
+ "flags": {
+  "raw": 1024,
+  "SOLVE_ANIMATES": false,
+  "REQUIRE_RBUTTON": true,
+  "REQUIRE_NUMPAD": false,
+  "STYLUS_SUPPORT": false,
+  "button_beats_bits": 0
+ },
+ "default_params": "w8h8m5M5",
+ "default_cparams": "w8h8m5M5",
+ "preset_id_limit": 5,
+ "presets": [
+  {
+   "title": "5x5, 3 balls",
+   "id": 0,
+   "params": "w5h5m3M3",
+   "cparams": "w5h5m3M3"
+  },
+  {
+   "title": "8x8, 5 balls",
+   "id": 1,
+   "params": "w8h8m5M5",
+   "cparams": "w8h8m5M5"
+  },
+  {
+   "title": "8x8, 3-6 balls",
+   "id": 2,
+   "params": "w8h8m3M6",
+   "cparams": "w8h8m3M6"
+  },
+  {
+   "title": "10x10, 5 balls",
+   "id": 3,
+   "params": "w10h10m5M5",
+   "cparams": "w10h10m5M5"
+  },
+  {
+   "title": "10x10, 4-10 balls",
+   "id": 4,
+   "params": "w10h10m4M10",
+   "cparams": "w10h10m4M10"
+  }
+ ],
+ "settings_title": "Black Box configuration",
+ "settings": [
+  {
+   "name": "Width",
+   "kw": null,
+   "type": "string",
+   "value": "8"
+  },
+  {
+   "name": "Height",
+   "kw": null,
+   "type": "string",
+   "value": "8"
+  },
+  {
+   "name": "No. of balls",
+   "kw": null,
+   "type": "string",
+   "value": "5"
+  }
+ ],
+ "prefs": [
+  {
+   "name": "Keyboard shortcuts without Ctrl",
+   "kw": "one-key-shortcuts",
+   "type": "boolean",
+   "value": true
+  }
+ ],
+ "ncolours": 12,
+ "colours": [
+  "#d5d5d5",
+  "#6a6a6a",
+  "#959595",
+  "#000000",
+  "#00ff00",
+  "#ffffff",
+  "#adadad",
+  "#bfbfbf",
+  "#000000",
+  "#ff0000",
+  "#00ff00",
+  "#ff0000"
+ ],
+ "highlight_roles": [
+  [
+   0,
+   5,
+   6
+  ]
+ ],
+ "request_keys_default": [],
+ "samples": [
+  {
+   "preset": "5x5, 3 balls",
+   "params": "w5h5m3M3",
+   "seed": "stppc-conformance-0",
+   "generate_ms": 0.0,
+   "random_seed_id": "w5h5m3M3#stppc-conformance-0",
+   "game_id": "w5h5m3M3:ad395eabab443642",
+   "size_at_preferred_tilesize": [
+    256,
+    256
+   ],
+   "status_after_solve": -1,
+   "save": "SAVEFILE:41:Simon Tatham's Portable Puzzle Collection\nVERSION :1:1\nGAME    :9:Black Box\nPARAMS  :8:w5h5m3M3\nCPARAMS :8:w5h5m3M3\nSEED    :19:stppc-conformance-0\nDESC    :16:ad395eabab443642\nUI      :2:E0\nNSTATES :1:2\nSTATEPOS:1:2\nSOLVE   :1:S\n"
+  },
+  {
+   "preset": "8x8, 5 balls",
+   "params": "w8h8m5M5",
+   "seed": "stppc-conformance-1",
+   "generate_ms": 0.0,
+   "random_seed_id": "w8h8m5M5#stppc-conformance-1",
+   "game_id": "w8h8m5M5:c08fb75ba9232064cccb1126",
+   "size_at_preferred_tilesize": [
+    352,
+    352
+   ],
+   "status_after_solve": -1
+  },
+  {
+   "preset": "8x8, 3-6 balls",
+   "params": "w8h8m3M6",
+   "seed": "stppc-conformance-2",
+   "generate_ms": 0.0,
+   "random_seed_id": "w8h8m3M6#stppc-conformance-2",
+   "game_id": "w8h8m3M6:b590c6a5eeb7de1c98ff8ea5",
+   "size_at_preferred_tilesize": [
+    352,
+    352
+   ],
+   "status_after_solve": -1
+  },
+  {
+   "preset": "10x10, 5 balls",
+   "params": "w10h10m5M5",
+   "seed": "stppc-conformance-3",
+   "generate_ms": 0.0,
+   "random_seed_id": "w10h10m5M5#stppc-conformance-3",
+   "game_id": "w10h10m5M5:8f48a28e0fec822f2c459873",
+   "size_at_preferred_tilesize": [
+    416,
+    416
+   ],
+   "status_after_solve": -1
+  },
+  {
+   "preset": "10x10, 4-10 balls",
+   "params": "w10h10m4M10",
+   "seed": "stppc-conformance-4",
+   "generate_ms": 0.0,
+   "random_seed_id": "w10h10m4M10#stppc-conformance-4",
+   "game_id": "w10h10m4M10:e623f82a62ee4285d7dfa10ebbd9e6b5af7d7133",
+   "size_at_preferred_tilesize": [
+    416,
+    416
+   ],
+   "status_after_solve": -1
+  }
+ ],
+ "colour_names": [
+  "COL_BACKGROUND",
+  "COL_COVER",
+  "COL_LOCK",
+  "COL_TEXT",
+  "COL_FLASHTEXT",
+  "COL_HIGHLIGHT",
+  "COL_LOWLIGHT",
+  "COL_GRID",
+  "COL_BALL",
+  "COL_WRONG",
+  "COL_BUTTON",
+  "COL_CURSOR"
+ ]
+}

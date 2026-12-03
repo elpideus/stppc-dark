@@ -1,0 +1,269 @@
+{
+ "name": "Netslide",
+ "htmlhelp_topic": "netslide",
+ "winhelp_topic": "games.netslide",
+ "can_configure": true,
+ "can_solve": true,
+ "can_format_as_text_ever": false,
+ "can_print": false,
+ "can_print_in_colour": false,
+ "wants_statusbar": true,
+ "is_timed": false,
+ "has_get_prefs": false,
+ "has_request_keys": false,
+ "has_cursor_location": true,
+ "preferred_tilesize": 48,
+ "flags": {
+  "raw": 0,
+  "SOLVE_ANIMATES": false,
+  "REQUIRE_RBUTTON": false,
+  "REQUIRE_NUMPAD": false,
+  "STYLUS_SUPPORT": false,
+  "button_beats_bits": 0
+ },
+ "default_params": "3x3b1",
+ "default_cparams": "3x3",
+ "preset_id_limit": 9,
+ "presets": [
+  {
+   "title": "3x3 easy",
+   "id": 0,
+   "params": "3x3b1",
+   "cparams": "3x3"
+  },
+  {
+   "title": "3x3 medium",
+   "id": 1,
+   "params": "3x3",
+   "cparams": "3x3"
+  },
+  {
+   "title": "3x3 hard",
+   "id": 2,
+   "params": "3x3w",
+   "cparams": "3x3w"
+  },
+  {
+   "title": "4x4 easy",
+   "id": 3,
+   "params": "4x4b1",
+   "cparams": "4x4"
+  },
+  {
+   "title": "4x4 medium",
+   "id": 4,
+   "params": "4x4",
+   "cparams": "4x4"
+  },
+  {
+   "title": "4x4 hard",
+   "id": 5,
+   "params": "4x4w",
+   "cparams": "4x4w"
+  },
+  {
+   "title": "5x5 easy",
+   "id": 6,
+   "params": "5x5b1",
+   "cparams": "5x5"
+  },
+  {
+   "title": "5x5 medium",
+   "id": 7,
+   "params": "5x5",
+   "cparams": "5x5"
+  },
+  {
+   "title": "5x5 hard",
+   "id": 8,
+   "params": "5x5w",
+   "cparams": "5x5w"
+  }
+ ],
+ "settings_title": "Netslide configuration",
+ "settings": [
+  {
+   "name": "Width",
+   "kw": null,
+   "type": "string",
+   "value": "3"
+  },
+  {
+   "name": "Height",
+   "kw": null,
+   "type": "string",
+   "value": "3"
+  },
+  {
+   "name": "Walls wrap around",
+   "kw": null,
+   "type": "boolean",
+   "value": false
+  },
+  {
+   "name": "Barrier probability",
+   "kw": null,
+   "type": "string",
+   "value": "1"
+  },
+  {
+   "name": "Number of shuffling moves",
+   "kw": null,
+   "type": "string",
+   "value": "0"
+  }
+ ],
+ "prefs": [
+  {
+   "name": "Keyboard shortcuts without Ctrl",
+   "kw": "one-key-shortcuts",
+   "type": "boolean",
+   "value": true
+  }
+ ],
+ "ncolours": 9,
+ "colours": [
+  "#e6e6e6",
+  "#acacac",
+  "#737373",
+  "#000000",
+  "#0000ff",
+  "#00ffff",
+  "#ff0000",
+  "#b8b8b8",
+  "#000000"
+ ],
+ "highlight_roles": [],
+ "request_keys_default": [],
+ "samples": [
+  {
+   "preset": "3x3 easy",
+   "params": "3x3b1",
+   "seed": "stppc-conformance-0",
+   "generate_ms": 0.0,
+   "random_seed_id": "3x3b1#stppc-conformance-0",
+   "game_id": "3x3:26h15hcvc3av9",
+   "size_at_preferred_tilesize": [
+    241,
+    241
+   ],
+   "status_after_solve": 1,
+   "save": "SAVEFILE:41:Simon Tatham's Portable Puzzle Collection\nVERSION :1:1\nGAME    :8:Netslide\nPARAMS  :3:3x3\nCPARAMS :5:3x3b1\nSEED    :19:stppc-conformance-0\nDESC    :13:26h15hcvc3av9\nAUXINFO :20:57472ba0f6f2295f002d\nNSTATES :1:2\nSTATEPOS:1:2\nSOLVE   :10:S95c3ca162\n"
+  },
+  {
+   "preset": "3x3 medium",
+   "params": "3x3",
+   "seed": "stppc-conformance-1",
+   "generate_ms": 0.0,
+   "random_seed_id": "3x3#stppc-conformance-1",
+   "game_id": "3x3:89cbe3422",
+   "size_at_preferred_tilesize": [
+    241,
+    241
+   ],
+   "status_after_solve": 1
+  },
+  {
+   "preset": "3x3 hard",
+   "params": "3x3w",
+   "seed": "stppc-conformance-2",
+   "generate_ms": 0.0,
+   "random_seed_id": "3x3w#stppc-conformance-2",
+   "game_id": "3x3w:5b24495c3",
+   "size_at_preferred_tilesize": [
+    241,
+    241
+   ],
+   "status_after_solve": 1
+  },
+  {
+   "preset": "4x4 easy",
+   "params": "4x4b1",
+   "seed": "stppc-conformance-3",
+   "generate_ms": 0.0,
+   "random_seed_id": "4x4b1#stppc-conformance-3",
+   "game_id": "4x4:19h2vh2d682hbvdvhb54vc6va",
+   "size_at_preferred_tilesize": [
+    289,
+    289
+   ],
+   "status_after_solve": 1
+  },
+  {
+   "preset": "4x4 medium",
+   "params": "4x4",
+   "seed": "stppc-conformance-4",
+   "generate_ms": 0.0,
+   "random_seed_id": "4x4#stppc-conformance-4",
+   "game_id": "4x4:1c9449e824bb7176",
+   "size_at_preferred_tilesize": [
+    289,
+    289
+   ],
+   "status_after_solve": 1
+  },
+  {
+   "preset": "4x4 hard",
+   "params": "4x4w",
+   "seed": "stppc-conformance-5",
+   "generate_ms": 0.0,
+   "random_seed_id": "4x4w#stppc-conformance-5",
+   "game_id": "4x4w:3c25cb752cd18a16",
+   "size_at_preferred_tilesize": [
+    289,
+    289
+   ],
+   "status_after_solve": 1
+  },
+  {
+   "preset": "5x5 easy",
+   "params": "5x5b1",
+   "seed": "stppc-conformance-6",
+   "generate_ms": 0.0,
+   "random_seed_id": "5x5b1#stppc-conformance-6",
+   "game_id": "5x5:bh2vdh93h3vdh37h8h4h87hd4h41v1vc7hdv2ve44",
+   "size_at_preferred_tilesize": [
+    337,
+    337
+   ],
+   "status_after_solve": 1
+  },
+  {
+   "preset": "5x5 medium",
+   "params": "5x5",
+   "seed": "stppc-conformance-7",
+   "generate_ms": 0.0,
+   "random_seed_id": "5x5#stppc-conformance-7",
+   "game_id": "5x5:d684651d41a3bb748e1749e15",
+   "size_at_preferred_tilesize": [
+    337,
+    337
+   ],
+   "status_after_solve": 1
+  },
+  {
+   "preset": "5x5 hard",
+   "params": "5x5w",
+   "seed": "stppc-conformance-8",
+   "generate_ms": 0.0,
+   "random_seed_id": "5x5w#stppc-conformance-8",
+   "game_id": "5x5w:63c1aa423e19c8e48b7125ebd",
+   "size_at_preferred_tilesize": [
+    337,
+    337
+   ],
+   "status_after_solve": 1
+  }
+ ],
+ "colour_names": [
+  "COL_BACKGROUND",
+  "COL_FLASHING",
+  "COL_BORDER",
+  "COL_WIRE",
+  "COL_ENDPOINT",
+  "COL_POWERED",
+  "COL_BARRIER",
+  "COL_LOWLIGHT",
+  "COL_TEXT"
+ ]
+}
