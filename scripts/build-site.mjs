@@ -216,7 +216,7 @@ ${extra}</head>`;
 function gamePage(g) {
   const base = "../";
   const media = mediaFor(g.id);
-  const iconBase = media.icons ? `${base}media/${g.id}/` : `${base}media/_fallback/`;
+  const iconDir = media.icons ? `media/${g.id}/` : "media/_site/";
   const engine = {
     js: `${g.id}.js?v=${versions.get(`${g.id}/${g.id}.js`)}`,
     wasm: `${g.id}.wasm?v=${versions.get(`${g.id}/${g.id}.wasm`)}`,
@@ -243,7 +243,7 @@ function gamePage(g) {
     title: `${g.name} · STPPC Dark`,
     description: `${g.objective} Play ${g.name} from Simon Tatham's Portable Puzzle Collection in a dark theme, free and offline.`,
     base, manifest: "manifest.webmanifest",
-    icon32: `${iconBase}icon-32.png`, icon180: `${iconBase}icon-180.png`,
+    icon32: base + versioned(iconDir + "icon-32.png"), icon180: base + versioned(iconDir + "icon-180.png"),
     extra: `<script>window.STPPC_GAME=${JSON.stringify(data)};</script>
 <script defer src="${base}${versioned("assets/js/palette.js")}"></script>
 <script defer src="${base}${versioned("assets/js/common.js")}"></script>
@@ -351,7 +351,7 @@ function libraryPage() {
     title: "STPPC Dark · Simon Tatham's Portable Puzzle Collection",
     description: "All 40 of Simon Tatham's logic puzzles in a clean dark theme. Free, no ads, works offline, and every puzzle installs as its own app.",
     base, manifest: "manifest.webmanifest",
-    icon32: "media/_site/icon-32.png", icon180: "media/_site/icon-180.png",
+    icon32: versioned("media/_site/icon-32.png"), icon180: versioned("media/_site/icon-180.png"),
     extra: `<script defer src="${versioned("assets/js/common.js")}"></script>
 <script defer src="${versioned("assets/js/library.js")}"></script>
 `,
@@ -433,11 +433,12 @@ function manifest({ id, name, shortName, description, icons }) {
     icons,
   }, null, 2);
 }
-function iconSet(prefix) {
+/* dir is dist-relative ("media/net/"), up the path from the manifest to dist. */
+function iconSet(dir, up = "") {
   return [
-    { src: `${prefix}icon-192.png`, sizes: "192x192", type: "image/png", purpose: "any" },
-    { src: `${prefix}icon-512.png`, sizes: "512x512", type: "image/png", purpose: "any" },
-    { src: `${prefix}icon-maskable-512.png`, sizes: "512x512", type: "image/png", purpose: "maskable" },
+    { src: `${up}${versioned(dir + "icon-192.png")}`, sizes: "192x192", type: "image/png", purpose: "any" },
+    { src: `${up}${versioned(dir + "icon-512.png")}`, sizes: "512x512", type: "image/png", purpose: "any" },
+    { src: `${up}${versioned(dir + "icon-maskable-512.png")}`, sizes: "512x512", type: "image/png", purpose: "maskable" },
   ];
 }
 
@@ -472,7 +473,7 @@ for (const g of games) {
     id: `stppc-dark/${g.id}`,
     name: `${g.name} · STPPC Dark`, shortName: g.name,
     description: g.objective,
-    icons: iconSet(media.icons ? `../media/${g.id}/` : "../media/_site/"),
+    icons: iconSet(media.icons ? `media/${g.id}/` : "media/_site/", "../"),
   }));
 }
 write("index.html", libraryPage());
@@ -498,13 +499,13 @@ const shell = ["./", "manifest.webmanifest",
   versioned("assets/js/game.js"),
   "assets/fonts/noto-sans-regular.woff2", "assets/fonts/noto-sans-medium.woff2",
   "assets/fonts/noto-sans-bold.woff2", "assets/fonts/noto-sans-mono-regular.woff2",
-  "media/_site/icon-192.png", "media/_site/icon-32.png"];
+  versioned("media/_site/icon-192.png"), versioned("media/_site/icon-32.png")];
 const gameFiles = Object.fromEntries(games.map((g) => {
   const m = mediaFor(g.id);
   const files = [`${g.id}/`, `${g.id}/manifest.webmanifest`,
     `${g.id}/${g.id}.js?v=${versions.get(`${g.id}/${g.id}.js`)}`,
     `${g.id}/${g.id}.wasm?v=${versions.get(`${g.id}/${g.id}.wasm`)}`];
-  if (m.icons) files.push(`media/${g.id}/icon-192.png`, `media/${g.id}/icon-32.png`);
+  if (m.icons) files.push(versioned(`media/${g.id}/icon-192.png`), versioned(`media/${g.id}/icon-32.png`));
   if (m.thumb) files.push(versioned(m.thumb));
   return [g.id, files];
 }));

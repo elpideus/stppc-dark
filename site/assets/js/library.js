@@ -146,7 +146,7 @@
   /* Install and offline.                                              */
 
   var installBtn = $("#install-btn");
-  function syncInstall(can) { installBtn.hidden = !(can && !App.isStandalone && !App.isIOS); }
+  function syncInstall(can) { installBtn.hidden = !(can && !App.isStandalone); }
   App.onInstallChange(syncInstall);
   syncInstall(App.canInstall());
   installBtn.addEventListener("click", function () { App.install("STPPC Dark"); });
