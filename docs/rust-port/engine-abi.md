@@ -94,7 +94,7 @@ Implemented in `frontend/lib.js`; most forward to `window.STPPC`.
 | `js_canvas_*` drawing calls | – | See below. |
 | `js_canvas_status_bar(dr, text)`, `js_canvas_remove_statusbar()` | `setStatus` | |
 | `js_canvas_get_preferred_size(int *w, int *h)` → bool | `stageSize` | Space available, in device pixels. Always returns true ("the user chose this size"), so the midend fits the puzzle to it. |
-| `js_canvas_set_size(w, h, fe_scale)` | `onCanvasSize` | Device-pixel canvas size and the integer scale to draw with. |
+| `js_canvas_set_size(w, h, fe_scale)` | `onCanvasSize`, `canvasArea` | The puzzle's device-pixel size and the integer scale to draw with. The canvas itself is made as big as the whole stage (`canvasArea`), with the puzzle centred in the fitting box; the space around it is painted in colour 0, as other front ends fill their window. |
 | `js_get_device_pixel_ratio()` → double | – | |
 | ★ `js_get_max_tilesize()` → int | `maxTileCss()` | The largest tile the shell wants, in device pixels (0: no limit). `resize()` fits the puzzle, and if the tile came out bigger, fits again in a box scaled down by the same ratio. |
 | `js_dialog_init(title)`, `js_dialog_string(i, title, value)`, `js_dialog_choices(i, title, choices, selected)`, `js_dialog_boolean(i, title, value)`, `js_dialog_launch()`, `js_dialog_cleanup()` | `dialog.*` | Dialog protocol, below. |
@@ -126,7 +126,8 @@ vertically centred text, `js_canvas_clip(x, y, w, h)`, `js_canvas_unclip()`,
 `js_canvas_new_blitter(bl, w, h)`, `js_canvas_free_blitter(bl)`,
 `js_canvas_blitter_save(bl, x, y)`, `js_canvas_blitter_load(bl, x, y)`.
 
-Coordinates are logical pixels; `lib.js` applies `fe_scale`. Lines and polygons are offset by half a
+Coordinates are logical pixels; `lib.js` applies `fe_scale` and the puzzle's offset inside the
+full-stage canvas (`puzzle_ox`, `puzzle_oy`), and pointer events have the offset taken off again. Lines and polygons are offset by half a
 pixel so integer coordinates hit pixel centres, and `draw_line` also fills both end pixels, as the
 back ends expect. A Rust engine can keep calling these JS functions (through `wasm-bindgen` or
 Emscripten imports), or draw itself and only report the changed rectangle; either is invisible to
@@ -142,6 +143,6 @@ preset change, loading a save, window or zoom changes) gets the cap in one pass.
 capped from JavaScript in two passes and kept the limit between calls, which made a 15×12 Palisade
 opened after a 5×5 one far too small; don't reintroduce shell-side size state.
 
-The cap comes from the Display setting "Board size": 76 CSS px per tile (Standard, or
-`STPPC_GAME.maxTile`), 118 (Large), or none (Fill the screen). Resizes come from a `ResizeObserver`
+The cap comes from the Display setting "Board size": none (Fill the screen, the default), 118 CSS
+px per tile (Large), or 76 (Compact, or `STPPC_GAME.maxTile`). Resizes come from a `ResizeObserver`
 on the stage and from device-pixel-ratio changes.

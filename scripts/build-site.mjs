@@ -83,10 +83,17 @@ function upstreamPuzzles() {
   return out;
 }
 
-function instructions(id) {
+function instructions(id, fixes = []) {
   const file = path.join(UP, "html", id + ".html");
   if (!fs.existsSync(file)) return { docname: id, html: "" };
-  const lines = fs.readFileSync(file, "utf8").split("\n");
+  let text = fs.readFileSync(file, "utf8");
+  /* Corrections to upstream's text (site/games.json "helpFixes"). */
+  for (const [from, to] of fixes) {
+    const re = new RegExp(from.split(/\s+/).map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("\\s+"));
+    if (!re.test(text)) throw new Error(`${id}: help fix not found: ${from}`);
+    text = text.replace(re, to);
+  }
+  const lines = text.split("\n");
   let title = lines.shift();
   let docname = id;
   let m;
@@ -108,7 +115,7 @@ const games = ids.map((id) => {
   const inv = JSON.parse(fs.readFileSync(path.join(INV, id + ".json"), "utf8"));
   const u = up[id];
   if (!u) throw new Error(`no upstream metadata for ${id}`);
-  const ins = instructions(id);
+  const ins = instructions(id, meta.games[id].helpFixes || []);
   return {
     id, ...u, ...meta.games[id],
     docname: ins.docname, helpHtml: ins.html,
@@ -217,7 +224,7 @@ function head({ title, description, base, manifest, icon32, icon180, extra = "",
 <link rel="preload" href="${base}assets/fonts/noto-sans-medium.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="${base}assets/fonts/noto-sans-bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${base}${versioned("assets/css/app.css")}">
-<script>try{var r=document.documentElement,g=r.dataset.game,a=(g&&localStorage.getItem("stppc:accent:"+g))||localStorage.getItem("stppc:accent");if(a)r.dataset.accent=a;var d=JSON.parse(localStorage.getItem("stppc:display")||"{}");if(d.contrast)r.dataset.contrast=d.contrast;if(d.motion)r.dataset.motion=d.motion;if(d.text)r.style.setProperty("--ts",d.text)}catch(e){}</script>
+<script>try{var r=document.documentElement,g=r.dataset.game,a=(g&&localStorage.getItem("stppc:accent:"+g))||localStorage.getItem("stppc:accent");if(a)r.dataset.accent=a;var d=JSON.parse(localStorage.getItem("stppc:display")||"{}");if(d.contrast)r.dataset.contrast=d.contrast;if(d.text)r.style.setProperty("--ts",d.text)}catch(e){}</script>
 ${extra}</head>`;
 }
 
@@ -240,6 +247,15 @@ function gamePage(g) {
     ? "<p>Tap for a left click. Press and hold for a right click, or switch on <strong>Mark</strong> in the bottom bar so every tap acts as a right click.</p>"
     : "<p>Tap for a left click; drag where the game needs it.</p>";
   const darkNote = g.dark ? `<h3>In the dark theme</h3><p>${esc(g.dark)}</p>` : "";
+  const exJson = path.join(SITE, "media", g.id, "examples.json");
+  let figures = "";
+  if (fs.existsSync(exJson)) {
+    const ex = JSON.parse(fs.readFileSync(exJson, "utf8"));
+    const fig = (file, alt, cap) => `<figure><img src="${base}${versioned(`media/${g.id}/${file}`)}" alt="${esc(alt)}" width="${ex.w}" height="${ex.h}" loading="lazy" decoding="async"><figcaption>${esc(cap)}</figcaption></figure>`;
+    figures = `<div class="help-figures">${
+      fig("example.webp", ex.inProgress ? `A ${g.name} game in progress` : `A new ${g.name} puzzle`, ex.inProgress ? "A game in progress" : "A new puzzle")}${
+      ex.solved ? fig("example-solved.webp", `The same ${g.name} puzzle, solved`, "Solved") : ""}</div>`;
+  }
   const touchbar = `
     <div class="touchbar">
       <button class="btn" type="button" data-cmd="undo" disabled>${ic("undo")}<span>Undo</span></button>
@@ -273,8 +289,8 @@ ${sprite}
     <button class="btn wide-only" type="button" data-cmd="restart" data-tip="Restart this puzzle">${ic("restart")}<span>Restart</span></button>
     <button class="btn wide-only" type="button" data-cmd="new" data-tip="New puzzle" data-kbd="N">${ic("plus")}<span>New</span></button>
     <span class="divider wide-only"></span>
-    <button class="btn icon-only wide-only" type="button" data-cmd="undo" data-tip="Undo" data-kbd="U" aria-label="Undo" disabled>${ic("undo")}</button>
-    <button class="btn icon-only wide-only" type="button" data-cmd="redo" data-tip="Redo" data-kbd="R" aria-label="Redo" disabled>${ic("redo")}</button>
+    <button class="btn icon-only wide-only" type="button" data-cmd="undo" data-tip="Undo" data-kbd="Ctrl+Z" data-kbd-alt="U" aria-label="Undo" aria-keyshortcuts="Control+Z" disabled>${ic("undo")}</button>
+    <button class="btn icon-only wide-only" type="button" data-cmd="redo" data-tip="Redo" data-kbd="Ctrl+Shift+Z" data-kbd-alt="Ctrl+Y, R" aria-label="Redo" aria-keyshortcuts="Control+Shift+Z Control+Y" disabled>${ic("redo")}</button>
     ${g.canSolve ? `<button class="btn icon-only wide-only" type="button" data-cmd="solve" data-tip="Show the solution" aria-label="Solve">${ic("solve")}</button>` : ""}
     <button class="btn icon-only wide-only" type="button" data-cmd="display" data-tip="Display and colours" aria-label="Display and colours">${ic("palette")}</button>
     <button class="btn icon-only wide-only" type="button" data-cmd="help" data-tip="How to play" data-kbd="F1" aria-label="How to play">${ic("help")}</button>
@@ -282,9 +298,8 @@ ${sprite}
   </nav>
 </header>
 <main class="stage rise" id="stage" style="--i:3">
-  <div class="board"><div class="board-fit" id="board-fit">
-    <canvas id="puzzlecanvas" tabindex="0" aria-label="${esc(g.name)} puzzle board. ${esc(g.objective)}"></canvas>
-  </div></div>
+  <canvas id="puzzlecanvas" tabindex="0" aria-label="${esc(g.name)} puzzle board. ${esc(g.objective)}"></canvas>
+  <div class="board" aria-hidden="true"><div class="board-fit" id="board-fit"></div></div>
   <div class="loader" aria-hidden="true"></div>
   <p class="stage-status" id="status" aria-live="polite"></p>
 </main>
@@ -317,14 +332,19 @@ ${sprite}
   <div class="sheet-body">
     <h2 id="help-title">How to play ${esc(g.name)}</h2>
     <p class="dim">${esc(g.objective)}</p>
+    ${figures}
     ${g.helpHtml}
     ${darkNote}
     <h3>On a touch screen</h3>
     ${touchTips}
     <h3>Keyboard</h3>
     <div class="kbds">
-      <kbd>U</kbd><span>Undo</span><kbd>R</kbd><span>Redo</span>
-      <kbd>N</kbd><span>New puzzle</span><kbd>Arrows</kbd><span>Move the cursor, where the game has one</span>
+      <span><kbd data-key>Ctrl+Z</kbd> <span class="dim">or</span> <kbd>U</kbd></span><span>Undo</span>
+      <span><kbd data-key>Ctrl+Shift+Z</kbd> <span class="dim">or</span> <kbd data-key>Ctrl+Y</kbd> <span class="dim">or</span> <kbd>R</kbd></span><span>Redo</span>
+      <span><kbd>N</kbd></span><span>New puzzle</span>
+      <span><kbd data-key>Ctrl+C</kbd></span><span>Copy the puzzle as text, where the game supports it</span>
+      <span><kbd>Arrows</kbd></span><span>Move the cursor, where the game has one</span>
+      <span><kbd>F1</kbd></span><span>This guide</span>
     </div>
     <p style="margin-top:18px"><a href="${data.manual}" target="_blank" rel="noopener">Read the full ${esc(g.name)} manual</a></p>
     <div class="sheet-actions"><button class="btn btn-accent" type="button" data-close>Got it</button></div>

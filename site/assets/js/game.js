@@ -20,6 +20,7 @@
   var engine = null;
   var canvas = null;
   var fit = $("#board-fit");
+  var stage = $("#stage");
   var statusEl = $("#status");
 
   var SAVE_KEY = "save:" + G.id;
@@ -308,13 +309,10 @@
         viaUi(function () { engine.command(CMD.newgame); });
         offerBringBack();
         break;
-      case "restart": engine.command(CMD.restart); break;
+      case "restart": restartFromStart(); break;
       case "undo": engine.command(CMD.undo); break;
       case "redo": engine.command(CMD.redo); break;
-      case "solve":
-        state.usedSolve = true;
-        engine.command(CMD.solve);
-        break;
+      case "solve": confirmSolve(); break;
       case "gameid": dialog.purpose = "newgame"; previousGame = null; engine.command(CMD.gameid); break;
       case "seed": dialog.purpose = "newgame"; previousGame = null; engine.command(CMD.seed); break;
       case "prefs": dialog.purpose = "prefs"; engine.command(CMD.prefs); break;
@@ -333,6 +331,59 @@
     var b = ev.target.closest("[data-cmd]");
     if (b && !b.disabled) run(b.getAttribute("data-cmd"));
   });
+
+  /* Restart = back to the position before the first move. (Upstream's
+   * Restart rebuilds the game from its description, which in Mines
+   * includes the first click.) Done as undos, so Undo brings it back. */
+  function restartFromStart() {
+    if (!state.canUndo) return;
+    var steps = 0;
+    viaUi(function () {
+      while (state.canUndo && steps < 100000) { engine.command(CMD.undo); steps++; }
+    });
+    App.toast(G.id === "mines" ? "Back to the start. Mines stay where they are, so pick your first square with care."
+                               : "Back to the start", {
+      mark: false, duration: 5200,
+      action: { label: "Undo", run: function () {
+        viaUi(function () {
+          var n = 0;
+          while (state.canRedo && n < steps) { engine.command(CMD.redo); n++; }
+        });
+        focusBoard();
+      } }
+    });
+  }
+
+  /* Solving fills in the answer, so ask first (unless told not to). */
+  function confirmSolve() {
+    function solve() {
+      state.usedSolve = true;
+      engine.command(CMD.solve);
+    }
+    if (App.store.get("solve-noconfirm", "") === "1") { solve(); return; }
+    var d = el("dialog", { class: "sheet", "aria-labelledby": "solve-title" });
+    d.innerHTML = '<div class="sheet-body"><h2 id="solve-title">Show the solution?</h2>' +
+      '<p style="color:var(--fg-dim)">The puzzle will be filled in for you, and it won\'t count as one you solved. ' +
+      'You can undo it afterwards.</p>' +
+      '<label class="switch-row" style="margin-top:14px"><span>Don\'t ask again</span>' +
+      '<input class="switch" type="checkbox" role="switch"></label>' +
+      '<div class="sheet-actions"><button class="btn btn-tonal" type="button" data-act="cancel">Keep playing</button>' +
+      '<button class="btn btn-accent" type="button" data-act="solve">' + icon("solve") + 'Show solution</button></div></div>';
+    d.addEventListener("click", function (ev) {
+      var b = ev.target.closest("[data-act]");
+      if (ev.target === d) { d.close(); return; }
+      if (!b) return;
+      if (b.dataset.act === "solve") {
+        if (d.querySelector(".switch").checked) App.store.set("solve-noconfirm", "1");
+        d.close();
+        solve();
+      } else d.close();
+    });
+    d.addEventListener("close", function () { setTimeout(function () { d.remove(); }, 250); focusBoard(); });
+    document.body.appendChild(d);
+    d.showModal();
+    d.querySelector("[data-act=cancel]").focus();
+  }
 
   function copyLink() {
     if (!state.desc) return;
@@ -426,6 +477,10 @@
 
   /* ---------------------------------------------------------------- */
   /* Help sheet.                                                      */
+
+  if (App.isMac) document.querySelectorAll("kbd[data-key]").forEach(function (k) {
+    k.textContent = App.keyLabel(k.textContent);
+  });
 
   function openHelp() {
     var d = $("#help-dialog");
@@ -644,6 +699,17 @@
     },
     stageSize: function () {
       return { w: fit.clientWidth, h: fit.clientHeight };
+    },
+    /* The canvas covers the whole stage; fx/fy/fw/fh is the fitting box
+     * inside it (CSS px, relative to the stage). */
+    canvasArea: function () {
+      var st = stage.getBoundingClientRect(), f = fit.getBoundingClientRect();
+      var cs = getComputedStyle(fit);
+      var pl = parseFloat(cs.paddingLeft) || 0, pt = parseFloat(cs.paddingTop) || 0;
+      return { w: stage.clientWidth, h: stage.clientHeight,
+               fx: f.left - st.left + pl, fy: f.top - st.top + pt,
+               fw: fit.clientWidth - pl - (parseFloat(cs.paddingRight) || 0),
+               fh: fit.clientHeight - pt - (parseFloat(cs.paddingBottom) || 0) };
     },
     /* The engine caps tiles at this size (CSS px; 0 = fill the stage).
      * On a big monitor a 5x5 grid shouldn't grow 250px tiles. */

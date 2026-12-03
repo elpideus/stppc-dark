@@ -33,6 +33,7 @@ const argv = process.argv.slice(2);
 const SHOTS = argv.includes("--shots");
 const CHECK = argv.includes("--check");
 const CONFORM = argv.includes("--conformance");
+const EXAMPLES = argv.includes("--examples");
 /* --display '{"contrast":"high"}' applies Display settings for --shots. */
 const DISPLAY = argv.includes("--display") ? argv[argv.indexOf("--display") + 1] : null;
 const only = argv.filter((a, i) => !a.startsWith("--") && argv[i - 1] !== "--display");
@@ -146,6 +147,22 @@ const saveDataUrl = (file, dataUrl) => {
 
 /* Composition, run inside the page: icons and thumbnails from a canvas. */
 const COMPOSE = String.raw`
+/* The canvas covers the whole stage; cut out just the puzzle. */
+window.__puzzleCanvas = function () {
+  var cv = document.getElementById('puzzlecanvas');
+  var c = document.createElement('canvas');
+  c.width = puzzle_w; c.height = puzzle_h;
+  c.getContext('2d').drawImage(cv, puzzle_ox, puzzle_oy, puzzle_w, puzzle_h, 0, 0, puzzle_w, puzzle_h);
+  return c;
+};
+window.__webp = function (src, max) {
+  var f = Math.min(1, max / Math.max(src.width, src.height));
+  var c = document.createElement('canvas');
+  c.width = Math.round(src.width * f); c.height = Math.round(src.height * f);
+  var g = c.getContext('2d'); g.imageSmoothingQuality = 'high';
+  g.drawImage(src, 0, 0, c.width, c.height);
+  return { url: c.toDataURL('image/webp', 0.9), w: c.width, h: c.height };
+};
 window.__compose = function (src, opts) {
   function out(w, h, draw) {
     var c = document.createElement('canvas'); c.width = w; c.height = h;
@@ -224,6 +241,38 @@ if (CONFORM) {
   await shutdown(fail ? 1 : 0);
 }
 
+if (EXAMPLES) {
+  /* Guide pictures: each game's default puzzle and its solution, drawn
+   * by the real engine. Mines starts covered, so it uses its icon save. */
+  const fromSave = new Set(["mines"]);
+  for (const id of ids) {
+    const inv = JSON.parse(fs.readFileSync(path.join(ROOT, "docs/rust-port/inventory", id + ".json"), "utf8"));
+    await goto(`${ORIGIN}/404.html`);
+    const sav = fromSave.has(id) ? fs.readFileSync(path.join(UP, "icons", id + ".sav"), "utf8") : null;
+    await evaluate(`localStorage.clear(); localStorage.setItem("stppc:solve-noconfirm", "1"); ${sav ? `localStorage.setItem('stppc:save:${id}', ${JSON.stringify(sav)});` : ""} true`);
+    await goto(`${ORIGIN}/${id}/${sav ? "" : "#" + inv.default_params + "#stppc-guide"}`);
+    await until("document.documentElement.classList.contains('is-ready')", 60000);
+    await new Promise((r) => setTimeout(r, 500));
+    await evaluate(COMPOSE);
+    const dir = path.join(MEDIA, id);
+    const start = await evaluate("window.__webp(window.__puzzleCanvas(), 560)");
+    saveDataUrl(path.join(dir, "example.webp"), start.url);
+    let solved = null;
+    if (inv.can_solve) {
+      await evaluate("command(9); true");
+      await new Promise((r) => setTimeout(r, 2500));
+      solved = await evaluate("window.__webp(window.__puzzleCanvas(), 560)");
+      saveDataUrl(path.join(dir, "example-solved.webp"), solved.url);
+    }
+    fs.writeFileSync(path.join(dir, "examples.json"), JSON.stringify({
+      w: start.w, h: start.h, solved: !!solved, inProgress: !!sav,
+    }) + "\n");
+    process.stderr.write(`${id} `);
+  }
+  process.stderr.write("\n");
+  await shutdown(0);
+}
+
 if (CHECK) {
   /* Ask Chrome whether every page is installable as its own app. */
   let bad = 0;
@@ -288,7 +337,7 @@ for (const id of ids) {
   await evaluate(COMPOSE);
   const c = crops[id];
   const result = await evaluate(`(function () {
-    var cv = document.getElementById('puzzlecanvas');
+    var cv = window.__puzzleCanvas();
     var crop = ${c ? JSON.stringify(c) : "null"};
     if (crop) {
       var fx = cv.width / crop.W, fy = cv.height / crop.H;

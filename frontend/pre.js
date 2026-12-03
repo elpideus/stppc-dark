@@ -39,6 +39,12 @@ var savefile_read_callback;
 /* Front-end scale: integer device pixels per logical pixel. */
 var fe_scale = 1;
 
+/* The canvas covers the whole stage; the puzzle is drawn centred in it,
+ * at this offset and size (device pixels). The space around it is
+ * filled with colour 0, as other front ends fill their window. */
+var puzzle_ox = 0, puzzle_oy = 0, puzzle_w = 0, puzzle_h = 0;
+var margins_dirty = true;
+
 var Module = {
     'arguments': [STPPC.initialArgument()],
     'locateFile': function(path) { return STPPC.locateFile(path); },
@@ -57,10 +63,10 @@ function canvas_set_font(context, size, monospaced) {
 /* Map a pointer event to the puzzle's logical pixel coordinates. */
 function canvas_coords(ev) {
     var r = onscreen_canvas.getBoundingClientRect();
-    var sx = onscreen_canvas.width / r.width / fe_scale;
-    var sy = onscreen_canvas.height / r.height / fe_scale;
-    return { x: Math.round((ev.clientX - r.left) * sx),
-             y: Math.round((ev.clientY - r.top) * sy) };
+    var dx = onscreen_canvas.width / r.width;     /* device px per CSS px */
+    var dy = onscreen_canvas.height / r.height;
+    return { x: Math.round(((ev.clientX - r.left) * dx - puzzle_ox) / fe_scale),
+             y: Math.round(((ev.clientY - r.top) * dy - puzzle_oy) / fe_scale) };
 }
 
 function bind_pointer_input(api) {

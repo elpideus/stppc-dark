@@ -136,5 +136,6 @@ Not part of the puzzles, but kept by the site, so worth preserving across an eng
 | `stppc:stats:<game>` | JSON `{solved, lastSolved}`: puzzles solved without the Solve button. |
 | `stppc:accent` | The chosen accent colour name (all puzzles). |
 | `stppc:accent:<game>` | An accent for this game only, if set. |
-| `stppc:display` | JSON `{contrast: "normal"\|"high", text: "1"\|"1.15"\|"1.3", board: "standard"\|"large"\|"fill", motion: "system"\|"reduce", cvd: bool}`. |
+| `stppc:display` | JSON `{v: 2, contrast: "normal"\|"high", text: "1"\|"1.15"\|"1.3", board: "fill"\|"large"\|"standard", cvd: bool}`. Records without `v: 2` came from the first version, which stored every default; their `board` and `motion` are ignored. |
+| `stppc:solve-noconfirm` | `"1"` once the player ticked "Don't ask again" on the Solve warning. |
 | `stppc:colours:<game>` | JSON `{roleKey: "accent" \| "#rrggbb"}`, the player's colours; `roleKey` is the role's colour indices joined with commas. |

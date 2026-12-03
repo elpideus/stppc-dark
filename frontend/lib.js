@@ -132,16 +132,33 @@ addToLibrary({
         update_xmin = update_xmax = update_ymin = update_ymax = undefined;
     },
     js_canvas_draw_update: function(dr, x, y, w, h) {
-        x *= fe_scale; y *= fe_scale; w *= fe_scale; h *= fe_scale;
+        x = x * fe_scale + puzzle_ox; y = y * fe_scale + puzzle_oy;
+        w *= fe_scale; h *= fe_scale;
         if (update_xmin === undefined || update_xmin > x) update_xmin = x;
         if (update_ymin === undefined || update_ymin > y) update_ymin = y;
         if (update_xmax === undefined || update_xmax < x+w) update_xmax = x+w;
         if (update_ymax === undefined || update_ymax < y+h) update_ymax = y+h;
     },
     js_canvas_end_draw: function(dr) {
+        var onscreen_ctx = onscreen_canvas.getContext('2d', { alpha: false });
+        if (margins_dirty && colours.length) {
+            /* After a resize or repaint: paint the space around the
+             * puzzle in colour 0 on both canvases. (The redraw after a
+             * resize always covers the whole puzzle.) */
+            margins_dirty = false;
+            var cw = onscreen_canvas.width, ch = onscreen_canvas.height;
+            [ctx, onscreen_ctx].forEach(function(c) {
+                c.save();
+                c.resetTransform();
+                c.fillStyle = colours[0];
+                c.fillRect(0, 0, cw, puzzle_oy);
+                c.fillRect(0, puzzle_oy + puzzle_h, cw, ch - puzzle_oy - puzzle_h);
+                c.fillRect(0, puzzle_oy, puzzle_ox, puzzle_h);
+                c.fillRect(puzzle_ox + puzzle_w, puzzle_oy, cw - puzzle_ox - puzzle_w, puzzle_h);
+                c.restore();
+            });
+        }
         if (update_xmin !== undefined) {
-            var onscreen_ctx =
-                onscreen_canvas.getContext('2d', { alpha: false });
             onscreen_ctx.drawImage(offscreen_canvas,
                                    update_xmin, update_ymin,
                                    update_xmax - update_xmin,
@@ -266,13 +283,13 @@ addToLibrary({
     },
     js_canvas_blitter_save: function(dr, bl, x, y) {
         var blitter_ctx = blitters.get(bl).getContext('2d', { alpha: false });
-        x *= fe_scale; y *= fe_scale;
+        x = x * fe_scale + puzzle_ox; y = y * fe_scale + puzzle_oy;
         blitter_ctx.drawImage(offscreen_canvas, -x, -y);
     },
     js_canvas_blitter_load: function(dr, bl, x, y) {
         ctx.save();
         ctx.resetTransform();
-        x *= fe_scale; y *= fe_scale;
+        x = x * fe_scale + puzzle_ox; y = y * fe_scale + puzzle_oy;
         ctx.drawImage(blitters.get(bl), x, y);
         ctx.restore();
     },
@@ -301,16 +318,29 @@ addToLibrary({
         return true;
     },
     js_canvas_set_size: function(w, h, new_fe_scale) {
+        /* w, h: the puzzle's size. The canvas itself covers the whole
+         * stage (STPPC.canvasArea) and the puzzle is centred in it. */
         var dpr = window.devicePixelRatio || 1;
-        onscreen_canvas.width = w;
-        offscreen_canvas.width = w;
-        onscreen_canvas.height = h;
-        offscreen_canvas.height = h;
-        onscreen_canvas.style.width = w / dpr + "px";
-        onscreen_canvas.style.height = h / dpr + "px";
+        var area = STPPC.canvasArea();
+        var cw = Math.max(w, Math.round(area.w * dpr));
+        var ch = Math.max(h, Math.round(area.h * dpr));
+        onscreen_canvas.width = cw;
+        offscreen_canvas.width = cw;
+        onscreen_canvas.height = ch;
+        offscreen_canvas.height = ch;
+        onscreen_canvas.style.width = cw / dpr + "px";
+        onscreen_canvas.style.height = ch / dpr + "px";
+        /* Centre it in the padded fitting box (area.fx/fy/fw/fh), which
+         * leaves room for the status line, not in the whole stage. */
+        puzzle_ox = Math.min(cw - w, Math.max(0,
+            Math.floor(area.fx * dpr + (area.fw * dpr - w) / 2)));
+        puzzle_oy = Math.min(ch - h, Math.max(0,
+            Math.floor(area.fy * dpr + (area.fh * dpr - h) / 2)));
+        puzzle_w = w;
+        puzzle_h = h;
+        margins_dirty = true;
         fe_scale = new_fe_scale;
-        ctx.resetTransform();
-        ctx.scale(fe_scale, fe_scale);
+        ctx.setTransform(fe_scale, 0, 0, fe_scale, puzzle_ox, puzzle_oy);
         STPPC.onCanvasSize(w / dpr, h / dpr);
     },
     js_get_device_pixel_ratio: function() {

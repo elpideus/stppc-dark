@@ -165,6 +165,7 @@ kbd {
 .tip[data-open] { opacity: 1; transform: none; }
 .tip[data-instant] { transition-duration: 0ms; }
 .tip kbd { margin-left: 8px; background: var(--bg-view); }
+.tip .tip-alt { margin-left: 8px; color: var(--fg-faint); font-size: calc(12.5px * var(--ts)); }
 
 /* ------------------------------------------------------------------ */
 /* Menus (popovers)                                                    */
@@ -324,27 +325,29 @@ textarea.input { height: auto; min-height: 84px; padding: 10px 12px; resize: ver
 .bar-actions .divider { width: 10px; }
 
 .stage {
-  position: relative; display: grid; place-items: center; min-height: 0;
+  position: relative; min-height: 0;
   margin: 0 var(--gap); border-radius: var(--r-dialog);
   background: var(--bg-view);
   view-transition-name: var(--vt-board, none);
   overflow: hidden;
 }
-.board { display: grid; place-items: center; width: 100%; height: 100%;
-  padding: clamp(14px, 3vmin, 36px); min-height: 0; }
-.board-fit { width: 100%; height: 100%; display: grid; place-items: center; min-height: 0; }
+/* .board-fit only measures the space the puzzle may use; the canvas
+ * covers the whole stage and the puzzle is drawn centred in that box. */
+.board { position: absolute; inset: 0; padding: clamp(14px, 3vmin, 36px); pointer-events: none; }
+.stage:has(.stage-status:not(:empty)) .board {
+  padding-bottom: calc(clamp(14px, 3vmin, 36px) + 28px * var(--ts)); }
+.board-fit { width: 100%; height: 100%; }
 #puzzlecanvas {
+  position: absolute; left: 0; top: 0;
   touch-action: none; user-select: none; -webkit-user-select: none;
   -webkit-touch-callout: none; outline: none;
   font-family: var(--font); font-weight: 500;
-  border-radius: 4px;
-  opacity: 0; transform: scale(0.985);
-  transition: opacity 260ms ease, transform 320ms var(--ease-out);
+  opacity: 0; transition: opacity 260ms ease;
 }
-.is-ready #puzzlecanvas { opacity: 1; transform: none; }
+.is-ready #puzzlecanvas { opacity: 1; }
 
 .stage-status {
-  position: absolute; left: 16px; bottom: 12px; right: 16px;
+  position: absolute; left: 16px; bottom: 12px; right: 16px; z-index: 1;
   color: var(--fg-dim); font-size: calc(13.5px * var(--ts)); text-align: center;
   font-variant-numeric: tabular-nums; pointer-events: none;
 }
@@ -646,7 +649,6 @@ dialog.display-sheet { width: min(560px, calc(100vw - 24px)); }
   --fg: #ffffff; --fg-dim: #e4e4e4; --fg-faint: #c4c4c4;
   --shadow-float: 0 0 0 1.5px #9a9a9a, 0 18px 48px rgb(0 0 0 / 0.7);
 }
-:root[data-contrast="high"] .stage,
 :root[data-contrast="high"] .card,
 :root[data-contrast="high"] .continue-card,
 :root[data-contrast="high"] .filters,
@@ -666,10 +668,14 @@ dialog.display-sheet { width: min(560px, calc(100vw - 24px)); }
 :root[data-contrast="high"] .search input:focus,
 :root[data-contrast="high"] .input:focus, :root[data-contrast="high"] .select:focus { box-shadow: inset 0 0 0 2.5px var(--accent); }
 
-/* ------------------------------------------------------------------ */
-/* Reduce motion, chosen in Display even without the system setting  */
+/* Guide pictures: a new puzzle and its solution, side by side. */
+.help-figures { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 4px 0 18px; }
+.help-figures figure { margin: 0; }
+.help-figures img { width: 100%; height: auto; border-radius: 12px; background: var(--bg-view-alt); padding: 8px; }
+.help-figures figcaption { margin-top: 6px; color: var(--fg-dim); font-size: calc(13px * var(--ts)); text-align: center; }
+dialog.help { width: min(560px, calc(100vw - 24px)); }
 
-:root[data-motion="reduce"] *, :root[data-motion="reduce"] *::before, :root[data-motion="reduce"] *::after {
-  transition-duration: 1ms !important; animation-duration: 1ms !important; animation-delay: 0ms !important;
-}
-:root[data-motion="reduce"] .loader::after { animation: none; transform: translateX(66px); }
+/* The canvas covers the stage, so its high-contrast outline sits on top. */
+.stage::after { content: ""; position: absolute; inset: 0; border-radius: inherit;
+  pointer-events: none; z-index: 2; }
+:root[data-contrast="high"] .stage::after { box-shadow: inset 0 0 0 1.5px #6e6e6e; }

@@ -520,6 +520,12 @@
             "COL_LINE_MAYBE"
           ]
         }
+      ],
+      "helpFixes": [
+        [
+          "definitely not part of the loop",
+          "definitely not a border between regions"
+        ]
       ]
     },
     "pattern": {

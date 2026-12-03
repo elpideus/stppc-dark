@@ -27,10 +27,12 @@ behave exactly like the originals. The interface, the dark palettes and the app 
 - **Touch friendly.** Tap, drag, and press-and-hold for right-click. Games that need right-click get
   a **Mark** toggle, and number puzzles get an on-screen keypad.
 - **Accessibility and colours.** A Display sheet on every page: high contrast (black board, white
-  lines, outlined controls), three text sizes, three board sizes up to "fill the screen",
-  colour-blind friendly piece colours for Flood, Same Game, Guess and Map, and an explicit
-  reduce-motion switch. Each game can have its own accent, and 37 games let you recolour the parts
-  of the board that matter (powered wires in Net, bulbs in Light Up, your numbers in Solo…).
+  lines, outlined controls), three text sizes, board size (fills the screen by default),
+  and colour-blind friendly piece colours for Flood, Same Game, Guess and Map. Each game can have its
+  own accent, and 37 games let you recolour the parts of the board that matter (powered wires in Net,
+  bulbs in Light Up, your numbers in Solo…).
+- **A visual guide.** Every game's help shows a new puzzle and its solution, drawn by the real engine,
+  next to the rules and the controls.
 - **Share a puzzle.** "Share this puzzle" gives a link that opens the exact same grid for a friend.
 - Everything from the original: presets, custom sizes, game IDs, random seeds, preferences,
   undo/redo, solve, copy as text, and save and load `.sav` files compatible with the desktop versions.
@@ -78,6 +80,7 @@ Then open <http://localhost:8737/>.
 | `scripts/build-site.mjs` | Assemble `dist/`: library, 40 game pages, manifests, service worker. |
 | `scripts/capture.mjs [game…]` | Render each game in headless Chromium and write its thumbnail and app icons to `site/media/`, plus a review sheet. |
 | `scripts/capture.mjs --shots` | Desktop and phone screenshots for design review. |
+| `scripts/capture.mjs --examples` | Render each game's guide pictures (a new puzzle and its solution) into `site/media/`. |
 | `scripts/capture.mjs --check` | Ask Chromium whether every page is installable as an app. |
 | `scripts/capture.mjs --conformance` | Regenerate the golden samples in the WebAssembly build and compare with native C. |
 | `tools/inventory/run.sh` | Rebuild the porting map in `docs/rust-port/` from the C code. |

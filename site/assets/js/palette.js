@@ -120,15 +120,15 @@
       ink: lchOf("#ffffff"),
       deep: 0.27,                   /* white fills: dark grey, clear of the black board */
       darkGamma: 0.75,
-      darkFloor: 0.14,              /* even faint greys stay visible */
+      darkFloor: 0.36,              /* faint greys (crossed-out edges, grids) stay clearly visible */
       lightSide: "above",
       ink_L: [0.82, 0.1], ink_C: [0.8, 0.08, 0.2],
       tint_L: [0.43, 0.05], tint_C: [0.6, 0.04, 0.1],
       tile_L: [0.66, 0.26], tile_C: [0.8, 0.08, 0.2],
       bevel: 0.14, bevelFloor: 0,
-      /* Games that bevel their background (raised tiles) get a dark grey
-       * board instead of black, so both bevel edges show. */
-      bevelSurface: 0.25
+      /* On a near-black base a shadow can't be darker, so raised tiles
+       * get a light outline instead: highlight and shadow both lighter. */
+      outlineBevel: [0.56, 0.32]
     }
   };
 
@@ -166,6 +166,8 @@
   }
   function shift(T, hex, dL) {
     var c = lchOf(hex);
+    if (T.outlineBevel && c.L < 0.15)
+      return lchToHex(dL > 0 ? T.outlineBevel[0] : T.outlineBevel[1], c.C, c.h);
     return lchToHex(Math.max(T.bevelFloor, c.L + dL), c.C, c.h);
   }
   /* Hand-tuned colours, pushed apart for high contrast. */
@@ -214,6 +216,12 @@
     /* Light Up: walls become raised grey; bulbs (and the wall numbers,
      * which share their colour) glow warm yellow. */
     lightup: { fixed: { 2: "#3a3a3a", 3: "#f2d391", 4: "#3a3224" } },
+    /* Loopy, Palisade: undecided edges are yellow lines; in high
+     * contrast they must read as lines, not fade into dark tints. */
+    loopy: { fixed: { 2: "#66652a", 6: "#3d3d3d" },
+             high: { fixed: { 2: "#e3dd6a", 6: "#5c5c5c" } } },
+    palisade: { fixed: { 3: "#66652a", 4: "#3d3d3d" },
+                high: { fixed: { 3: "#e3dd6a", 4: "#5c5c5c" } } },
     map: { classes: classes(range(2, 5), "tile"), cvdOrder: [1, 0, 3, 6] },
     /* Mines, high contrast: opened squares black, covered ones raised grey. */
     mines: { roles: [[0, 20, 21]], high: { fixed: { 1: "#000000" } } },
@@ -224,7 +232,8 @@
     samegame: { classes: classes(range(1, 9), "tile") },
     signpost: { classes: classes(range(12, 75), "tint") },
     twiddle: { roles: [[0, 3, 5]] },
-    untangle: { background: 1 }
+    /* Untangle: index 0 is the dead space outside the square area. */
+    untangle: { background: 1, high: { fixed: { 0: "#1f1f1f" } } }
   };
 
   /*
@@ -243,6 +252,9 @@
       merged.fixed = {};
       Object.keys(ov.fixed || {}).forEach(function (k) { merged.fixed[k] = ov.fixed[k]; });
       Object.keys(ov.high.fixed || {}).forEach(function (k) { merged.fixed[k] = ov.high.fixed[k]; });
+      merged.classes = {};
+      Object.keys(ov.classes || {}).forEach(function (k) { merged.classes[k] = ov.classes[k]; });
+      Object.keys(ov.high.classes || {}).forEach(function (k) { merged.classes[k] = ov.high.classes[k]; });
       ov = merged;
     }
     var lch = hexes.map(lchOf);
@@ -272,8 +284,7 @@
       if (r[2] >= 0) bevel[r[2]] = true;
     });
 
-    var bgBevelled = allRoles.some(function (r) { return r[0] === bg; });
-    var surfaceL = T.bevelSurface !== undefined && bgBevelled ? T.bevelSurface : T.surface.L;
+    var surfaceL = T.surface.L;
     var out = hexes.map(function (hex, i) {
       if (fixed[i]) return fixed[i];
       if (i === bg) return lchToHex(surfaceL, T.surface.C, T.surface.h);

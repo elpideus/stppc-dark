@@ -91,14 +91,23 @@
   /* Tooltips: delay the first one, then show neighbours instantly.    */
 
   var tip = null, tipTimer = 0, tipWarmUntil = 0, tipFor = null;
+  var isMac = /Mac|iPhone|iPad/.test(navigator.platform || "") ||
+    /Mac OS X/.test(navigator.userAgent);
+  /* "Ctrl+Shift+Z" -> "⇧⌘Z" on a Mac. */
+  function keyLabel(k) {
+    if (!isMac) return k;
+    return k.replace(/Ctrl\+Shift\+/g, "\u21e7\u2318").replace(/Ctrl\+/g, "\u2318");
+  }
   function showTip(target) {
     var text = target.getAttribute("data-tip");
     if (!text) return;
     if (!tip) { tip = el("div", { class: "tip", role: "tooltip" }); document.body.appendChild(tip); }
     var kbd = target.getAttribute("data-kbd");
+    var alt = target.getAttribute("data-kbd-alt");
     tip.innerHTML = "";
     tip.appendChild(document.createTextNode(text));
-    if (kbd) tip.appendChild(el("kbd", { text: kbd }));
+    if (kbd) tip.appendChild(el("kbd", { text: keyLabel(kbd) }));
+    if (alt) tip.appendChild(el("span", { class: "tip-alt", text: "or " + keyLabel(alt) }));
     var warm = Date.now() < tipWarmUntil;
     if (warm) tip.dataset.instant = ""; else delete tip.dataset.instant;
     var r = target.getBoundingClientRect();
@@ -313,12 +322,15 @@
     { id: "yellow", name: "Yellow", hex: "#f2cf87" }, { id: "red", name: "Red", hex: "#f2898b" },
     { id: "cyan", name: "Cyan", hex: "#87d3d6" }
   ];
-  var DISPLAY_DEFAULTS = { contrast: "normal", text: "1", board: "standard",
-                           motion: "system", cvd: false };
+  var DISPLAY_DEFAULTS = { contrast: "normal", text: "1", board: "fill", cvd: false };
+  var DISPLAY_VERSION = 2;
   var displayListeners = [];
 
   function display() {
     var d = store.json("display", {});
+    /* Version 1 stored every default, including the old "standard" board
+     * size; drop that so the new default (fill the screen) applies. */
+    if (d.v !== DISPLAY_VERSION) { delete d.board; delete d.motion; }
     var out = {};
     Object.keys(DISPLAY_DEFAULTS).forEach(function (k) {
       out[k] = d[k] !== undefined ? d[k] : DISPLAY_DEFAULTS[k];
@@ -328,7 +340,6 @@
   function applyDisplay() {
     var d = display();
     root.dataset.contrast = d.contrast;
-    root.dataset.motion = d.motion;
     root.style.setProperty("--ts", d.text);
     var game = root.dataset.game;
     root.dataset.accent = (game && store.get("accent:" + game, "")) ||
@@ -337,6 +348,7 @@
   function setDisplay(patch) {
     var d = display();
     Object.keys(patch).forEach(function (k) { d[k] = patch[k]; });
+    d.v = DISPLAY_VERSION;
     store.setJson("display", d);
     applyDisplay();
     displayListeners.forEach(function (f) { f(patch); });
@@ -360,13 +372,6 @@
     else store.remove("colours:" + game);
     displayListeners.forEach(function (f) { f({ colours: key }); });
   }
-  /* Respect the explicit "reduce motion" choice in view transitions too. */
-  window.addEventListener("pageswap", function (ev) {
-    if (ev.viewTransition && display().motion === "reduce") ev.viewTransition.skipTransition();
-  });
-  window.addEventListener("pagereveal", function (ev) {
-    if (ev.viewTransition && display().motion === "reduce") ev.viewTransition.skipTransition();
-  });
 
   /* The Display sheet. opts.game: {id, name, colourRoles, defaultColour(index)} */
   function openDisplay(opts) {
@@ -454,14 +459,12 @@
       dsp.contrast === "high", function (on) { setDisplay({ contrast: on ? "high" : "normal" }); }));
     a11y.appendChild(segmented("Text size", [{ name: "Default", value: "1" }, { name: "Large", value: "1.15" },
       { name: "Larger", value: "1.3" }], dsp.text, function (v) { setDisplay({ text: v }); }));
-    a11y.appendChild(segmented("Board size", [{ name: "Standard", value: "standard" },
-      { name: "Large", value: "large" }, { name: "Fill the screen", value: "fill" }], dsp.board,
+    a11y.appendChild(segmented("Board size", [{ name: "Fill the screen", value: "fill" },
+      { name: "Large", value: "large" }, { name: "Compact", value: "standard" }], dsp.board,
       function (v) { setDisplay({ board: v }); }));
     a11y.appendChild(toggle("Colour-blind friendly pieces",
       "Flood, Same Game, Guess and Map use colours that stay apart with colour blindness.",
       !!dsp.cvd, function (on) { setDisplay({ cvd: on }); }));
-    a11y.appendChild(toggle("Reduce motion", "Turn off movement in the interface, even if your device doesn't ask.",
-      dsp.motion === "reduce", function (on) { setDisplay({ motion: on ? "reduce" : "system" }); }));
 
     if (game && game.colourRoles && game.colourRoles.length) {
       var gc = section(game.name + " colours", "Pick a colour for each part of the board. Accent follows your accent colour.");
@@ -547,6 +550,8 @@
     accentHex: accentHex,
     gameColours: gameColours,
     openDisplay: openDisplay,
-    reducedMotion: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    reducedMotion: window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+    keyLabel: keyLabel,
+    isMac: isMac
   };
 })();
