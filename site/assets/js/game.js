@@ -332,22 +332,35 @@
     if (b && !b.disabled) run(b.getAttribute("data-cmd"));
   });
 
-  /* Restart = back to the position before the first move. (Upstream's
-   * Restart rebuilds the game from its description, which in Mines
-   * includes the first click.) Done as undos, so Undo brings it back. */
+  /* Where this puzzle's undo chain stands, from the save file: pos is
+   * 1 before the first move, total counts the redoable moves too.
+   * (Don't go by canUndo: right after New it is also true, because
+   * Undo can bring the previous puzzle back.) */
+  function undoChain() {
+    var rec = parseSave(engine.saveText());
+    var pos = parseInt(rec.STATEPOS, 10) || 1;
+    return { pos: pos, total: Math.max(pos, parseInt(rec.NSTATES, 10) || 1) };
+  }
+
+  /* Restart = back to the position before the first move in this
+   * puzzle. (Upstream's Restart rebuilds the game from its description,
+   * which in Mines includes the first click.) Done as undos, so Undo
+   * brings it back. */
   function restartFromStart() {
-    if (!state.canUndo) return;
-    var steps = 0;
+    var steps = undoChain().pos - 1;
+    if (steps < 1) { App.toast("Already at the start", { mark: false }); return; }
+    var desc = state.desc;
     viaUi(function () {
-      while (state.canUndo && steps < 100000) { engine.command(CMD.undo); steps++; }
+      for (var i = 0; i < steps; i++) engine.command(CMD.undo);
     });
     App.toast(G.id === "mines" ? "Back to the start. Mines stay where they are, so pick your first square with care."
                                : "Back to the start", {
       mark: false, duration: 5200,
       action: { label: "Undo", run: function () {
+        if (state.desc !== desc) return;          /* another puzzle by now */
+        var c = undoChain(), n = Math.min(steps, c.total - c.pos);
         viaUi(function () {
-          var n = 0;
-          while (state.canRedo && n < steps) { engine.command(CMD.redo); n++; }
+          for (var i = 0; i < n; i++) engine.command(CMD.redo);
         });
         focusBoard();
       } }
@@ -582,9 +595,13 @@
     var was = state.lastStatus;
     state.lastStatus = s;
     if (s > 0 && was === 0) {
+      /* A puzzle counts once, however often it comes back solved (undo
+       * and redo, Restart, undoing a New game); one Solve filled in
+       * never counts. */
+      var st = App.addSolve(G.id, state.desc, !state.usedSolve);
       if (state.usedSolve) return;
-      var st = App.addSolve(G.id);
-      App.toast(st.solved === 1 ? "Solved. Your first " + G.name + "!" :
+      App.toast(!st.counted ? "Solved again" :
+        st.solved === 1 ? "Solved. Your first " + G.name + "!" :
         "Solved · " + st.solved + " " + G.name + " puzzles so far", {
         duration: 6000,
         action: { label: "New puzzle", run: function () { run("new"); } }

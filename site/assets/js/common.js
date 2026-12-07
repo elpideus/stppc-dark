@@ -296,11 +296,36 @@
   function progress(game) { return store.json("progress:" + game, null); }
   function setProgress(game, rec) { store.setJson("progress:" + game, rec); }
   function stats(game) { return store.json("stats:" + game, { solved: 0 }); }
-  function addSolve(game) {
+  /* A solved puzzle counts once: undo and redo, Restart and undoing a
+   * New game can all bring one back. `id` is its game ID; `count` false
+   * (Solve filled it in) only remembers it, so it can't count later
+   * either. The stats keep short hashes of the latest finished IDs.
+   * Returns the stats, with `counted` true if this solve was added. */
+  var RECENT_SOLVES = 16;
+  function idHash(id) {
+    var h = 0x811c9dc5;                    /* FNV-1a, 32 bits */
+    for (var i = 0; i < id.length; i++) {
+      h ^= id.charCodeAt(i);
+      h = Math.imul(h, 0x01000193) >>> 0;
+    }
+    return ("0000000" + h.toString(16)).slice(-8);
+  }
+  function addSolve(game, id, count) {
     var s = stats(game);
-    s.solved = (s.solved || 0) + 1;
-    s.lastSolved = Date.now();
+    var recent = Array.isArray(s.recent) ? s.recent : [];
+    var key = id ? idHash(id) : null;
+    var counted = count !== false && !(key && recent.indexOf(key) >= 0);
+    if (counted) {
+      s.solved = (s.solved || 0) + 1;
+      s.lastSolved = Date.now();
+    }
+    if (key) {
+      recent = recent.filter(function (k) { return k !== key; });
+      recent.unshift(key);
+      s.recent = recent.slice(0, RECENT_SOLVES);
+    }
     store.setJson("stats:" + game, s);
+    s.counted = counted;
     return s;
   }
 

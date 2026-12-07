@@ -133,7 +133,7 @@ Not part of the puzzles, but kept by the site, so worth preserving across an eng
 | `stppc:save:<game>` | The save file above. |
 | `stppc:prefs:<game>` | The preferences text above. |
 | `stppc:progress:<game>` | JSON `{updated, status, moved, preset}` for the library's Continue row. |
-| `stppc:stats:<game>` | JSON `{solved, lastSolved}`: puzzles solved without the Solve button. |
+| `stppc:stats:<game>` | JSON `{solved, lastSolved, recent}`: puzzles solved without the Solve button. `recent` lists the latest 16 finished puzzles (solved, or filled in by Solve) as the FNV-1a 32-bit hash of the game ID (`params:desc`, as `midend_get_game_id` gives it) in 8 lower-case hex digits, newest first, so a puzzle that comes back solved (undo and redo, Restart, undoing a New game) isn't counted twice. |
 | `stppc:accent` | The chosen accent colour name (all puzzles). |
 | `stppc:accent:<game>` | An accent for this game only, if set. |
 | `stppc:display` | JSON `{v: 2, contrast: "normal"\|"high", text: "1"\|"1.15"\|"1.3", board: "fill"\|"large"\|"standard", cvd: bool}`. Records without `v: 2` came from the first version, which stored every default; their `board` and `motion` are ignored. |
