@@ -33,6 +33,7 @@
     lastStatus: 0,
     usedSolve: false,
     desc: null,
+    otherDesc: null,       /* the puzzle we were on before this one */
     seed: null,
     restoreFrom: null,
     fromLink: false,
@@ -241,6 +242,19 @@
     return out;
   }
 
+  /* Where a puzzle's undo chain stands, from its save file: pos is 1
+   * before the first move, total counts the redoable moves too, desc is
+   * the puzzle's description. Use this, not canUndo, to ask "has the
+   * player made moves here?": right after New canUndo is true as well,
+   * because Undo can bring the previous puzzle back. */
+  function chainOf(text) {
+    var rec = parseSave(text);
+    var pos = parseInt(rec.STATEPOS, 10) || 1;
+    return { pos: pos, total: Math.max(pos, parseInt(rec.NSTATES, 10) || 1),
+             desc: rec.DESC || "" };
+  }
+  function undoChain() { return chainOf(engine.saveText()); }
+
   var saveTimer = 0;
   function scheduleSave() {
     if (!state.ready) return;
@@ -257,7 +271,7 @@
     App.setProgress(G.id, {
       updated: Date.now(),
       status: state.lastStatus,
-      moved: state.canUndo,
+      moved: chainOf(text).pos > 1,
       preset: presetLabel()
     });
   }
@@ -269,7 +283,10 @@
   /* A safety net for New game: keep the previous game for a moment. */
   var previousGame = null;
   function rememberForUndoNew() {
-    previousGame = (state.ready && state.canUndo && state.lastStatus === 0) ? engine.saveText() : null;
+    previousGame = null;
+    if (!state.ready || state.lastStatus !== 0) return;
+    var text = engine.saveText();
+    if (chainOf(text).pos > 1) previousGame = text;
   }
   function offerBringBack() {
     if (!previousGame) return;
@@ -331,16 +348,6 @@
     var b = ev.target.closest("[data-cmd]");
     if (b && !b.disabled) run(b.getAttribute("data-cmd"));
   });
-
-  /* Where this puzzle's undo chain stands, from the save file: pos is
-   * 1 before the first move, total counts the redoable moves too.
-   * (Don't go by canUndo: right after New it is also true, because
-   * Undo can bring the previous puzzle back.) */
-  function undoChain() {
-    var rec = parseSave(engine.saveText());
-    var pos = parseInt(rec.STATEPOS, 10) || 1;
-    return { pos: pos, total: Math.max(pos, parseInt(rec.NSTATES, 10) || 1) };
-  }
 
   /* Restart = back to the position before the first move in this
    * puzzle. (Upstream's Restart rebuilds the game from its description,
@@ -691,13 +698,21 @@
       return window.STPPCPalette.map(raw, roles, G.id, paletteOptions(true));
     },
     onIds: function (desc, seed) {
-      var firstIds = state.desc === null;
-      if (state.ready && !firstIds && desc !== state.desc && !state.uiChange &&
-          state.canUndo && state.lastStatus === 0) {
-        /* A new game from the keyboard: the last autosave is the old one. */
-        previousGame = App.store.get(SAVE_KEY, null);
-        setTimeout(offerBringBack, 0);
+      var firstIds = state.desc === null, oldDesc = state.desc;
+      if (state.ready && !firstIds && desc !== oldDesc && !state.uiChange &&
+          desc !== state.otherDesc && state.lastStatus === 0) {
+        /* Maybe a new game from the keyboard: the last autosave is the
+         * old one, worth offering back if it had moves. Not new games:
+         * Undo at the start of a puzzle bringing back the one New
+         * replaced, and Redo returning (desc is the one we just left);
+         * Mines placing its mines on the first click (no moves yet). */
+        var old = App.store.get(SAVE_KEY, null), c = old && chainOf(old);
+        if (c && c.pos > 1 && c.desc === oldDesc.slice(oldDesc.indexOf(":") + 1)) {
+          previousGame = old;
+          setTimeout(offerBringBack, 0);
+        }
       }
+      if (desc !== oldDesc) state.otherDesc = oldDesc;
       state.desc = desc;
       state.seed = seed;
       state.usedSolve = false;
