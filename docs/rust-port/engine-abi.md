@@ -124,7 +124,9 @@ Implemented in `frontend/lib.js`; most forward to `window.STPPC`.
 vertically centred text, `js_canvas_clip(x, y, w, h)`, `js_canvas_unclip()`,
 `js_canvas_draw_update(x, y, w, h)`, `js_canvas_end_draw()`, and blitters
 `js_canvas_new_blitter(bl, w, h)`, `js_canvas_free_blitter(bl)`,
-`js_canvas_blitter_save(bl, x, y)`, `js_canvas_blitter_load(bl, x, y)`.
+`js_canvas_blitter_save(bl, x, y)`, `js_canvas_blitter_load(bl, x, y)`. A blitter load also
+marks the whole restored area as changed: Guess reports less than it restores, which would leave
+a trail behind a dragged peg.
 
 Coordinates are logical pixels; `lib.js` applies `fe_scale` and the puzzle's offset inside the
 full-stage canvas (`puzzle_ox`, `puzzle_oy`), and pointer events have the offset taken off again. Lines and polygons are offset by half a

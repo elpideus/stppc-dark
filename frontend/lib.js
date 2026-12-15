@@ -287,11 +287,21 @@ addToLibrary({
         blitter_ctx.drawImage(offscreen_canvas, -x, -y);
     },
     js_canvas_blitter_load: function(dr, bl, x, y) {
+        var blitter = blitters.get(bl);
         ctx.save();
         ctx.resetTransform();
         x = x * fe_scale + puzzle_ox; y = y * fe_scale + puzzle_oy;
-        ctx.drawImage(blitters.get(bl), x, y);
+        ctx.drawImage(blitter, x, y);
         ctx.restore();
+        /* Copy all we restored to the screen. Guess only reports a peg
+         * sized update here, two pixels short of its blitter, which
+         * left a trail behind a dragged peg. */
+        if (update_xmin === undefined || update_xmin > x) update_xmin = x;
+        if (update_ymin === undefined || update_ymin > y) update_ymin = y;
+        if (update_xmax === undefined || update_xmax < x + blitter.width)
+            update_xmax = x + blitter.width;
+        if (update_ymax === undefined || update_ymax < y + blitter.height)
+            update_ymax = y + blitter.height;
     },
 
     /* ------------------------------------------------------------------
